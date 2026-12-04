@@ -1,0 +1,98 @@
+{
+  "metadata": {
+    "snapshot_id": "synthetic-diamond-isolated-v1",
+    "scope": "synthetic_unit_fixture",
+    "as_of": "2026-01-01T00:00:00Z",
+    "fetched_at": "2026-01-01T00:00:00Z",
+    "snapshot_hash": "synthetic-fixture-diamond-001",
+    "method_version": "risk-v1",
+    "seed_packages": [
+      "package:npm:pkg-a",
+      "package:npm:pkg-e",
+      "package:npm:pkg-f"
+    ],
+    "is_synthetic": true,
+    "limitations": [
+      "SYNTHETIC FIXTURE - NOT REAL DATA",
+      "Illustrative diamond + isolated node graph: A->B, A->C, B->D, C->D, E->D, isolated F."
+    ]
+  },
+  "nodes": [
+    {
+      "version_key": {"ecosystem": "npm", "name": "pkg-a", "version": "1.0.0"},
+      "is_seed": true,
+      "resolution_status": "resolved",
+      "evidence_refs": [
+        {
+          "ref_id": "syn-node-a",
+          "source_type": "synthetic_fixture",
+          "source_url": "https://synthetic.example/pkg-a",
+          "evidence_label": "DOCUMENTED",
+          "notes": "Synthetic fixture node A"
+        }
+      ]
+    },
+    {
+      "version_key": {"ecosystem": "npm", "name": "pkg-b", "version": "1.0.0"},
+      "is_seed": false,
+      "resolution_status": "resolved"
+    },
+    {
+      "version_key": {"ecosystem": "npm", "name": "pkg-c", "version": "1.0.0"},
+      "is_seed": false,
+      "resolution_status": "resolved"
+    },
+    {
+      "version_key": {"ecosystem": "npm", "name": "pkg-d", "version": "1.0.0"},
+      "is_seed": false,
+      "resolution_status": "resolved"
+    },
+    {
+      "version_key": {"ecosystem": "npm", "name": "pkg-e", "version": "1.0.0"},
+      "is_seed": true,
+      "resolution_status": "resolved"
+    },
+    {
+      "version_key": {"ecosystem": "npm", "name": "pkg-f", "version": "1.0.0"},
+      "is_seed": true,
+      "resolution_status": "resolved"
+    }
+  ],
+  "edges": [
+    {
+      "source_node_id": "package:npm:pkg-a@1.0.0",
+      "target_node_id": "package:npm:pkg-b@1.0.0",
+      "relation": "depends_on",
+      "dependency_scope": "runtime",
+      "resolution_status": "resolved"
+    },
+    {
+      "source_node_id": "package:npm:pkg-a@1.0.0",
+      "target_node_id": "package:npm:pkg-c@1.0.0",
+      "relation": "depends_on",
+      "dependency_scope": "runtime",
+      "resolution_status": "resolved"
+    },
+    {
+      "source_node_id": "package:npm:pkg-b@1.0.0",
+      "target_node_id": "package:npm:pkg-d@1.0.0",
+      "relation": "depends_on",
+      "dependency_scope": "runtime",
+      "resolution_status": "resolved"
+    },
+    {
+      "source_node_id": "package:npm:pkg-c@1.0.0",
+      "target_node_id": "package:npm:pkg-d@1.0.0",
+      "relation": "depends_on",
+      "dependency_scope": "runtime",
+      "resolution_status": "resolved"
+    },
+    {
+      "source_node_id": "package:npm:pkg-e@1.0.0",
+      "target_node_id": "package:npm:pkg-d@1.0.0",
+      "relation": "depends_on",
+      "dependency_scope": "runtime",
+      "resolution_status": "resolved"
+    }
+  ]
+}

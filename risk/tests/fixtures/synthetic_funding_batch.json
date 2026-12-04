@@ -1,0 +1,118 @@
+{
+  "batch_id": "synthetic-funding-batch-v1",
+  "is_synthetic": true,
+  "records": [
+    {
+      "attribution_id": "syn-attr-complete-001",
+      "canonical_project_id": "project:pkg-d",
+      "package_ids": ["package:npm:pkg-d"],
+      "window_start": "2025-01-01T00:00:00Z",
+      "window_end": "2025-12-31T23:59:59Z",
+      "currency": "USD",
+      "attributed_funding_usd": {
+        "value_low": 4000.0,
+        "value_high": 6000.0,
+        "status": "observed",
+        "unit": "USD",
+        "limitations": ["SYNTHETIC FIXTURE - NOT REAL DATA"]
+      },
+      "completeness": "complete",
+      "allocation_share_documented": true,
+      "is_synthetic": true,
+      "evidence_refs": [
+        {
+          "ref_id": "syn-ev-complete",
+          "source_type": "synthetic_fixture",
+          "source_url": "https://synthetic.example/grants/complete",
+          "evidence_label": "DOCUMENTED",
+          "notes": "Synthetic complete grant attribution fixture"
+        }
+      ],
+      "limitations": ["SYNTHETIC FIXTURE - NOT REAL DATA"]
+    },
+    {
+      "attribution_id": "syn-attr-partial-002",
+      "canonical_project_id": "project:pkg-b",
+      "package_ids": ["package:npm:pkg-b"],
+      "window_start": "2025-01-01T00:00:00Z",
+      "window_end": "2025-12-31T23:59:59Z",
+      "currency": "USD",
+      "attributed_funding_usd": {
+        "value_low": 2500.0,
+        "value_high": null,
+        "status": "partial",
+        "unit": "USD",
+        "limitations": ["SYNTHETIC FIXTURE - NOT REAL DATA", "Upper bound omitted due to incomplete grant ledger"]
+      },
+      "completeness": "partial",
+      "allocation_share_documented": false,
+      "is_synthetic": true,
+      "evidence_refs": [
+        {
+          "ref_id": "syn-ev-partial",
+          "source_type": "synthetic_fixture",
+          "source_url": "https://synthetic.example/grants/partial",
+          "evidence_label": "INFERRED",
+          "notes": "Synthetic partial funding fixture"
+        }
+      ],
+      "limitations": ["SYNTHETIC FIXTURE - NOT REAL DATA", "Partial coverage only"]
+    },
+    {
+      "attribution_id": "syn-attr-unknown-003",
+      "canonical_project_id": "project:pkg-c",
+      "package_ids": ["package:npm:pkg-c"],
+      "window_start": "2025-01-01T00:00:00Z",
+      "window_end": "2025-12-31T23:59:59Z",
+      "currency": "USD",
+      "attributed_funding_usd": {
+        "value_low": null,
+        "value_high": null,
+        "status": "unknown",
+        "unit": "USD",
+        "limitations": ["SYNTHETIC FIXTURE - NOT REAL DATA", "No funding records inspected; unknown is not zero"]
+      },
+      "completeness": "unknown",
+      "allocation_share_documented": false,
+      "is_synthetic": true,
+      "evidence_refs": [
+        {
+          "ref_id": "syn-ev-unknown",
+          "source_type": "synthetic_fixture",
+          "source_url": "https://synthetic.example/grants/unknown",
+          "evidence_label": "UNKNOWN",
+          "notes": "Synthetic unknown funding fixture"
+        }
+      ],
+      "limitations": ["SYNTHETIC FIXTURE - NOT REAL DATA"]
+    },
+    {
+      "attribution_id": "syn-attr-zero-004",
+      "canonical_project_id": "project:pkg-f",
+      "package_ids": ["package:npm:pkg-f"],
+      "window_start": "2025-01-01T00:00:00Z",
+      "window_end": "2025-12-31T23:59:59Z",
+      "currency": "USD",
+      "attributed_funding_usd": {
+        "value_low": 0.0,
+        "value_high": 0.0,
+        "status": "confirmed_zero",
+        "unit": "USD",
+        "limitations": ["SYNTHETIC FIXTURE - NOT REAL DATA", "Confirmed zero within documented round scope only"]
+      },
+      "completeness": "confirmed_zero",
+      "allocation_share_documented": true,
+      "is_synthetic": true,
+      "evidence_refs": [
+        {
+          "ref_id": "syn-ev-zero",
+          "source_type": "synthetic_fixture",
+          "source_url": "https://synthetic.example/grants/zero",
+          "evidence_label": "DOCUMENTED",
+          "notes": "Synthetic explicitly confirmed zero funding fixture"
+        }
+      ],
+      "limitations": ["SYNTHETIC FIXTURE - NOT REAL DATA"]
+    }
+  ]
+}
