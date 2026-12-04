@@ -104,6 +104,10 @@ def run_pipeline(
         method_version=method_version,
         dataset_status=dataset_status,
     )
+    if store.manifest_path.is_file() and store.manifest.method_version != method_version:
+        raise ValueError(
+            f"Snapshot {snapshot_id} uses {store.manifest.method_version}; requested {method_version}"
+        )
     if offline:
         store.validate_snapshot()
 

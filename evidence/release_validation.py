@@ -7,7 +7,7 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit
 
 from evidence.export import load_bundle, verify_bundle_reproducibility_hash
-from evidence.models import DatasetStatus, EvidenceBundle, SourceType
+from evidence.models import DatasetStatus, EvidenceBundle, SourceType, TransactionLabel
 from evidence.snapshots import SnapshotStore
 
 
@@ -46,7 +46,11 @@ def validate_real_release(bundle: EvidenceBundle, snapshot_root: Path, processed
         if len(matches) != 1:
             raise ReleaseValidationError(f"Missing raw capture pointer: {ev.evidence_id}")
     for transfer in bundle.transfers:
-        if transfer.chain_id != 10 or not transfer.evidence_ids:
+        source_types = {next(ev.source_type for ev in bundle.evidence_index if ev.evidence_id == eid)
+                        for eid in transfer.evidence_ids}
+        if (transfer.chain_id != 10 or transfer.timestamp.date() > bundle.as_of
+                or transfer.transaction_label != TransactionLabel.ON_CHAIN_VERIFIED
+                or not {SourceType.CHAIN_RPC, SourceType.BLOCK_EXPLORER}.issubset(source_types)):
             raise ReleaseValidationError(f"Unsupported transfer: {transfer.transfer_id}")
     expected = {
         "member2_risk_inputs.json": ("package_observations", "funding_inputs", "entities", "edges"),

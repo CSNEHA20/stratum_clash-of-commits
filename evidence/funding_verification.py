@@ -150,13 +150,16 @@ def verify_funding_links_and_build_edges(
                 g
                 for g in grants_by_project.get(pid, [])
                 if g.grant_id in unmatched_grants and g.awarded_amount is not None
-                and _eligible(g, tr, strict=strict) and (not strict or g.award_date is not None)
+                and _eligible(g, tr, strict=strict)
             ]
             tr_dec = Decimal(tr.amount)
 
             # 1. Exact single-grant match (prefer most recent period matching exact amount, or explicit tx hash)
             explicit_match = [g for g in cand_grants if tr.tx_hash.lower() in [h.lower() for h in g.payout_tx_hashes]]
-            if len(explicit_match) == 1 and Decimal(explicit_match[0].awarded_amount or "0") == tr_dec:
+            if len(explicit_match) == 1 and (
+                (strict and Decimal(0) < tr_dec <= Decimal(explicit_match[0].awarded_amount or "0"))
+                or (not strict and Decimal(explicit_match[0].awarded_amount or "0") == tr_dec)
+            ):
                 g_hit = explicit_match[0]
                 transfer_allocations[tr.transfer_id] = [
                     (
@@ -213,7 +216,10 @@ def verify_funding_links_and_build_edges(
                 continue
 
         # Case B: Sender is disburser, recipient wallet is UNDOCUMENTED/UNKNOWN, but exact non-round distinctive award matches
-        if (not disbursers or from_norm in disbursers) if not strict else from_norm in disbursers:
+        if ((not disbursers or from_norm in disbursers) if not strict else from_norm in disbursers) and (
+            not strict or to_claim is None or to_claim.conflict_flag
+            or to_claim.ownership_label not in (OwnershipLabel.OWNERSHIP_VERIFIED, OwnershipLabel.DOCUMENTED)
+        ):
             tr_dec = Decimal(tr.amount)
             amt_matches = [
                 g
@@ -345,7 +351,15 @@ def verify_funding_links_and_build_edges(
             if gr.evidence_ids and gr.evidence_ids[0] in evidence_by_id
             else "https://github.com/ethereum-optimism/Retro-Funding"
         )
-        obs_dt = gr.award_date or datetime(2026, 1, 8, 21, 15, 58, tzinfo=timezone.utc)
+        if gr.award_date is not None:
+            obs_dt = gr.award_date
+            date_flags: list[str] = []
+        elif strict:
+            obs_dt = evidence_by_id[gr.evidence_ids[0]].fetched_at
+            date_flags = ["OBSERVED_AT_IS_SOURCE_FETCH_NOT_AWARD_DATE"]
+        else:
+            obs_dt = datetime(2026, 1, 8, 21, 15, 58, tzinfo=timezone.utc)
+            date_flags = []
 
         if matches:
             for idx, (tr_obj, slice_dec, flab, reason) in enumerate(matches):
@@ -492,7 +506,7 @@ def verify_funding_links_and_build_edges(
                     evidence_url=ev_url,
                     evidence_ids=eids,
                     observed_at=obs_dt,
-                    flags=["AWARD_ONLY_NO_VERIFIED_PAYOUT"],
+                    flags=["AWARD_ONLY_NO_VERIFIED_PAYOUT", *date_flags],
                     label_explanations={
                         "transaction": "No matching on-chain payout verified in snapshot (UNVERIFIED).",
                         "ownership": own_reason,
