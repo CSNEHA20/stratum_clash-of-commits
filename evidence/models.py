@@ -33,7 +33,7 @@ from evidence.ids import (
 
 DECIMAL_STR_RE = re.compile(r"^\d+(?:\.\d+)?$")
 UINT_STR_RE = re.compile(r"^\d+$")
-CURRENCY_RE = re.compile(r"^[A-Z0-9]{2,12}$")
+CURRENCY_RE = re.compile(r"^[A-Z][A-Za-z0-9]{1,11}$")
 SYNTHETIC_URL_PREFIXES = (
     "https://synthetic.example/",
     "http://synthetic.example/",
@@ -78,10 +78,10 @@ def _require_uint_string(value: Any) -> str:
 
 
 def _require_currency_code(value: Any) -> str:
-    """Enforce uppercase currency or token symbol."""
+    """Enforce ASCII currency or token symbol (e.g. OP, OPx, ETH, USDC, USD)."""
     if not isinstance(value, str) or not CURRENCY_RE.match(value):
         raise ValueError(
-            f"Currency must be 2-12 uppercase alphanumeric chars (e.g. OP, ETH, USDC, USD); got {value!r}"
+            f"Currency must be 2-12 ASCII alphanumeric chars starting with A-Z (e.g. OP, OPx, ETH, USDC); got {value!r}"
         )
     return value
 
