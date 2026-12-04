@@ -28,9 +28,9 @@ stratum-evidence = "evidence.cli:main"
 stratum-risk = "risk.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["evidence", "risk"]
+packages = ["evidence", "risk", "app"]
 
 [tool.pytest.ini_options]
-testpaths = ["evidence/tests", "risk/tests"]
+testpaths = ["evidence/tests", "risk/tests", "app/tests"]
 pythonpath = ["."]
 addopts = "-q"

@@ -21,7 +21,7 @@ This repository hosts the shared workspace for **STRATUM**.
 ```powershell
 # 1. Create Python 3.12 virtual environment and install dependencies
 uv venv --python 3.12 .venv
-.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+uv pip install --python .venv\Scripts\python.exe -e ".[dev]"
 
 # 2. Validate frozen raw snapshot hashes and rebuild offline
 .\.venv\Scripts\python.exe -m evidence.cli validate-snapshot --snapshot-id real-v2
@@ -31,10 +31,19 @@ uv venv --python 3.12 .venv
 # 3. Query a real grant trace and raw evidence pointer
 .\.venv\Scripts\python.exe -m evidence.cli trace --snapshot-id real-v2 --grant-id grant:optimism-retro-funding:s8-m11:openzeppelin-contracts-939241af
 
-# 4. Run Member 1 unit, contract, conservation, and real-data smoke tests
-.\.venv\Scripts\python.exe -m pytest evidence/tests -v
+# 4. Run the merged Member 1 and Member 2 suites
+.\.venv\Scripts\python.exe -m pytest evidence/tests risk/tests app/tests -v
 ```
 
 To replay the historical `demo-v1` with its original attribution rules, set
 `STRATUM_METHOD_VERSION=evidence-v1.0.0` for that command. The `real-v2` export
 is the current consumer input; its `UNKNOWN` funding values must stay null.
+
+## Local integrated preview
+
+Run `.\.venv\Scripts\python.exe -m app.server --port 8000` and open
+[http://127.0.0.1:8000/](http://127.0.0.1:8000/). Startup validates the frozen
+`real-v2` evidence and runs Member 2's risk engine over its export. The preview
+serves package, grant, transfer, graph, blast-radius, and evidence endpoints
+under `/api/`. It refuses synthetic or mismatched data. See
+`docs/integration_status.md` for the remaining teammate modules.
