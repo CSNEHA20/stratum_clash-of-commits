@@ -1,0 +1,145 @@
+{
+  "manifest_version": "1.0.0",
+  "dataset_status": "REAL",
+  "accessed_date": "2026-12-04",
+  "as_of_date": "2026-12-01",
+  "trailing_window": {
+    "period_start": "2025-12-01",
+    "period_end": "2026-12-01"
+  },
+  "selected_grant_round": {
+    "program_id": "grant_program:optimism-retro-funding",
+    "program_name": "Optimism Retro Funding",
+    "round_id": "s8-devtooling",
+    "round_name": "Season 8 — DevTooling (Measurement Periods M7–M11)",
+    "chain_id": 10,
+    "chain_name": "Optimism Mainnet",
+    "funding_assets": [
+      {
+        "asset_id": "eip155:10/erc20:0x4200000000000000000000000000000000000042",
+        "symbol": "OP",
+        "decimals": 18,
+        "role": "Underlying governance/grant token (award denomination and unwrapped ERC-20)"
+      },
+      {
+        "asset_id": "eip155:10/erc20:0x1828bff08bd244f7990eddcd9b19cc654b33cdb4",
+        "symbol": "OPx",
+        "decimals": 18,
+        "role": "Superfluid OP SuperToken used by Retro Funding S8 delivery Safe 0x3f750de67a00e8606ac74c298e4f910c721e1e37"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src:optimism-retro-funding-repo",
+      "name": "Optimism Retro-Funding Official Results Repository",
+      "source_type": "grant_registry",
+      "base_url": "https://github.com/ethereum-optimism/Retro-Funding",
+      "pinned_commit": "24c3bad69a0d7a5714f03decaebf44c999b6598c",
+      "pinned_commit_date": "2026-01-08T21:15:58Z",
+      "raw_endpoints": [
+        "https://raw.githubusercontent.com/ethereum-optimism/Retro-Funding/24c3bad69a0d7a5714f03decaebf44c999b6598c/results/S8/M7/outputs/devtooling__results.json",
+        "https://raw.githubusercontent.com/ethereum-optimism/Retro-Funding/24c3bad69a0d7a5714f03decaebf44c999b6598c/results/S8/M8/outputs/devtooling__results.json",
+        "https://raw.githubusercontent.com/ethereum-optimism/Retro-Funding/24c3bad69a0d7a5714f03decaebf44c999b6598c/results/S8/M9/outputs/devtooling__results.json",
+        "https://raw.githubusercontent.com/ethereum-optimism/Retro-Funding/24c3bad69a0d7a5714f03decaebf44c999b6598c/results/S8/M10/outputs/devtooling__results.json",
+        "https://raw.githubusercontent.com/ethereum-optimism/Retro-Funding/24c3bad69a0d7a5714f03decaebf44c999b6598c/results/S8/M11/outputs/devtooling__results.json",
+        "https://raw.githubusercontent.com/ethereum-optimism/Retro-Funding/24c3bad69a0d7a5714f03decaebf44c999b6598c/docs/s7-devtooling.md"
+      ],
+      "access_method": "HTTPS raw JSON/CSV fetch (no API key required)",
+      "license": "MIT",
+      "license_verified": true,
+      "rate_limit": "GitHub raw CDN (unmetered for small static snapshots); GitHub REST API 60 req/hr unauthenticated, 5000 req/hr with GITHUB_TOKEN",
+      "completeness": "Complete published op_reward allocations per project for S7 M1–M6 and S8 M7–M11; does NOT include recipient wallet addresses or payout tx hashes",
+      "accessed_at": "2026-12-04T13:55:00Z"
+    },
+    {
+      "source_id": "src:oso-oss-directory",
+      "name": "Open Source Observer — OSS Directory",
+      "source_type": "grant_registry",
+      "base_url": "https://github.com/opensource-observer/oss-directory",
+      "pinned_commit": "4842aa3ac634b254e5a4b6ae1b7b53f199cc47c0",
+      "pinned_commit_date": "2026-11-24T08:24:35Z",
+      "raw_endpoints": [
+        "https://raw.githubusercontent.com/opensource-observer/oss-directory/4842aa3ac634b254e5a4b6ae1b7b53f199cc47c0/data/projects/o/openzeppelin.yaml",
+        "https://raw.githubusercontent.com/opensource-observer/oss-directory/4842aa3ac634b254e5a4b6ae1b7b53f199cc47c0/data/projects/e/ethers-io.yaml",
+        "https://raw.githubusercontent.com/opensource-observer/oss-directory/4842aa3ac634b254e5a4b6ae1b7b53f199cc47c0/data/projects/h/hardhat-nomicfoundation.yaml",
+        "https://raw.githubusercontent.com/opensource-observer/oss-directory/4842aa3ac634b254e5a4b6ae1b7b53f199cc47c0/data/projects/w/wevm.yaml",
+        "https://raw.githubusercontent.com/opensource-observer/oss-directory/4842aa3ac634b254e5a4b6ae1b7b53f199cc47c0/data/projects/s/solady-vectorized.yaml",
+        "https://raw.githubusercontent.com/opensource-observer/oss-directory/4842aa3ac634b254e5a4b6ae1b7b53f199cc47c0/data/projects/s/solhint-protofire.yaml",
+        "https://raw.githubusercontent.com/opensource-observer/oss-directory/4842aa3ac634b254e5a4b6ae1b7b53f199cc47c0/data/projects/p/prettier-solidity.yaml",
+        "https://raw.githubusercontent.com/opensource-observer/oss-directory/4842aa3ac634b254e5a4b6ae1b7b53f199cc47c0/data/projects/s/solidity-coverage-sc-forks.yaml",
+        "https://raw.githubusercontent.com/opensource-observer/oss-directory/4842aa3ac634b254e5a4b6ae1b7b53f199cc47c0/data/projects/p/paulmillr.yaml"
+      ],
+      "access_method": "HTTPS raw YAML fetch (no API key required)",
+      "license": "Apache-2.0",
+      "license_verified": true,
+      "rate_limit": "GitHub raw CDN",
+      "completeness": "Maps projects to GitHub orgs/repos, npm packages, and verified payout wallets for most Retro Funding projects; missing wallets for solidity-coverage and paulmillr",
+      "accessed_at": "2026-12-04T13:58:00Z"
+    },
+    {
+      "source_id": "src:optimism-blockscout-v2",
+      "name": "Optimism Blockscout REST API v2",
+      "source_type": "block_explorer",
+      "base_url": "https://explorer.optimism.io/api/v2",
+      "raw_endpoints": [
+        "https://explorer.optimism.io/api/v2/tokens/0x4200000000000000000000000000000000000042",
+        "https://explorer.optimism.io/api/v2/addresses/0x3f750de67A00e8606aC74c298e4F910c721e1e37/token-transfers?type=ERC-20",
+        "https://explorer.optimism.io/api/v2/transactions/0x0ae206bd0c01f27c30b3d82b60a75af91f8ddc27b245134b7261a8d814da5cda/token-transfers",
+        "https://explorer.optimism.io/api/v2/transactions/0x5630bab2007184388d3c213f70669c75b586d7d15a708121003da59037e7e783/token-transfers",
+        "https://explorer.optimism.io/api/v2/transactions/0x5c38e53651763042fedbffa6971aabce626e3bedf38ca01a82b37ff8ed36fb13/token-transfers"
+      ],
+      "access_method": "Public REST JSON (note: optimism.blockscout.com 301-redirects to explorer.optimism.io)",
+      "license": "Public blockchain data via Blockscout open API (rate-limited public instance)",
+      "license_verified": true,
+      "rate_limit": "Unauthenticated public burst limit (~5–10 req/sec; exact quota header not published)",
+      "completeness": "Complete ERC-20 Transfer log history on Optimism Mainnet; includes spam/spoof tokens that must be filtered by exact contract address",
+      "accessed_at": "2026-12-04T13:59:00Z"
+    },
+    {
+      "source_id": "src:optimism-mainnet-rpc",
+      "name": "Optimism Mainnet Public JSON-RPC",
+      "source_type": "chain_rpc",
+      "base_url": "https://mainnet.optimism.io",
+      "raw_endpoints": ["https://mainnet.optimism.io"],
+      "access_method": "JSON-RPC 2.0 POST (eth_chainId, eth_getTransactionByHash, eth_getTransactionReceipt, eth_getBlockByNumber)",
+      "license": "Public blockchain state",
+      "license_verified": true,
+      "rate_limit": "Public rate-limited endpoint; snapshot receipts locally via Module 2",
+      "completeness": "Authoritative execution status, block hash, and raw Transfer event logs for chain_id=10",
+      "accessed_at": "2026-12-04T14:00:00Z"
+    },
+    {
+      "source_id": "src:deps-dev-v3alpha",
+      "name": "Google Open Source Insights (deps.dev) API v3alpha",
+      "source_type": "deps_dev_api",
+      "base_url": "https://api.deps.dev/v3alpha",
+      "raw_endpoints": [
+        "https://api.deps.dev/v3alpha/systems/npm/packages/ethers/versions/6.17.0:dependencies",
+        "https://api.deps.dev/v3alpha/systems/npm/packages/viem/versions/2.21.0:dependencies",
+        "https://api.deps.dev/v3alpha/systems/npm/packages/hardhat/versions/2.22.17:dependencies"
+      ],
+      "access_method": "Public HTTPS GET (no API key required)",
+      "license": "CC-BY 4.0 (deps.dev documentation)",
+      "license_verified": true,
+      "rate_limit": "Public fair-use rate limit (exact numeric header not returned)",
+      "completeness": "Complete dependency graphs for indexed stable versions; newly released versions (e.g. viem@2.58.10, hardhat@3.24.0) exhibit indexing lag with empty nodes[]",
+      "accessed_at": "2026-12-04T14:01:00Z"
+    },
+    {
+      "source_id": "src:github-rest-api",
+      "name": "GitHub REST API v3 & Raw Content",
+      "source_type": "github_api",
+      "base_url": "https://api.github.com",
+      "raw_endpoints": [
+        "https://raw.githubusercontent.com/ethers-io/ethers.js/main/.github/FUNDING.yml"
+      ],
+      "access_method": "HTTPS GET (optional Bearer GITHUB_TOKEN)",
+      "license": "Public repository metadata per GitHub Terms of Service & repo OSS licenses (MIT / Apache-2.0 / GPL-3.0)",
+      "license_verified": true,
+      "rate_limit": "Verified x-ratelimit-limit: 60 req/hr unauthenticated; 5000 req/hr authenticated",
+      "completeness": "Public contributors, commits, and releases available; merge/publish permissions require admin access and remain null/UNKNOWN publicly",
+      "accessed_at": "2026-12-04T14:00:00Z"
+    }
+  ]
+}

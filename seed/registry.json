@@ -1,0 +1,485 @@
+{
+  "registry_version": "1.0.0",
+  "dataset_status": "REAL",
+  "ecosystem": "npm",
+  "as_of_date": "2026-12-01",
+  "period_start": "2025-12-01",
+  "period_end": "2026-12-01",
+  "selected_program": {
+    "program_id": "grant_program:optimism-retro-funding",
+    "round_id": "s8-devtooling",
+    "chain_id": 10,
+    "canonical_op_token": "0x4200000000000000000000000000000000000042",
+    "superfluid_opx_token": "0x1828bff08bd244f7990eddcd9b19cc654b33cdb4"
+  },
+  "wallets": [
+    {
+      "wallet_id": "wallet:eip155:10:0xbc125d485ee2f414c84674085538118265d3f168",
+      "chain_id": 10,
+      "address": "0xbc125d485ee2f414c84674085538118265d3f168",
+      "owner_entity_id": "project:openzeppelin-contracts",
+      "owner_name": "OpenZeppelin Contracts",
+      "wallet_type": "safe",
+      "preliminary_ownership_label": "DOCUMENTED",
+      "evidence_url": "https://raw.githubusercontent.com/opensource-observer/oss-directory/4842aa3ac634b254e5a4b6ae1b7b53f199cc47c0/data/projects/o/openzeppelin.yaml",
+      "record_locator": "$.blockchain[0]",
+      "notes": "Published Optimism Safe in OSS Directory; Safe signer list alone does not upgrade label to OWNERSHIP_VERIFIED."
+    },
+    {
+      "wallet_id": "wallet:eip155:10:0x8ba1f109551bd432803012645ac136ddd64dba72",
+      "chain_id": 10,
+      "address": "0x8ba1f109551bd432803012645ac136ddd64dba72",
+      "owner_entity_id": "project:ethers-js",
+      "owner_name": "Ethers.js (ricmoo.firefly.eth)",
+      "wallet_type": "eoa",
+      "preliminary_ownership_label": "DOCUMENTED",
+      "evidence_url": "https://raw.githubusercontent.com/opensource-observer/oss-directory/4842aa3ac634b254e5a4b6ae1b7b53f199cc47c0/data/projects/e/ethers-io.yaml",
+      "record_locator": "$.blockchain[0]",
+      "notes": "Published as ricmoo.firefly.eth in OSS Directory and referenced across ethers.js grant profiles."
+    },
+    {
+      "wallet_id": "wallet:eip155:10:0xbfff244f4f76f5f983e320f1d4708a7c91e7d3d2",
+      "chain_id": 10,
+      "address": "0xbfff244f4f76f5f983e320f1d4708a7c91e7d3d2",
+      "owner_entity_id": "project:hardhat",
+      "owner_name": "Hardhat (Nomic Foundation)",
+      "wallet_type": "safe",
+      "preliminary_ownership_label": "DOCUMENTED",
+      "evidence_url": "https://raw.githubusercontent.com/opensource-observer/oss-directory/4842aa3ac634b254e5a4b6ae1b7b53f199cc47c0/data/projects/h/hardhat-nomicfoundation.yaml",
+      "record_locator": "$.blockchain[0]",
+      "notes": "Published Optimism Safe for Hardhat in OSS Directory."
+    },
+    {
+      "wallet_id": "wallet:eip155:10:0x4557b18e779944bfe9d78a672452331c186a9f48",
+      "chain_id": 10,
+      "address": "0x4557b18e779944bfe9d78a672452331c186a9f48",
+      "owner_entity_id": "project:wevm",
+      "owner_name": "wevm (viem & wagmi Optimism Safe)",
+      "wallet_type": "safe",
+      "preliminary_ownership_label": "DOCUMENTED",
+      "evidence_url": "https://raw.githubusercontent.com/opensource-observer/oss-directory/4842aa3ac634b254e5a4b6ae1b7b53f199cc47c0/data/projects/w/wevm.yaml",
+      "record_locator": "$.blockchain[0]",
+      "notes": "Published Optimism Safe for wevm; zero ERC-20 transfers observed as of snapshot check."
+    },
+    {
+      "wallet_id": "wallet:eip155:10:0xd2135cfb216b74109775236e36d4b433f1df507b",
+      "chain_id": 10,
+      "address": "0xd2135cfb216b74109775236e36d4b433f1df507b",
+      "owner_entity_id": "project:wevm",
+      "owner_name": "wevm (wevm.eth EOA)",
+      "wallet_type": "eoa",
+      "preliminary_ownership_label": "DOCUMENTED",
+      "evidence_url": "https://raw.githubusercontent.com/opensource-observer/oss-directory/4842aa3ac634b254e5a4b6ae1b7b53f199cc47c0/data/projects/w/wevm.yaml",
+      "record_locator": "$.blockchain[1]",
+      "notes": "Published any_evm EOA (wevm.eth) for wevm."
+    },
+    {
+      "wallet_id": "wallet:eip155:10:0x1f5d295778796a8b9f29600a585ab73d452acb1c",
+      "chain_id": 10,
+      "address": "0x1f5d295778796a8b9f29600a585ab73d452acb1c",
+      "owner_entity_id": "project:solady",
+      "owner_name": "Solady (vectorized.eth)",
+      "wallet_type": "eoa",
+      "preliminary_ownership_label": "DOCUMENTED",
+      "evidence_url": "https://raw.githubusercontent.com/opensource-observer/oss-directory/4842aa3ac634b254e5a4b6ae1b7b53f199cc47c0/data/projects/s/solady-vectorized.yaml",
+      "record_locator": "$.blockchain[0]",
+      "notes": "Published EOA; explorer history contains lookalike spam tokens (e.g. Unicode hair-space OP) requiring strict contract-address filtering."
+    },
+    {
+      "wallet_id": "wallet:eip155:10:0x63d6287d5b853ccfedba1247fbeb9a40512f709a",
+      "chain_id": 10,
+      "address": "0x63d6287d5b853ccfedba1247fbeb9a40512f709a",
+      "owner_entity_id": "project:solhint",
+      "owner_name": "Solhint (Protofire Optimism Safe)",
+      "wallet_type": "safe",
+      "preliminary_ownership_label": "DOCUMENTED",
+      "evidence_url": "https://raw.githubusercontent.com/opensource-observer/oss-directory/4842aa3ac634b254e5a4b6ae1b7b53f199cc47c0/data/projects/s/solhint-protofire.yaml",
+      "record_locator": "$.blockchain[1]",
+      "notes": "Published Optimism Safe in OSS Directory; note S8 M11 8471.83 OPx payout went to a different address (0x69ecafba...), creating a real review/conflict case."
+    },
+    {
+      "wallet_id": "wallet:eip155:10:0xfc756d8632a19cebd76560ce0a6967279e32131b",
+      "chain_id": 10,
+      "address": "0xfc756d8632a19cebd76560ce0a6967279e32131b",
+      "owner_entity_id": "project:prettier-solidity",
+      "owner_name": "Prettier Solidity EOA",
+      "wallet_type": "eoa",
+      "preliminary_ownership_label": "DOCUMENTED",
+      "evidence_url": "https://raw.githubusercontent.com/opensource-observer/oss-directory/4842aa3ac634b254e5a4b6ae1b7b53f199cc47c0/data/projects/p/prettier-solidity.yaml",
+      "record_locator": "$.blockchain[0]",
+      "notes": "Published any_evm wallet in OSS Directory."
+    },
+    {
+      "wallet_id": "wallet:eip155:10:0x3f750de67a00e8606ac74c298e4f910c721e1e37",
+      "chain_id": 10,
+      "address": "0x3f750de67a00e8606ac74c298e4f910c721e1e37",
+      "owner_entity_id": "treasury:optimism-retro-funding-s8-delivery",
+      "owner_name": "Optimism Retro Funding S8 OPx Delivery SafeProxy",
+      "wallet_type": "safe",
+      "preliminary_ownership_label": "INFERRED",
+      "evidence_url": "https://explorer.optimism.io/api/v2/transactions/0xb11f02c82a1aa10ea3d84f76f87f75a34a30ec8a77a406b4e8d7a497dd1b9a52/token-transfers",
+      "record_locator": "log:160",
+      "notes": "Funded with 3,650,000 OP on 2025-08-27 from 0x2501c477d0a35545a387aa4a3eee4292a9a8b3f0 and disburses exact S8 OPx grant amounts; kept INFERRED until matched to a primary Optimism governance address registry URL."
+    }
+  ],
+  "candidate_traces": [
+    {
+      "trace_id": "trace:s8-m11:openzeppelin-contracts",
+      "is_primary_flagship": true,
+      "grant_record": {
+        "grant_id": "grant:optimism-retro-funding:s8-m11:openzeppelin-contracts",
+        "source_url": "https://raw.githubusercontent.com/ethereum-optimism/Retro-Funding/24c3bad69a0d7a5714f03decaebf44c999b6598c/results/S8/M11/outputs/devtooling__results.json",
+        "record_locator": "$[1]",
+        "op_atlas_id": "0x939241afa4c4b9e1dda6b8250baa8f04fa8b0debce738cfd324c0b18f9926d25",
+        "oso_project_id": "qG8wMwZc0z2iMNGmqEbE0yJCaHgGkvQgKL7w5NNjr2E=",
+        "awarded_amount": "25000.0",
+        "currency": "OP"
+      },
+      "payout_transactions": [
+        {
+          "step": "delivery_safe_to_recipient_safe",
+          "chain_id": 10,
+          "tx_hash": "0x0ae206bd0c01f27c30b3d82b60a75af91f8ddc27b245134b7261a8d814da5cda",
+          "locator": "log:72",
+          "block_number": 148142825,
+          "block_hash": "0xaea27d48c389186d4035f5fcdcc22b8016b4c9cf77fd882f74a0a1bc48b12154",
+          "timestamp": "2026-02-23T22:07:07Z",
+          "token_symbol": "OPx",
+          "token_contract": "0x1828bff08bd244f7990eddcd9b19cc654b33cdb4",
+          "amount_raw": "25000000000000000000000",
+          "amount": "25000",
+          "from_address": "0x3f750de67a00e8606ac74c298e4f910c721e1e37",
+          "to_address": "0xbc125d485ee2f414c84674085538118265d3f168"
+        },
+        {
+          "step": "recipient_safe_superfluid_unwrap_not_new_funding",
+          "chain_id": 10,
+          "tx_hash": "0x3db9aca4e1a52769da53f7f3cfa25dd128d39a5e9c078fb5ba9ef647b0815f31",
+          "locator": "log:101",
+          "block_number": 148258125,
+          "block_hash": "0xac17a09cdf7eff4ace2b335d75538d7c87c3ecb4d679beca9d8ef0450f06186a",
+          "timestamp": "2026-02-26T14:10:27Z",
+          "token_symbol": "OP",
+          "token_contract": "0x4200000000000000000000000000000000000042",
+          "amount_raw": "25000000000000000000000",
+          "amount": "25000",
+          "from_address": "0x1828bff08bd244f7990eddcd9b19cc654b33cdb4",
+          "to_address": "0xbc125d485ee2f414c84674085538118265d3f168"
+        }
+      ],
+      "missing_contributor_hop": {
+        "documented": false,
+        "observed_onward_tx_hash": "0x5a756c5f9195e569737febff2563c75b68458c9c28b10a48060397c982f01a2f",
+        "observed_onward_to": "0xb494e49b78d5901ea95dd0a71f04358f48204dfe",
+        "treatment": "STOP_AT_FUNDED_PROJECT — Onward recipient 0xb494e49b... has no public contributor ownership evidence; excluded from new funding totals per flow conservation."
+      }
+    },
+    {
+      "trace_id": "trace:s8-m7-m10:ethers-js",
+      "is_primary_flagship": false,
+      "grant_record": {
+        "grant_id": "grant:optimism-retro-funding:s8-m7-m11:ethers-js",
+        "source_url": "https://raw.githubusercontent.com/ethereum-optimism/Retro-Funding/24c3bad69a0d7a5714f03decaebf44c999b6598c/results/S8/M11/outputs/devtooling__results.json",
+        "record_locator": "$[16]",
+        "op_atlas_id": "0xa3d07f453f70d844196d89d79848aa2e70a0bd8b38bf0f493cba1547bb3bca5e",
+        "oso_project_id": "OhSYsbVtaKOxdKm1wJ5WpNfFwiQtMhvVqx11g04Dj6s=",
+        "awarded_amount": "125000.0",
+        "currency": "OP",
+        "notes": "5 periods (M7–M11) × 25,000.0 OP awarded = 125,000.0 OP; 100,000.0 OPx paid in tx 0x5630bab2... on 2026-01-30 (M7–M10)."
+      },
+      "payout_transactions": [
+        {
+          "step": "delivery_safe_to_recipient_wallet",
+          "chain_id": 10,
+          "tx_hash": "0x5630bab2007184388d3c213f70669c75b586d7d15a708121003da59037e7e783",
+          "locator": "log:335",
+          "block_number": 147077051,
+          "block_hash": "0x9a1d8459d5a1b32e6b441c618b5e48c5bfcdecb1347e32e77df1029e22387295",
+          "timestamp": "2026-01-30T00:00:00Z",
+          "token_symbol": "OPx",
+          "token_contract": "0x1828bff08bd244f7990eddcd9b19cc654b33cdb4",
+          "amount_raw": "100000000000000000000000",
+          "amount": "100000",
+          "from_address": "0x3f750de67a00e8606ac74c298e4f910c721e1e37",
+          "to_address": "0x8ba1f109551bd432803012645ac136ddd64dba72"
+        }
+      ],
+      "missing_contributor_hop": {
+        "documented": false,
+        "observed_onward_tx_hash": null,
+        "observed_onward_to": null,
+        "treatment": "STOP_AT_FUNDED_PROJECT — Ethers.js is led by sole primary author ricmoo; downstream npm dependencies (@noble/curves, @noble/hashes) receive zero automatic inheritance."
+      }
+    },
+    {
+      "trace_id": "trace:s8-m7-m11:hardhat",
+      "is_primary_flagship": false,
+      "grant_record": {
+        "grant_id": "grant:optimism-retro-funding:s8-m7-m11:hardhat",
+        "source_url": "https://raw.githubusercontent.com/ethereum-optimism/Retro-Funding/24c3bad69a0d7a5714f03decaebf44c999b6598c/results/S8/M11/outputs/devtooling__results.json",
+        "record_locator": "$[14]",
+        "op_atlas_id": "0x670a2982f6d7786b58a8399bcabc23246365b21e533a97945e055791fc235e64",
+        "oso_project_id": "PyhUZNx6BtNb32p2YMEx2h6WrGOesDqk/rV1nuWAE3I=",
+        "awarded_amount": "125000.0",
+        "currency": "OP",
+        "notes": "5 periods (M7–M11) × 25,000.0 OP = 125,000.0 OP matched by 125,000.0 OPx payout on 2026-03-10."
+      },
+      "payout_transactions": [
+        {
+          "step": "delivery_safe_to_recipient_safe",
+          "chain_id": 10,
+          "tx_hash": "0x5c38e53651763042fedbffa6971aabce626e3bedf38ca01a82b37ff8ed36fb13",
+          "locator": "log:176",
+          "block_number": 148773088,
+          "block_hash": "0xae605ac1a078c3dc52bdeb7cdc6087e07c2996905d068d0ec962c587221495c9",
+          "timestamp": "2026-03-10T00:00:00Z",
+          "token_symbol": "OPx",
+          "token_contract": "0x1828bff08bd244f7990eddcd9b19cc654b33cdb4",
+          "amount_raw": "125000000000000000000000",
+          "amount": "125000",
+          "from_address": "0x3f750de67a00e8606ac74c298e4f910c721e1e37",
+          "to_address": "0xbfff244f4f76f5f983e320f1d4708a7c91e7d3d2"
+        }
+      ],
+      "missing_contributor_hop": {
+        "documented": false,
+        "observed_onward_tx_hash": "0x2625c62956f8cf4083e0bb39a35ba3aef0b901ec738957e26fb6c5fb10cde061",
+        "observed_onward_to": "0x9ee46242de000000000000000000000000000000",
+        "treatment": "STOP_AT_FUNDED_PROJECT — Downstream treasury transfer after OPx unwrap is not contributor-attributed without ownership evidence."
+      }
+    }
+  ],
+  "packages": [
+    {
+      "package_id": "package:npm:@openzeppelin/contracts@5.6.1",
+      "name": "@openzeppelin/contracts",
+      "version": "5.6.1",
+      "repository_id": "repository:github:openzeppelin/openzeppelin-contracts",
+      "project_id": "project:openzeppelin-contracts",
+      "is_grant_recipient": true,
+      "grant_round_locator": "results/S8/M11/outputs/devtooling__results.json#$[1]",
+      "inherits_upstream_grant_funding": false,
+      "role": "recipient_root"
+    },
+    {
+      "package_id": "package:npm:ethers@6.17.0",
+      "name": "ethers",
+      "version": "6.17.0",
+      "repository_id": "repository:github:ethers-io/ethers.js",
+      "project_id": "project:ethers-js",
+      "is_grant_recipient": true,
+      "grant_round_locator": "results/S8/M11/outputs/devtooling__results.json#$[16]",
+      "inherits_upstream_grant_funding": false,
+      "role": "recipient_root"
+    },
+    {
+      "package_id": "package:npm:hardhat@2.22.17",
+      "name": "hardhat",
+      "version": "2.22.17",
+      "repository_id": "repository:github:nomicfoundation/hardhat",
+      "project_id": "project:hardhat",
+      "is_grant_recipient": true,
+      "grant_round_locator": "results/S8/M11/outputs/devtooling__results.json#$[14]",
+      "inherits_upstream_grant_funding": false,
+      "role": "recipient_root",
+      "notes": "Pinned to 2.22.17 because 3.24.0 has empty deps.dev nodes[] due to indexing lag."
+    },
+    {
+      "package_id": "package:npm:viem@2.21.0",
+      "name": "viem",
+      "version": "2.21.0",
+      "repository_id": "repository:github:wevm/viem",
+      "project_id": "project:wevm",
+      "is_grant_recipient": true,
+      "grant_round_locator": "results/S8/M11/outputs/devtooling__results.json#$[5]",
+      "inherits_upstream_grant_funding": false,
+      "role": "recipient_root",
+      "notes": "Pinned to 2.21.0 for complete deps.dev dependency graph coverage (2.58.10 has deps.dev indexing lag)."
+    },
+    {
+      "package_id": "package:npm:wagmi@2.14.11",
+      "name": "wagmi",
+      "version": "2.14.11",
+      "repository_id": "repository:github:wevm/wagmi",
+      "project_id": "project:wevm",
+      "is_grant_recipient": true,
+      "grant_round_locator": "results/S8/M11/outputs/devtooling__results.json#$[9]",
+      "inherits_upstream_grant_funding": false,
+      "role": "recipient_root"
+    },
+    {
+      "package_id": "package:npm:@wagmi/core@2.16.3",
+      "name": "@wagmi/core",
+      "version": "2.16.3",
+      "repository_id": "repository:github:wevm/wagmi",
+      "project_id": "project:wevm",
+      "is_grant_recipient": true,
+      "grant_round_locator": "results/S8/M11/outputs/devtooling__results.json#$[9]",
+      "inherits_upstream_grant_funding": false,
+      "role": "recipient_monorepo_subpackage",
+      "notes": "Shares wevm/wagmi monorepo with wagmi; package-level split is undocumented and must not be double counted."
+    },
+    {
+      "package_id": "package:npm:solady@0.1.27",
+      "name": "solady",
+      "version": "0.1.27",
+      "repository_id": "repository:github:vectorized/solady",
+      "project_id": "project:solady",
+      "is_grant_recipient": true,
+      "grant_round_locator": "results/S8/M11/outputs/devtooling__results.json#$[17]",
+      "inherits_upstream_grant_funding": false,
+      "role": "recipient_root"
+    },
+    {
+      "package_id": "package:npm:solidity-coverage@0.8.17",
+      "name": "solidity-coverage",
+      "version": "0.8.17",
+      "repository_id": "repository:github:sc-forks/solidity-coverage",
+      "project_id": "project:solidity-coverage",
+      "is_grant_recipient": true,
+      "grant_round_locator": "results/S8/M11/outputs/devtooling__results.json#$[91]",
+      "inherits_upstream_grant_funding": false,
+      "role": "recipient_missing_wallet",
+      "notes": "Awarded 11,798.47 OP in S8 M11, but OSS Directory has no published wallet address."
+    },
+    {
+      "package_id": "package:npm:solhint@6.2.5",
+      "name": "solhint",
+      "version": "6.2.5",
+      "repository_id": "repository:github:protofire/solhint",
+      "project_id": "project:solhint",
+      "is_grant_recipient": true,
+      "grant_round_locator": "results/S8/M11/outputs/devtooling__results.json#$[54]",
+      "inherits_upstream_grant_funding": false,
+      "role": "recipient_unmatched_payout_wallet",
+      "notes": "Awarded 8,471.83 OP in S8 M11; exact 8,471.83 OPx transfer went to 0x69ecafba... rather than published Safe 0x63d6287d...."
+    },
+    {
+      "package_id": "package:npm:prettier-plugin-solidity@2.5.0",
+      "name": "prettier-plugin-solidity",
+      "version": "2.5.0",
+      "repository_id": "repository:github:prettier-solidity/prettier-plugin-solidity",
+      "project_id": "project:prettier-solidity",
+      "is_grant_recipient": true,
+      "grant_round_locator": "results/S8/M11/outputs/devtooling__results.json#$[119]",
+      "inherits_upstream_grant_funding": false,
+      "role": "recipient_root"
+    },
+    {
+      "package_id": "package:npm:@noble/curves@2.4.0",
+      "name": "@noble/curves",
+      "version": "2.4.0",
+      "repository_id": "repository:github:paulmillr/noble-curves",
+      "project_id": "project:paulmillr-noble",
+      "is_grant_recipient": false,
+      "grant_round_locator": null,
+      "inherits_upstream_grant_funding": false,
+      "role": "dependency_only",
+      "notes": "Direct cryptographic dependency of ethers and viem; zero S8 DevTooling award and no wallet in OSS Directory -> funding UNKNOWN (null)."
+    },
+    {
+      "package_id": "package:npm:@noble/hashes@2.4.0",
+      "name": "@noble/hashes",
+      "version": "2.4.0",
+      "repository_id": "repository:github:paulmillr/noble-hashes",
+      "project_id": "project:paulmillr-noble",
+      "is_grant_recipient": false,
+      "grant_round_locator": null,
+      "inherits_upstream_grant_funding": false,
+      "role": "dependency_only",
+      "notes": "Direct dependency of ethers, viem, @noble/curves, @scure/bip39, @scure/bip32; funding UNKNOWN (null)."
+    },
+    {
+      "package_id": "package:npm:@scure/bip39@2.4.0",
+      "name": "@scure/bip39",
+      "version": "2.4.0",
+      "repository_id": "repository:github:paulmillr/scure-bip39",
+      "project_id": "project:paulmillr-noble",
+      "is_grant_recipient": false,
+      "grant_round_locator": null,
+      "inherits_upstream_grant_funding": false,
+      "role": "dependency_only"
+    },
+    {
+      "package_id": "package:npm:@scure/bip32@2.4.0",
+      "name": "@scure/bip32",
+      "version": "2.4.0",
+      "repository_id": "repository:github:paulmillr/scure-bip32",
+      "project_id": "project:paulmillr-noble",
+      "is_grant_recipient": false,
+      "grant_round_locator": null,
+      "inherits_upstream_grant_funding": false,
+      "role": "dependency_only"
+    },
+    {
+      "package_id": "package:npm:@scure/base@2.4.0",
+      "name": "@scure/base",
+      "version": "2.4.0",
+      "repository_id": "repository:github:paulmillr/scure-base",
+      "project_id": "project:paulmillr-noble",
+      "is_grant_recipient": false,
+      "grant_round_locator": null,
+      "inherits_upstream_grant_funding": false,
+      "role": "dependency_only"
+    },
+    {
+      "package_id": "package:npm:@adraffy/ens-normalize@1.10.1",
+      "name": "@adraffy/ens-normalize",
+      "version": "1.10.1",
+      "repository_id": "repository:github:adraffy/ens-normalize.js",
+      "project_id": null,
+      "is_grant_recipient": false,
+      "grant_round_locator": null,
+      "inherits_upstream_grant_funding": false,
+      "role": "dependency_only",
+      "notes": "Direct ENS normalization dependency of both ethers and viem; funding UNKNOWN (null)."
+    },
+    {
+      "package_id": "package:npm:abitype@1.3.0",
+      "name": "abitype",
+      "version": "1.3.0",
+      "repository_id": "repository:github:wevm/abitype",
+      "project_id": "project:wevm",
+      "is_grant_recipient": false,
+      "grant_round_locator": null,
+      "inherits_upstream_grant_funding": false,
+      "role": "dependency_only",
+      "notes": "Maintained under wevm org and depended on by viem, but not named as separate S8 grant recipient; does not inherit viem grant automatically."
+    },
+    {
+      "package_id": "package:npm:aes-js@3.1.2",
+      "name": "aes-js",
+      "version": "3.1.2",
+      "repository_id": "repository:github:ricmoo/aes-js",
+      "project_id": null,
+      "is_grant_recipient": false,
+      "grant_round_locator": null,
+      "inherits_upstream_grant_funding": false,
+      "role": "dependency_only",
+      "notes": "Direct cipher dependency of ethers; does not inherit Ethers.js grant automatically."
+    },
+    {
+      "package_id": "package:npm:ws@8.23.1",
+      "name": "ws",
+      "version": "8.23.1",
+      "repository_id": "repository:github:websockets/ws",
+      "project_id": null,
+      "is_grant_recipient": false,
+      "grant_round_locator": null,
+      "inherits_upstream_grant_funding": false,
+      "role": "dependency_only",
+      "notes": "Direct WebSocket dependency of ethers, viem, and hardhat; funding UNKNOWN (null)."
+    },
+    {
+      "package_id": "package:npm:isows@1.0.7",
+      "name": "isows",
+      "version": "1.0.7",
+      "repository_id": "repository:github:wevm/isows",
+      "project_id": "project:wevm",
+      "is_grant_recipient": false,
+      "grant_round_locator": null,
+      "inherits_upstream_grant_funding": false,
+      "role": "dependency_only"
+    }
+  ]
+}

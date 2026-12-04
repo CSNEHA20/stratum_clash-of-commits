@@ -68,7 +68,7 @@ class EvidenceConfig(BaseModel):
         default=None, description="Ethereum Mainnet (chain_id=1) JSON-RPC URL"
     )
     blockscout_base_url: str = Field(
-        default="https://optimism.blockscout.com/api/v2",
+        default="https://explorer.optimism.io/api/v2",
         description="Public Blockscout REST base URL",
     )
     blockscout_api_key: SecretStr | None = Field(default=None, description="Blockscout API key")
