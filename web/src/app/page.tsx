@@ -10,24 +10,25 @@ import { Card, ErrorBanner, InfoBanner, KpiCard, LoadingState, StatusBadge } fro
 interface SummaryResponse {
   snapshot_id: string;
   dataset_status: string;
-  generated_at: string;
+  as_of: string;
   method_version: string;
   reproducibility_sha256: string;
-  counts: {
-    entities: number;
-    grants: number;
-    transfers: number;
-    packages_monitored: number;
-    evidence_records: number;
-    conflicts: number;
-    risk_excluded_count: number;
-    joel_mapper_nodes: number;
-    joel_mapper_root_context_edges: number;
-    joel_mapper_occurrences: number;
-  };
+  grant_count: number;
+  transfer_count: number;
+  package_count: number;
+  evidence_count: number;
+  edge_count: number;
+  conflict_count: number;
+  risk_excluded_count: number;
   limitations: string[];
-  joel_mapper_scope: string;
-  integrity_notice: string;
+  dependency_mapper: {
+    snapshot_id: string;
+    node_count: number;
+    root_context_edge_count: number;
+    unique_scoped_edge_count: number;
+    evidence_count: number;
+    scope_disclaimer: string;
+  };
 }
 
 const QUICK_LINKS = [
@@ -84,21 +85,21 @@ export default function OverviewPage() {
         </Link>
       </div>
 
-      <InfoBanner message={data.integrity_notice} />
+      <InfoBanner message="reproducibility_sha256 proves bundle byte integrity since export; it does NOT prove factual accuracy. Observed facts and scenario assumptions are strictly separated." />
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-        <KpiCard label="Real Grants" value={data.counts.grants} sub="Optimism S8 / Snapshot" tone="sky" />
-        <KpiCard label="Verified Transfers" value={data.counts.transfers} sub="On-chain RPC checked" tone="emerald" />
-        <KpiCard label="Evidence Records" value={data.counts.evidence_records} sub="Hashed provenance" tone="default" />
+        <KpiCard label="Real Grants" value={data.grant_count} sub="Optimism S8 / Snapshot" tone="sky" />
+        <KpiCard label="Verified Transfers" value={data.transfer_count} sub="On-chain RPC checked" tone="emerald" />
+        <KpiCard label="Evidence Records" value={data.evidence_count} sub="Hashed provenance" tone="default" />
         <KpiCard
           label="Dep Graph Nodes"
-          value={data.counts.joel_mapper_nodes}
-          sub={`${data.counts.joel_mapper_root_context_edges} root-context edges`}
+          value={data.dependency_mapper.node_count}
+          sub={`${data.dependency_mapper.root_context_edge_count} root-context edges`}
           tone="sky"
         />
         <KpiCard
           label="Excluded from Risk Rank"
-          value={`${data.counts.risk_excluded_count}/${data.counts.packages_monitored}`}
+          value={`${data.risk_excluded_count}/${data.package_count}`}
           sub="Missing confirmed funding/FX"
           tone="amber"
         />
@@ -145,7 +146,7 @@ export default function OverviewPage() {
               <div>
                 <div className="font-semibold text-slate-100">Evidence &amp; Attribution Engine (Member 1)</div>
                 <p className="mt-0.5 text-slate-400">
-                  {data.counts.grants} grants, {data.counts.transfers} RPC-verified transfers, {data.counts.evidence_records}{" "}
+                  {data.grant_count} grants, {data.transfer_count} RPC-verified transfers, {data.evidence_count}{" "}
                   evidence records, 3-dimension confidence labels.
                 </p>
               </div>
@@ -155,8 +156,8 @@ export default function OverviewPage() {
               <div>
                 <div className="font-semibold text-slate-100">Occurrence-Aware Dependency Mapper (Member 3)</div>
                 <p className="mt-0.5 text-slate-400">
-                  {data.counts.joel_mapper_nodes} nodes, {data.counts.joel_mapper_occurrences} installation occurrences,{" "}
-                  {data.counts.joel_mapper_root_context_edges} root-context edges. {data.joel_mapper_scope}
+                  {data.dependency_mapper.node_count} nodes, {data.dependency_mapper.root_context_edge_count} root-context edges,{" "}
+                  {data.dependency_mapper.evidence_count} evidence records. {data.dependency_mapper.scope_disclaimer}
                 </p>
               </div>
             </div>

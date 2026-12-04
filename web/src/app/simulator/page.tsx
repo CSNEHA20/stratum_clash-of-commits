@@ -8,38 +8,39 @@ import { useSnapshot } from "@/components/SnapshotContext";
 import { Card, ErrorBanner, KpiCard, LoadingState, ScenarioBanner, StatusBadge } from "@/components/ui";
 
 interface Alternative {
-  strategy_id: string;
+  alternative_id: string;
   label: string;
-  p10_cost_usd: number;
-  median_cost_usd: number;
-  p90_cost_usd: number;
-  mean_cost_usd: number;
-  recommended: boolean;
+  p10_usd: number;
+  median_usd: number;
+  p90_usd: number;
+  mean_usd: number;
+  restore_time_weeks_low: number;
+  restore_time_weeks_high: number;
+  residual_risk_note: string;
 }
 
-interface SensitivityItem {
+interface SensitivityDriver {
   parameter: string;
-  spearman_rho: number;
-  impact_rank: number;
+  label: string;
+  rank_correlation: number;
+  abs_correlation: number;
 }
 
 interface SimulationResult {
   run_id: string;
   package_id: string;
   canonical_name: string;
-  scenario_label: string;
+  disclaimer: string;
   affected_dependents_count: number;
   direct_dependents_count: number;
   transitive_dependents_count: number;
-  failure_probability_horizon: number;
-  baseline_expected_loss_usd: number;
-  p10_loss_usd: number;
-  median_loss_usd: number;
-  p90_loss_usd: number;
+  p_fail_horizon: number;
+  direct_migration_cost_median_usd: number;
+  indirect_migration_cost_median_usd: number;
   alternatives: Alternative[];
-  sensitivity: SensitivityItem[];
-  caveats: string[];
+  sensitivity_drivers: SensitivityDriver[];
   seed: number;
+  runs: number;
 }
 
 export default function FailureSimulatorPage() {
@@ -50,7 +51,7 @@ export default function FailureSimulatorPage() {
   const [hazardLambda, setHazardLambda] = useState(0.25);
   const [migHours, setMigHours] = useState(40);
   const [hourlyRate, setHourlyRate] = useState(95);
-  const [seed, setSeed] = useState(42);
+  const [seed] = useState(42);
   const [result, setResult] = useState<SimulationResult | null>(null);
   const [running, setRunning] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -92,12 +93,20 @@ export default function FailureSimulatorPage() {
     runSim();
   }, [snapshotId]);
 
+  const bestAltId =
+    result?.alternatives?.reduce<Alternative | null>(
+      (best, cur) => (!best || cur.mean_usd < best.mean_usd ? cur : best),
+      null
+    )?.alternative_id ?? null;
+
+  const doNothingAlt = result?.alternatives?.find((a) => a.alternative_id === "do_nothing") ?? result?.alternatives?.[0];
+
   const chartData =
     result?.alternatives.map((a) => ({
       name: a.label,
-      P10: Math.round(a.p10_cost_usd),
-      Median: Math.round(a.median_cost_usd),
-      P90: Math.round(a.p90_cost_usd),
+      P10: Math.round(a.p10_usd),
+      Median: Math.round(a.median_usd),
+      P90: Math.round(a.p90_usd),
     })) || [];
 
   return (
@@ -114,7 +123,10 @@ export default function FailureSimulatorPage() {
 
       <ScenarioBanner
         label="SCENARIO SIMULATION"
-        message="All dollar outputs below are scenario estimates driven by your hazard rate, migration hours, and hourly rate inputs combined with the observed dependency blast radius."
+        message={
+          result?.disclaimer ||
+          "All dollar outputs below are scenario estimates driven by your hazard rate, migration hours, and hourly rate inputs combined with the observed dependency blast radius."
+        }
       />
 
       <Card title="Scenario Configuration">
@@ -204,15 +216,20 @@ export default function FailureSimulatorPage() {
             />
             <KpiCard
               label="Failure Prob (Horizon)"
-              value={`${(result.failure_probability_horizon * 100).toFixed(1)}%`}
-              sub={`Seed ${result.seed} · Run ${result.run_id}`}
+              value={`${(result.p_fail_horizon * 100).toFixed(1)}%`}
+              sub={`Seed ${result.seed} · ${result.runs} runs`}
               tone="amber"
             />
-            <KpiCard label="Baseline Expected Loss" value={fmtUsd(result.baseline_expected_loss_usd)} sub="Mean scenario exposure" tone="rose" />
             <KpiCard
-              label="P10 – P90 Loss Band"
-              value={`${fmtUsd(result.p10_loss_usd)} – ${fmtUsd(result.p90_loss_usd)}`}
-              sub={`Median: ${fmtUsd(result.median_loss_usd)}`}
+              label="Direct / Indirect Median"
+              value={fmtUsd(result.direct_migration_cost_median_usd)}
+              sub={`Indirect: ${fmtUsd(result.indirect_migration_cost_median_usd)}`}
+              tone="rose"
+            />
+            <KpiCard
+              label="Do-Nothing Mean Exposure"
+              value={fmtUsd(doNothingAlt?.mean_usd)}
+              sub={`P10–P90: ${fmtUsd(doNothingAlt?.p10_usd)} – ${fmtUsd(doNothingAlt?.p90_usd)}`}
               tone="default"
             />
           </div>
@@ -235,18 +252,18 @@ export default function FailureSimulatorPage() {
               </div>
             </Card>
 
-            <Card title="Sensitivity Analysis (Spearman ρ)" subtitle="Which scenario inputs drive cost variance most">
+            <Card title="Sensitivity Drivers (Spearman ρ)" subtitle="Which scenario inputs drive cost variance most">
               <div className="space-y-3">
-                {result.sensitivity.map((s) => (
+                {result.sensitivity_drivers.map((s) => (
                   <div key={s.parameter} className="rounded-lg border border-slate-800 bg-slate-950/60 p-3 text-xs">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-slate-200">{s.parameter}</span>
-                      <span className="font-semibold text-sky-400">ρ = {fmtNum(s.spearman_rho, 3)}</span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-slate-200">{s.label}</span>
+                      <span className="shrink-0 font-semibold text-sky-400">ρ = {fmtNum(s.rank_correlation, 3)}</span>
                     </div>
                     <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
                       <div
                         className="h-full bg-sky-500"
-                        style={{ width: `${Math.min(100, Math.abs(s.spearman_rho) * 100)}%` }}
+                        style={{ width: `${Math.min(100, Math.abs(s.abs_correlation) * 100)}%` }}
                       />
                     </div>
                   </div>
@@ -265,19 +282,27 @@ export default function FailureSimulatorPage() {
                     <th className="pb-2.5 pr-4">Median Cost</th>
                     <th className="pb-2.5 pr-4">P90 Cost</th>
                     <th className="pb-2.5 pr-4">Mean Cost</th>
+                    <th className="pb-2.5 pr-4">Restore Time</th>
                     <th className="pb-2.5 text-right">Status</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/70">
                   {result.alternatives.map((a) => (
-                    <tr key={a.strategy_id} className="hover:bg-slate-800/35">
+                    <tr key={a.alternative_id} className="hover:bg-slate-800/35">
                       <td className="py-2.5 pr-4 font-medium text-slate-100">{a.label}</td>
-                      <td className="py-2.5 pr-4 tabular-nums text-emerald-300">{fmtUsd(a.p10_cost_usd)}</td>
-                      <td className="py-2.5 pr-4 tabular-nums text-sky-300">{fmtUsd(a.median_cost_usd)}</td>
-                      <td className="py-2.5 pr-4 tabular-nums text-rose-300">{fmtUsd(a.p90_cost_usd)}</td>
-                      <td className="py-2.5 pr-4 tabular-nums text-slate-200">{fmtUsd(a.mean_cost_usd)}</td>
+                      <td className="py-2.5 pr-4 tabular-nums text-emerald-300">{fmtUsd(a.p10_usd)}</td>
+                      <td className="py-2.5 pr-4 tabular-nums text-sky-300">{fmtUsd(a.median_usd)}</td>
+                      <td className="py-2.5 pr-4 tabular-nums text-rose-300">{fmtUsd(a.p90_usd)}</td>
+                      <td className="py-2.5 pr-4 tabular-nums text-slate-200">{fmtUsd(a.mean_usd)}</td>
+                      <td className="py-2.5 pr-4 tabular-nums text-slate-400">
+                        {a.restore_time_weeks_low}–{a.restore_time_weeks_high} wks
+                      </td>
                       <td className="py-2.5 text-right">
-                        {a.recommended ? <StatusBadge status="LOWEST EXPECTED COST" /> : <span className="text-slate-500">—</span>}
+                        {a.alternative_id === bestAltId ? (
+                          <StatusBadge status="LOWEST EXPECTED COST" />
+                        ) : (
+                          <span className="text-slate-500">—</span>
+                        )}
                       </td>
                     </tr>
                   ))}

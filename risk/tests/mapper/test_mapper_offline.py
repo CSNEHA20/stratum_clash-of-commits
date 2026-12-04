@@ -21,7 +21,7 @@ FIXTURES_PATH = Path(__file__).parent / "fixtures" / "synthetic_api_fixtures.jso
 
 
 def build_fixture_transport() -> httpx.MockTransport:
-    fixtures: dict[str, Any] = json.loads(FIXTURES_PATH.read_text(encoding="utf-8"))
+    fixtures: dict[str, Any] = json.loads(FIXTURES_PATH.read_text(encoding="utf-8-sig"))
 
     def handler(request: httpx.Request) -> httpx.Response:
         # Use raw_path so %2F in scoped package names stays a single path segment

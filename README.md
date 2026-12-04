@@ -1,49 +1,55 @@
-# STRATUM — Economic Intelligence for Critical Software Infrastructure
+# STRATUM — Open-Source Economic Intelligence Platform
 
-**Problem Statement:** PS-BLK-03 · Transaction Archaeology
+STRATUM (PS-BLK-03: Transaction Archaeology) is an evidence-backed economic intelligence platform that traces open-source grant funding, verifies on-chain transfers and provenance, maps occurrence-aware package dependency graphs, detects maintainer funding gaps, simulates maintainer-loss scenarios, and optimizes constrained funding budgets.
 
-This repository hosts the shared workspace for **STRATUM**.
+## Architecture
 
-## Repository Layout
+| Layer | Directory | Technology | Purpose |
+| :--- | :--- | :--- | :--- |
+| **Evidence Engine (Member 1)** | `evidence/` | Python, Pydantic, Web3, httpx | Optimism S8 grant ingestion, RPC transfer verification, 3-dimension confidence labels, SHA-256 snapshot bundles (`real-v2`, `demo-v1`) |
+| **Risk Engine (Member 2)** | `risk/` | Python, NetworkX, Pydantic | Maintainer concentration (`B_p`, `R_p`), interval maintenance requirements (`M_p`), funding coverage (`K_p`), exclusion guardrails |
+| **Dependency Mapper (Member 3)** | `risk/stratum_risk/` | Python, SQLAlchemy, Alembic | 558-node, 1,609-root-context-edge occurrence-aware dependency graph, criticality rankings, blast radius |
+| **Simulation & Advisor (Member 4)** | `simulation/` | Python, NumPy, SciPy | Seeded Monte Carlo failure simulator (F5) and constrained greedy capital allocator with optimality/sensitivity checks (F6) |
+| **Unified Backend API** | `api/` | FastAPI, SQLAlchemy 2.0, ReportLab | `/api/v1/*` REST API for F1–F6, SQLite/PostgreSQL persistence, HTML/PDF report generation & SHA-256 verification |
+| **Production Web UI** | `web/` | Next.js 15, TypeScript, Tailwind CSS, Cytoscape.js, Recharts | 9-page interactive dashboard connected to the live FastAPI backend |
 
-- `evidence/` — **Member 1 (Evidence & Data Engine):** immutable raw snapshots (`snapshots.py`), source connectors (`grants.py`, `blockchain.py`, `deps_dev.py`, `github_data.py`), independent verification (`transaction_verification.py`, `wallet_verification.py`, `funding_verification.py`, `provenance.py`), flow-conserving attribution (`attribution.py`), trace lookup (`trace.py`), canonical exporter (`export.py`), and CLI (`cli.py`).
-- `schemas/v1/` — Shared Draft 2020-12 JSON Schema contracts (`v1.0.0`) across Members 1–4.
-- `seed/` — Verified Optimism Retro Funding Season 8 DevTooling seed registry (`registry.json`) and pinned source manifest (`source_manifest.json`).
-- `data/snapshots/demo-v1/` & `data/processed/demo-v1/` — Frozen real-data snapshot (`127` raw captures) and deterministic consumer bundle (`bundle.json`, `member2_risk_inputs.json`, `member4_explorer_payload.json`, `reconciliation_audit.json`, `demo_trace.md`).
-- `data/snapshots/real-v2/` & `data/processed/real-v2/` — Freshly fetched, conservative real-data export. Its grant-to-payment links require explicit payout references; unresolved funding stays null. See `docs/real_v2_validation.md`.
-- `docs/` — Member 1 sources, methodology, validation, blockers, and handoff documentation (`docs/member1_*.md`).
-- `risk/` — *(Reserved for Member 2: Economic Risk & Graph Engine)*
-- `simulation/` — *(Reserved for Member 3: Maintainer Loss Simulator & Capital Allocation Engine)*
-- `api/` & `web/` — *(Reserved for Member 4: FastAPI Backend, Reports & Next.js Interface)*
+## Quick Start (Local Development)
 
-## Quick Start (Offline Replay & Test Suite — No Credentials Required)
-
+### 1. Backend API (Port 8000)
 ```powershell
-# 1. Create Python 3.12 virtual environment and install dependencies
-uv venv --python 3.12 .venv
-uv pip install --python .venv\Scripts\python.exe -e ".[dev]"
-
-# 2. Validate frozen raw snapshot hashes and rebuild offline
-.\.venv\Scripts\python.exe -m evidence.cli validate-snapshot --snapshot-id real-v2
-.\.venv\Scripts\python.exe -m evidence.cli build --snapshot-id real-v2 --offline
-.\.venv\Scripts\python.exe -m evidence.cli validate-release --snapshot-id real-v2
-
-# 3. Query a real grant trace and raw evidence pointer
-.\.venv\Scripts\python.exe -m evidence.cli trace --snapshot-id real-v2 --grant-id grant:optimism-retro-funding:s8-m11:openzeppelin-contracts-939241af
-
-# 4. Run the merged Member 1 and Member 2 suites
-.\.venv\Scripts\python.exe -m pytest evidence/tests risk/tests app/tests -v
+python -m venv .venv
+.\.venv\Scripts\pip install -e ".[dev]"
+.\.venv\Scripts\python -m uvicorn api.main:app --host 127.0.0.1 --port 8000
 ```
 
-To replay the historical `demo-v1` with its original attribution rules, set
-`STRATUM_METHOD_VERSION=evidence-v1.0.0` for that command. The `real-v2` export
-is the current consumer input; its `UNKNOWN` funding values must stay null.
+### 2. Frontend Web App (Port 3000)
+```powershell
+cd web
+npm install
+npm run build
+npm run start
+```
+Open `http://localhost:3000`.
 
-## Local integrated preview
+### 3. Full-Stack Docker Compose (PostgreSQL 16 + FastAPI + Next.js)
+```bash
+cp .env.example .env
+docker compose up --build
+```
 
-Run `.\.venv\Scripts\python.exe -m app.server --port 8000` and open
-[http://127.0.0.1:8000/](http://127.0.0.1:8000/). Startup validates the frozen
-`real-v2` evidence and runs Member 2's risk engine over its export. The preview
-serves package, grant, transfer, graph, blast-radius, and evidence endpoints
-under `/api/`. It refuses synthetic or mismatched data. See
-`docs/integration_status.md` for the remaining teammate modules.
+## Running Tests
+
+```powershell
+# Full Python test suite (122 passed, 2 skipped when live Postgres is not configured)
+.\.venv\Scripts\python -m pytest evidence/tests risk/tests simulation/tests api/tests app/tests -v
+
+# Frontend typecheck & production build
+cd web && npm run typecheck && npm run build
+```
+
+## Epistemic & Integrity Principles
+
+1. **Observed facts vs. scenario assumptions**: Real observed grant/transfer/GitHub data is strictly separated from scenario models (F5 simulation, F6 `hypothetical_planning`, custom FX bands).
+2. **Unknown funding is never zero**: Unverified payouts or unpriced OP/OPx tokens remain `null` (`UNKNOWN`) and are explicitly excluded from `observed_only` rankings and allocations.
+3. **Sampled vs. global dependency counts**: Scoped dependency graph metrics (558 nodes) are never conflated with global deps.dev `v3alpha` dependent counts.
+4. **Integrity vs. factual accuracy**: SHA-256 hashes on snapshots and reports prove byte integrity since publication; they never claim independent proof of factual accuracy.

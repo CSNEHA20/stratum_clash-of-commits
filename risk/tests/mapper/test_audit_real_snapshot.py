@@ -11,9 +11,15 @@ from pathlib import Path
 import pytest
 
 
-RISK_ROOT = Path(__file__).resolve().parent.parent
-SNAPSHOT = RISK_ROOT / "data" / "snapshots" / "latest"
-CACHE_ROOT = RISK_ROOT / "data" / "cache"
+from risk.mapper_adapter import ensure_joel_snapshot_extracted
+
+RISK_ROOT = Path(__file__).resolve().parents[2]
+_EXTRACTED = ensure_joel_snapshot_extracted(
+    RISK_ROOT / "data" / "bundles" / "snapshot-20261204T151000Z.tar.gz",
+    RISK_ROOT / "data" / "snapshots" / "snapshot-20261204T151000Z",
+)
+SNAPSHOT = _EXTRACTED
+CACHE_ROOT = _EXTRACTED / "cache"
 
 
 def _load(name: str):
@@ -29,7 +35,10 @@ def test_real_snapshot_evidence_integrity_and_baseline_census() -> None:
 
     assert snapshot_manifest["snapshot_id"] == "snapshot-20261204T151000Z"
     assert integration_manifest["lineage"]["supersedes_snapshot_id"] == "snapshot-20261204T134025Z"
-    assert (RISK_ROOT / "data" / "snapshots" / "history" / "snapshot-20261204T134025Z").is_dir()
+    # Historical superseded snapshot dir is optional when running from the portable bundle tarball
+    history_dir = RISK_ROOT / "data" / "snapshots" / "history" / "snapshot-20261204T134025Z"
+    if (RISK_ROOT / "data" / "snapshots" / "history").is_dir():
+        assert history_dir.is_dir()
 
     assert snapshot_manifest["is_synthetic"] is False
     assert len(root_manifest["roots"]) == 25
@@ -62,6 +71,8 @@ def test_real_snapshot_evidence_integrity_and_baseline_census() -> None:
         candidates = (
             CACHE_ROOT / "raw" / f"{url_hash}.json",
             CACHE_ROOT / "blobs" / f"{evidence['sha256']}.json",
+            SNAPSHOT / f"{url_hash}.json",
+            SNAPSHOT / f"{evidence['sha256']}.json",
         )
         record_path = next((path for path in candidates if path.is_file()), None)
         assert record_path is not None, evidence["source_url"]

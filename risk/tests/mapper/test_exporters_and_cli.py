@@ -14,7 +14,7 @@ from stratum_risk.exporters import export_collection
 from stratum_risk.http_client import ResilientHttpClient
 from stratum_risk.mapper import DependencyMapper
 from stratum_risk.models import SeedPackageSpec, SeedSetConfig
-from tests.test_mapper_offline import build_fixture_transport
+from risk.tests.mapper.test_mapper_offline import build_fixture_transport
 
 
 def test_export_and_cli_inspect_verify(tmp_path: Path, monkeypatch) -> None:

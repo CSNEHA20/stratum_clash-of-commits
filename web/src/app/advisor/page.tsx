@@ -11,36 +11,38 @@ interface AllocatedItem {
   package_id: string;
   canonical_name: string;
   allocated_usd: number;
-  before_expected_loss_usd: number;
-  after_expected_loss_usd: number;
-  expected_loss_reduction_usd: number;
-  roi_loss_reduction_per_dollar: number;
-  before_coverage: number;
-  after_coverage: number;
+  modeled_loss_before_usd: number;
+  modeled_loss_after_usd: number;
+  loss_reduction_usd: number;
+  marginal_return_per_dollar: number;
+  coverage_before: number;
+  coverage_after: number;
+  rationale: string;
   is_hypothetical_funding: boolean;
 }
 
 interface ExcludedItem {
   package_id: string;
-  reason: string;
+  canonical_name: string;
+  reasons: string[];
 }
 
 interface AllocationResult {
   run_id: string;
   planning_mode: string;
+  disclaimer: string;
   budget_usd: number;
+  reserve_allocated_usd: number;
   total_allocated_usd: number;
   unallocated_budget_usd: number;
-  total_before_expected_loss_usd: number;
-  total_after_expected_loss_usd: number;
-  total_expected_loss_reduction_usd: number;
-  eligible_count: number;
-  excluded_count: number;
-  allocations: AllocatedItem[];
+  total_loss_before_usd: number;
+  total_loss_after_usd: number;
+  total_loss_reduction_usd: number;
+  recommendations: AllocatedItem[];
   excluded_candidates: ExcludedItem[];
   optimality_gap_pct: number | null;
-  sensitivity_fragile: boolean;
-  caveats: string[];
+  optimality_gap_note: string;
+  fragile_under_sensitivity: boolean;
 }
 
 export default function FundingAdvisorPage() {
@@ -78,10 +80,10 @@ export default function FundingAdvisorPage() {
   }, [snapshotId]);
 
   const chartData =
-    result?.allocations.slice(0, 10).map((a) => ({
+    result?.recommendations.slice(0, 10).map((a) => ({
       name: a.canonical_name,
-      BeforeLoss: Math.round(a.before_expected_loss_usd),
-      AfterLoss: Math.round(a.after_expected_loss_usd),
+      BeforeLoss: Math.round(a.modeled_loss_before_usd),
+      AfterLoss: Math.round(a.modeled_loss_after_usd),
       Allocated: Math.round(a.allocated_usd),
     })) || [];
 
@@ -100,9 +102,10 @@ export default function FundingAdvisorPage() {
       <ScenarioBanner
         label={planningMode === "observed_only" ? "OBSERVED-ONLY GUARDRAIL" : "HYPOTHETICAL PLANNING MODE"}
         message={
-          planningMode === "observed_only"
-            ? "In observed_only mode, packages with UNKNOWN confirmed funding or missing FX rates are strictly excluded (never coerced to $0). Switch to hypothetical_planning to simulate allocation under an explicit $0 baseline assumption."
-            : "Hypothetical planning mode assumes a $0 funding baseline ONLY for scenario exploration. Results are NOT observed funding facts."
+          result?.disclaimer ||
+          (planningMode === "observed_only"
+            ? "In observed_only mode, packages with UNKNOWN confirmed funding or missing FX rates are strictly excluded (never coerced to $0)."
+            : "Hypothetical planning mode assumes a $0 funding baseline ONLY for scenario exploration. Results are NOT observed funding facts.")
         }
       />
 
@@ -186,35 +189,35 @@ export default function FundingAdvisorPage() {
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <KpiCard
               label="Allocated / Budget"
-              value={`${fmtUsd(result.total_allocated_usd)}`}
+              value={fmtUsd(result.total_allocated_usd)}
               sub={`of ${fmtUsd(result.budget_usd)} (${fmtUsd(result.unallocated_budget_usd)} unspent)`}
               tone="sky"
             />
             <KpiCard
               label="Expected Loss Reduced"
-              value={fmtUsd(result.total_expected_loss_reduction_usd)}
-              sub={`From ${fmtUsd(result.total_before_expected_loss_usd)} to ${fmtUsd(result.total_after_expected_loss_usd)}`}
+              value={fmtUsd(result.total_loss_reduction_usd)}
+              sub={`From ${fmtUsd(result.total_loss_before_usd)} to ${fmtUsd(result.total_loss_after_usd)}`}
               tone="emerald"
             />
             <KpiCard
               label="Eligible / Excluded"
-              value={`${result.eligible_count} / ${result.excluded_count}`}
+              value={`${result.recommendations.length} / ${result.excluded_candidates.length}`}
               sub={`Mode: ${result.planning_mode}`}
-              tone={result.eligible_count > 0 ? "emerald" : "amber"}
+              tone={result.recommendations.length > 0 ? "emerald" : "amber"}
             />
             <KpiCard
               label="Sensitivity & Gap"
-              value={result.sensitivity_fragile ? "FRAGILE" : "ROBUST"}
+              value={result.fragile_under_sensitivity ? "FRAGILE" : "ROBUST"}
               sub={
                 result.optimality_gap_pct !== null
                   ? `Exact grid gap: ${fmtNum(result.optimality_gap_pct, 2)}%`
                   : "±50% sensitivity checked"
               }
-              tone={result.sensitivity_fragile ? "amber" : "emerald"}
+              tone={result.fragile_under_sensitivity ? "amber" : "emerald"}
             />
           </div>
 
-          {result.allocations.length > 0 ? (
+          {result.recommendations.length > 0 ? (
             <>
               <Card title="Before vs After Expected Loss (Top Allocated Packages)">
                 <div className="h-72 w-full">
@@ -233,7 +236,7 @@ export default function FundingAdvisorPage() {
                 </div>
               </Card>
 
-              <Card title={`Recommended Allocations (${result.allocations.length})`}>
+              <Card title={`Recommended Allocations (${result.recommendations.length})`}>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead className="border-b border-slate-800 text-[11px] uppercase text-slate-400">
@@ -247,14 +250,14 @@ export default function FundingAdvisorPage() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-800/70">
-                      {result.allocations.map((a) => (
+                      {result.recommendations.map((a) => (
                         <tr key={a.package_id} className="hover:bg-slate-800/35">
                           <td className="py-2.5 pr-4 font-mono text-sky-300">{a.canonical_name}</td>
                           <td className="py-2.5 pr-4 tabular-nums font-semibold text-white">{fmtUsd(a.allocated_usd)}</td>
-                          <td className="py-2.5 pr-4 tabular-nums text-emerald-300">{fmtUsd(a.expected_loss_reduction_usd)}</td>
-                          <td className="py-2.5 pr-4 tabular-nums text-slate-200">{fmtNum(a.roi_loss_reduction_per_dollar, 2)}x</td>
+                          <td className="py-2.5 pr-4 tabular-nums text-emerald-300">{fmtUsd(a.loss_reduction_usd)}</td>
+                          <td className="py-2.5 pr-4 tabular-nums text-slate-200">{fmtNum(a.marginal_return_per_dollar, 2)}x</td>
                           <td className="py-2.5 pr-4 tabular-nums text-slate-300">
-                            {fmtNum(a.before_coverage, 2)} → {fmtNum(a.after_coverage, 2)}
+                            {fmtNum(a.coverage_before, 2)} → {fmtNum(a.coverage_after, 2)}
                           </td>
                           <td className="py-2.5 text-right">
                             <StatusBadge status={a.is_hypothetical_funding ? "HYPOTHETICAL" : "OBSERVED"} />
@@ -285,12 +288,15 @@ export default function FundingAdvisorPage() {
           )}
 
           {result.excluded_candidates.length > 0 && (
-            <Card title={`Excluded Candidates (${result.excluded_candidates.length})`} subtitle="Explicitly excluded due to missing verified funding or maintenance inputs">
+            <Card
+              title={`Excluded Candidates (${result.excluded_candidates.length})`}
+              subtitle="Explicitly excluded due to missing verified funding or maintenance inputs"
+            >
               <div className="max-h-60 space-y-1.5 overflow-auto text-xs">
                 {result.excluded_candidates.map((ex) => (
                   <div key={ex.package_id} className="flex flex-wrap items-center justify-between gap-2 rounded bg-slate-950/70 px-3 py-2">
                     <span className="font-mono text-slate-200">{ex.package_id}</span>
-                    <span className="text-amber-300">{ex.reason}</span>
+                    <span className="text-amber-300">{ex.reasons.join("; ")}</span>
                   </div>
                 ))}
               </div>

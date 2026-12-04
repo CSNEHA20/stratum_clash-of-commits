@@ -15,11 +15,11 @@ interface SavedReportSummary {
 }
 
 interface VerifyResult {
-  integrity_valid: boolean;
-  recomputed_sha256: string;
-  recorded_sha256: string | null;
+  valid: boolean;
+  computed_sha256: string;
+  embedded_sha256: string | null;
   expected_sha256: string | null;
-  integrity_disclaimer: string;
+  integrity_notice: string;
 }
 
 export default function ReportsPage() {
@@ -68,7 +68,7 @@ export default function ReportsPage() {
       .then((rep) => {
         setLatestReport(rep);
         if (typeof rep.report_id === "string") setVerifyReportId(rep.report_id);
-        if (typeof rep.content_sha256 === "string") setExpectedHash(rep.content_sha256);
+        if (typeof rep.canonical_sha256 === "string") setExpectedHash(rep.canonical_sha256);
         loadReports();
       })
       .catch((err) => setError(err.message))
@@ -146,7 +146,7 @@ export default function ReportsPage() {
             <div className="mt-4 rounded-lg border border-emerald-800/70 bg-emerald-950/30 p-3.5 text-xs">
               <div className="font-semibold text-emerald-300">Report Generated: {String(latestReport.report_id)}</div>
               <div className="mt-1 font-mono text-[11px] text-slate-300">
-                SHA-256: {String(latestReport.content_sha256)}
+                SHA-256: {String(latestReport.canonical_sha256)}
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
                 <a
@@ -212,13 +212,13 @@ export default function ReportsPage() {
 
           {verifyOut && (
             <div className="mt-4">
-              {verifyOut.integrity_valid ? (
+              {verifyOut.valid ? (
                 <VerifiedBanner
-                  message={`INTEGRITY VALID · Recomputed SHA-256: ${verifyOut.recomputed_sha256}. ${verifyOut.integrity_disclaimer}`}
+                  message={`INTEGRITY VALID · Recomputed SHA-256: ${verifyOut.computed_sha256}. ${verifyOut.integrity_notice}`}
                 />
               ) : (
                 <ErrorBanner
-                  error={`INTEGRITY MISMATCH · Recomputed: ${verifyOut.recomputed_sha256} vs Expected: ${verifyOut.expected_sha256 || verifyOut.recorded_sha256}`}
+                  error={`INTEGRITY MISMATCH · Recomputed: ${verifyOut.computed_sha256} vs Expected: ${verifyOut.expected_sha256 || verifyOut.embedded_sha256}`}
                 />
               )}
             </div>

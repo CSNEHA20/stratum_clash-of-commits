@@ -32,3 +32,4 @@ data/stratum_app.db
 web/node_modules/
 web/.next/
 web/out/
+*.tsbuildinfo

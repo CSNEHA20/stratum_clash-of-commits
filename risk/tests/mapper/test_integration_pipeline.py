@@ -31,7 +31,7 @@ from stratum_risk.integration import (
     validate_seed_config,
 )
 from stratum_risk.models import PinnedRootEntry, RootManifest, SeedPackageSpec, SeedSetConfig
-from tests.test_mapper_offline import build_fixture_transport
+from risk.tests.mapper.test_mapper_offline import build_fixture_transport
 
 FIXED_TS = datetime(2026, 12, 4, 12, 30, 0, tzinfo=timezone.utc)
 RISK_ROOT = Path(__file__).resolve().parent.parent

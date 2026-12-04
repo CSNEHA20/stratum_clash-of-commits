@@ -23,9 +23,9 @@ from stratum_risk.config import Settings
 from stratum_risk.db import DatabaseStorageAdapter
 from stratum_risk.integration import PipelineValidationError, run_pipeline, validate_seed_config
 from stratum_risk.models import SeedPackageSpec, SeedSetConfig
-from tests.test_mapper_offline import build_fixture_transport
+from risk.tests.mapper.test_mapper_offline import build_fixture_transport
 
-RISK_ROOT = Path(__file__).resolve().parent.parent
+RISK_ROOT = Path(__file__).resolve().parents[2]
 
 
 def test_cache_ttl_and_immutable_blobs(tmp_path: Path) -> None:

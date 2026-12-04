@@ -30,7 +30,7 @@ from stratum_risk.http_client import ResilientHttpClient
 from stratum_risk.integration import group_coverage_warnings
 from stratum_risk.mapper import DependencyMapper
 from stratum_risk.models import CoverageWarning, SeedPackageSpec, SeedSetConfig
-from tests.test_mapper_offline import build_fixture_transport
+from risk.tests.mapper.test_mapper_offline import build_fixture_transport
 
 
 def test_parse_package_lock_v3_preserves_nested_and_hoisted_edges() -> None:
