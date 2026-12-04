@@ -780,6 +780,15 @@ class EvidenceBundle(BaseModel):
     snapshot_id: str = Field(min_length=1)
     as_of: date
     dataset_status: DatasetStatus
+    currency_policy: str = Field(
+        default="PER_ASSET_NO_SILENT_FX (OPx redeemable 1:1 to OP explicitly flagged; ETH/USDC/USD never summed without FX table)"
+    )
+    source_completeness: dict[str, Any] = Field(default_factory=dict)
+    snapshot_manifest_summary: dict[str, Any] = Field(default_factory=dict)
+    reproducibility_sha256: Sha256Hex | None = Field(
+        default=None,
+        description="SHA-256 integrity fingerprint of canonical sorted bundle bytes (excluding this field). Proves integrity since export, NOT factual accuracy.",
+    )
     entities: list[Entity] = Field(default_factory=list)
     evidence_index: list[Evidence] = Field(default_factory=list)
     grants: list[Grant] = Field(default_factory=list)
@@ -788,6 +797,7 @@ class EvidenceBundle(BaseModel):
     funding_ledger: list[FundingLedger] = Field(default_factory=list)
     package_observations: list[PackageObservation] = Field(default_factory=list)
     funding_inputs: list[FundingInput] = Field(default_factory=list)
+    trace_examples: list[dict[str, Any]] = Field(default_factory=list)
     conflicts: list[dict[str, Any]] = Field(default_factory=list)
     limitations: list[str] = Field(default_factory=list)
 

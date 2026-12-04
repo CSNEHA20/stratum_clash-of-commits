@@ -350,7 +350,7 @@ def ingest_seed_wallet_ownership(
                     raw_source_text=None,
                     evidence_id=None,
                     evidence_url=ev_url,
-                    observed_at=datetime.now(timezone.utc),
+                    observed_at=entry.fetched_at,
                     dataset_status=store.manifest.dataset_status,
                 )
             )

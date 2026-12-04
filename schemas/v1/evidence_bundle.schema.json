@@ -1351,6 +1351,11 @@
       "title": "Conflicts",
       "type": "array"
     },
+    "currency_policy": {
+      "default": "PER_ASSET_NO_SILENT_FX (OPx redeemable 1:1 to OP explicitly flagged; ETH/USDC/USD never summed without FX table)",
+      "title": "Currency Policy",
+      "type": "string"
+    },
     "dataset_status": {
       "$ref": "#/$defs/DatasetStatus"
     },
@@ -1415,6 +1420,19 @@
       "title": "Package Observations",
       "type": "array"
     },
+    "reproducibility_sha256": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "SHA-256 integrity fingerprint of canonical sorted bundle bytes (excluding this field). Proves integrity since export, NOT factual accuracy.",
+      "title": "Reproducibility Sha256"
+    },
     "schema_version": {
       "default": "1.0.0",
       "title": "Schema Version",
@@ -1424,6 +1442,24 @@
       "minLength": 1,
       "title": "Snapshot Id",
       "type": "string"
+    },
+    "snapshot_manifest_summary": {
+      "additionalProperties": true,
+      "title": "Snapshot Manifest Summary",
+      "type": "object"
+    },
+    "source_completeness": {
+      "additionalProperties": true,
+      "title": "Source Completeness",
+      "type": "object"
+    },
+    "trace_examples": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Trace Examples",
+      "type": "array"
     },
     "transfers": {
       "items": {
