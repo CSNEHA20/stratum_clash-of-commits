@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "stratum-evidence"
 version = "0.1.0"
-description = "STRATUM PS-BLK-03 Member 1: Money Tracker and Evidence Verification Engine"
+description = "STRATUM PS-BLK-03: Evidence Verification and Economic Risk Engine"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -13,6 +13,8 @@ dependencies = [
     "httpx>=0.27,<1.0",
     "tenacity>=8.2,<10.0",
     "web3>=6.15,<8.0",
+    "networkx>=3.2,<4.0",
+    "numpy>=1.26,<3.0",
 ]
 
 [project.optional-dependencies]
@@ -23,10 +25,12 @@ dev = [
 
 [project.scripts]
 stratum-evidence = "evidence.cli:main"
+stratum-risk = "risk.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["evidence"]
+packages = ["evidence", "risk"]
 
 [tool.pytest.ini_options]
-testpaths = ["evidence/tests"]
+testpaths = ["evidence/tests", "risk/tests"]
+pythonpath = ["."]
 addopts = "-q"
