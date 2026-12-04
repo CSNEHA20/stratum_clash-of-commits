@@ -25,3 +25,10 @@ dist/
 # OS / IDE artifacts
 .DS_Store
 Thumbs.db
+
+# Runtime extracted snapshots, local app DB, and frontend build artifacts
+risk/data/snapshots/
+data/stratum_app.db
+web/node_modules/
+web/.next/
+web/out/
