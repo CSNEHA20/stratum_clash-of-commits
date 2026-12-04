@@ -504,17 +504,17 @@ This plan is modular, not a promise of completion in a fixed duration. If time i
 
 ## 12. Progress checklist
 
-- [ ] 00 — Repository and workspace ready
-- [ ] 01 — Data contracts and fixtures validated
-- [ ] 02 — Real dependency snapshot collected or blocker recorded
-- [ ] 03 — Graph built and traversal tested
-- [ ] 04 — Criticality and blast radius validated
-- [ ] 05 — Maintainer concentration proxy validated
-- [ ] 06 — Maintenance cost estimates validated
-- [ ] 07 — Funding gap detector validated
-- [ ] 08 — Risk engine exports ready
-- [ ] 09 — End-to-end validation and methodology complete
-- [ ] 10 — Team integration and both remote branches verified
+- [x] 00 — Repository and workspace ready
+- [x] 01 — Data contracts and fixtures validated
+- [x] 02 — Real dependency snapshot collected or blocker recorded
+- [x] 03 — Graph built and traversal tested
+- [x] 04 — Criticality and blast radius validated
+- [x] 05 — Maintainer concentration proxy validated
+- [x] 06 — Maintenance cost estimates validated
+- [x] 07 — Funding gap detector validated
+- [x] 08 — Risk engine exports ready
+- [x] 09 — End-to-end validation and methodology complete
+- [x] 10 — Team integration and both remote branches verified
 
 ## 13. Source and open decisions
 
