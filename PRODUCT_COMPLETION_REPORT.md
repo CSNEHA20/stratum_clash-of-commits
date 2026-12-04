@@ -42,20 +42,26 @@ All four teammates' contributions have been integrated into a single cohesive, r
 | **Frontend Production Build** | **Passed (0 errors)** | `cd web && npm run build` (Next.js 15.1.6, all 9 app routes + `/_not-found` compiled cleanly). |
 | **Live SSR Check (Next.js :3000)** | **9/9 routes returned HTTP 200** | Verified against live `next start` server. |
 | **Live 8-Workflow API E2E (:8000)** | **8/8 workflows passed** | Verified against live `uvicorn api.main:app` server (summary, grant trace, bundle SHA-256 verify, criticality + blast radius, risk re-evaluation, simulation horizon sensitivity, observed-only vs hypothetical allocation, report generation + HTML/PDF download + SHA-256 verify). |
+| **Interactive Playwright Browser E2E** | **9/9 workflows passed, 0 page errors** | Executed headless Chrome (`playwright==1.65.3`, `channel="chrome"`) across `/`, `/money-tracker`, `/evidence`, `/dependencies`, `/funding-risk`, `/simulator`, `/advisor`, `/reports`, and `/methodology` clicking real filters, Trace, Verify Snapshot Integrity, Inspect Raw, Cytoscape canvas + Inspect Blast, Recalculate, Run Simulation (horizon 1→2), observed-only guardrail + Hypothetical Planning Simulation, and Generate Report + Verify Fingerprint. Fixed minor `/favicon.ico` 404 by adding `web/src/app/icon.svg`. |
+
+### Funding Eligibility & Allocation Guardrail Counts (`real-v2`)
+- **Observed Funding-Ranking Eligibility (`F4` / `F6 observed_only`):** `0 / 20` packages eligible (`20 / 20` explicitly excluded with documented reasons: unverified grant-period payout transaction hashes and missing dated OP/OPx→USD FX feeds; unknown funding remains `null`, never `$0`).
+- **Hypothetical Planning Mode (`F6 hypothetical_planning`):** Explicitly labelled scenario mode allocates within budget across packages with observed GitHub maintenance requirements (`19` eligible, `1` excluded for missing maintenance requirement `M_i`).
 
 ---
 
 ## 4. Known Blockers & Honest Limitations
 
-1. **Interactive Chrome DevTools Browser Automation Blocked Locally:**
-   - The browser subagent could not attach to Google Chrome because `DevToolsActivePort` is not enabled in the local Chrome profile (`chrome://inspect/#remote-debugging`). All 9 Next.js routes and all 8 backend API workflows were verified live over HTTP against running `next start` (:3000) and `uvicorn` (:8000) servers instead.
-2. **GitHub Remote Push & Live Cloud Deployment Credentials Unavailable:**
-   - Non-interactive `git push` requires GitHub authentication (`gh` CLI is not authenticated and `GIT_TERMINAL_PROMPT=0` disables interactive credential prompts).
-   - The legacy deployment URL (`https://stratum-real-v2-20261204.pottedharp32.chatgpt.site`) is a static HTML + static JSON export of `real-v2`, NOT a live FastAPI/Next.js host; no cloud deployment credentials (Vercel/Fly/Render/Railway) are configured in this environment.
-   - **Action to deploy:** Push `dev` / `integration/stratum-v1` using local Git credentials and deploy via the included `docker-compose.yml` (`Dockerfile.api` + `web/Dockerfile` + PostgreSQL 16).
-3. **Real-v2 Observed Funding Coverage Limitation (By Design — Not Fabricated):**
-   - In `real-v2`, all 45 Optimism Retro Funding S8 grants are documented as awarded in OP/OPx without confirmed grant-period payout transaction hashes or dated FX pricing in the captured snapshot. In accordance with STRATUM's strict epistemic rules, `known_attributed_amount` remains `null` (`UNKNOWN`), never coerced to `$0`, so all 20 packages are explicitly excluded from `observed_only` ranking/allocation until authoritative payout tx hashes and dated FX feeds are ingested.
-4. **Next.js Advisory Note:**
+1. **GitHub Remote Push Blocked by Authentication:**
+   - `gh auth status` reports not logged in; non-interactive `git push` fails with `fatal: unable to get password from user`.
+   - **Action required:** Authenticate GitHub locally (`gh auth login` or interactive Git Credential Manager) and run `git push -u origin integration/stratum-v1 && git push origin dev`.
+2. **Docker Desktop Engine Not Running Locally (2 Live Postgres Tests Skipped):**
+   - `com.docker.service` is stopped and the Docker Desktop Linux engine pipe (`npipe:////./pipe/dockerDesktopLinuxEngine`) did not start non-interactively on this Windows host, so `docker compose up` and the 2 live PostgreSQL tests (`test_postgres_live.py`, `test_integration_pipeline.py` live Postgres case) remain skipped until Docker Desktop is started with host privileges.
+3. **Cloud Backend Hosting Credentials Expired:**
+   - Vercel CLI is authenticated (`vishallakshmikanthan`) for the Next.js frontend, but Render CLI token is expired (`render login` required) and no other stateful Python+PostgreSQL cloud host credentials are configured. The legacy URL (`https://stratum-real-v2-20261204.pottedharp32.chatgpt.site`) remains a static HTML + static JSON export, NOT a live backend.
+4. **Real-v2 Observed Funding Coverage Limitation (By Design — Not Fabricated):**
+   - In `real-v2`, all 45 Optimism Retro Funding S8 grants are documented as awarded in OP/OPx without confirmed grant-period payout transaction hashes or dated FX pricing in the captured snapshot. Unknown funding remains `null` (`UNKNOWN`), never coerced to `$0`.
+5. **Next.js Advisory Note:**
    - `npm install` flagged `next@15.1.6` with a CVE notice (`CVE-2025-66478`); upgrading `next` to the latest patched 15.x release is recommended before public internet exposure.
-5. **Security & Secrets Hygiene:**
+6. **Security & Secrets Hygiene:**
    - Verified no `.env` files, private keys, or API tokens are tracked in git; `/api/v1/admin/refresh` fails closed (`403`) unless `STRATUM_ADMIN_TOKEN` is explicitly configured.
