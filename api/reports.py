@@ -52,6 +52,7 @@ def build_evidence_report(
     allocation_result: dict[str, Any] | None,
     evidence_citations: list[dict[str, Any]],
     limitations: list[str],
+    sepolia_testnet_transfers: list[dict[str, Any]] | None = None,
     report_id: str | None = None,
 ) -> dict[str, Any]:
     """Build a canonical evidence-backed report payload with SHA-256 fingerprint."""
@@ -76,6 +77,7 @@ def build_evidence_report(
         "simulation_result": simulation_result,
         "allocation_result": allocation_result,
         "evidence_citations": evidence_citations,
+        "sepolia_testnet_transfers": sepolia_testnet_transfers or [],
         "limitations": all_limitations,
         "canonical_sha256": None,
     }
@@ -151,6 +153,23 @@ def render_report_html(report: dict[str, Any]) -> str:
         """
 
     lim_items = "".join(f"<li>{e(l)}</li>" for l in limitations)
+    sep_txs = report.get("sepolia_testnet_transfers") or []
+    sep_block = ""
+    if sep_txs:
+        sep_rows = "".join(
+            f"<tr><td class='mono'>{e(t.get('tx_hash'))}</td>"
+            f"<td><strong>{e(t.get('label', 'TESTNET_DEMO'))}</strong></td>"
+            f"<td>{e(t.get('value_eth'))} SepoliaETH ({e(t.get('value_wei'))} wei)</td>"
+            f"<td>{e(t.get('block_number'))}</td>"
+            f"<td class='mono'>{e((t.get('evidence_sha256') or '')[:16])}...</td></tr>"
+            for t in sep_txs[:20]
+        )
+        sep_block = f"""
+        <h2>Sepolia Testnet Demonstration Transfers (TESTNET_DEMO — Excluded from Real Funding)</h2>
+        <p class="warn">TESTNET_DEMO ONLY: Sepolia transfers use test ETH with zero monetary value. They are NOT evidence of actual project funding or verified recipient ownership and are excluded from USD coverage and observed rankings.</p>
+        <table><thead><tr><th>Tx Hash</th><th>Label</th><th>Amount</th><th>Block</th><th>Evidence SHA-256</th></tr></thead>
+        <tbody>{sep_rows}</tbody></table>
+        """
 
     return f"""<!doctype html>
 <html lang="en">
@@ -189,6 +208,7 @@ def render_report_html(report: dict[str, Any]) -> str:
 
   {sim_block}
   {alloc_block}
+  {sep_block}
 
   <h2>6. Evidence Citations ({len(citations)} total)</h2>
   <table><thead><tr><th>Evidence ID</th><th>Source Type</th><th>Source URL</th><th>Raw SHA-256</th></tr></thead>
@@ -274,6 +294,23 @@ def render_report_pdf(report: dict[str, Any]) -> bytes:
                 mono,
             )
         )
+
+    sep_txs = report.get("sepolia_testnet_transfers") or []
+    if sep_txs:
+        story.append(Paragraph(f"Sepolia Testnet Transfers (TESTNET_DEMO ONLY — {len(sep_txs)} recorded)", h2))
+        story.append(
+            Paragraph(
+                "<i>TESTNET_DEMO ONLY: Excluded from historical Optimism funding, USD coverage, and observed rankings. Does not establish real funding or recipient ownership.</i>",
+                body,
+            )
+        )
+        for st in sep_txs[:10]:
+            story.append(
+                Paragraph(
+                    f"• <b>{esc(st.get('tx_hash'))}</b> | {esc(st.get('value_eth'))} SepoliaETH | Block {esc(st.get('block_number'))} | SHA-256 {esc((st.get('evidence_sha256') or '')[:16])}...",
+                    mono,
+                )
+            )
 
     story.append(Paragraph("Limitations & Methodology", h2))
     for lim in report.get("limitations") or []:

@@ -31,6 +31,12 @@ from api.reports import (
     render_report_pdf,
     verify_report_fingerprint,
 )
+from api.sepolia import (
+    SEPOLIA_CHAIN_ID,
+    TESTNET_DISCLAIMER,
+    SepoliaVerificationError,
+    verify_sepolia_transaction,
+)
 from api.state import REPO_ROOT, StratumRuntimeState
 
 
@@ -101,6 +107,15 @@ class VerifyReportRequest(BaseModel):
     report: Optional[dict[str, Any]] = None
     report_id: Optional[str] = None
     expected_sha256: Optional[str] = None
+
+
+class VerifySepoliaRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    tx_hash: str = Field(min_length=10)
+    project_id: Optional[str] = None
+    project_name: Optional[str] = None
+    source_flow: Literal["live_funding", "verify_transaction", "funding_advisor"] = "verify_transaction"
 
 
 def create_app(database_url: str | None = None) -> FastAPI:
@@ -268,6 +283,27 @@ def create_app(database_url: str | None = None) -> FastAPI:
             if q and q not in f"{ev.evidence_id} {ev.source_url} {ev.record_locator}".lower():
                 continue
             rows.append(d)
+
+        # Include persisted Sepolia TESTNET_DEMO evidence records (strictly labelled, separate from Optimism)
+        for st in state.db.list_sepolia_transfers(limit=100):
+            if source_type and source_type != "sepolia_testnet_demo":
+                continue
+            ev_row = {
+                "evidence_id": st["evidence_id"],
+                "source_type": "sepolia_testnet_demo",
+                "source_url": st["explorer_url"],
+                "retrieved_at": st["verified_at"],
+                "raw_file_path": f"db://stratum_sepolia_testnet_transfers/{st['chain_tx_id']}",
+                "sha256": st["evidence_sha256"],
+                "raw_sha256": st["evidence_sha256"],
+                "record_locator": f"TESTNET_DEMO · Sepolia Block {st.get('block_number')} · {st.get('value_eth')} SepoliaETH",
+                "label": "TESTNET_DEMO",
+                "notes": TESTNET_DISCLAIMER,
+            }
+            if q and q not in f"{ev_row['evidence_id']} {ev_row['source_url']} {ev_row['record_locator']} {st.get('project_name') or ''}".lower():
+                continue
+            rows.append(ev_row)
+
         return {
             "total": len(rows),
             "items": rows[offset : offset + limit],
@@ -288,6 +324,21 @@ def create_app(database_url: str | None = None) -> FastAPI:
 
     @app.get("/api/v1/evidence/{evidence_id:path}")
     def lookup_evidence(evidence_id: str, snapshot_id: str = Query(default="real-v2")) -> dict[str, Any]:
+        if evidence_id.startswith("evidence:sepolia:"):
+            tx_hash = evidence_id.split(":")[-1]
+            rec = state.db.get_sepolia_transfer(tx_hash)
+            if rec is None:
+                raise HTTPException(status_code=404, detail=f"Sepolia evidence {evidence_id!r} not found")
+            return {
+                "status": "FOUND",
+                "label": "TESTNET_DEMO",
+                "evidence_id": rec["evidence_id"],
+                "chain_tx_id": rec["chain_tx_id"],
+                "evidence_sha256": rec["evidence_sha256"],
+                "disclaimer": rec["disclaimer"],
+                "verified_record": {k: v for k, v in rec.items() if k != "raw_evidence"},
+                "raw_evidence": rec.get("raw_evidence"),
+            }
         idx = state.indices.get(snapshot_id)
         if idx is None:
             raise HTTPException(status_code=404, detail="Snapshot not found")
@@ -784,6 +835,12 @@ def create_app(database_url: str | None = None) -> FastAPI:
             else "Unknown / Insufficient Data"
         )
 
+        # Attach persisted Sepolia TESTNET_DEMO transfers separately (never mixed into real Optimism funding)
+        sepolia_txs = [
+            {k: v for k, v in st.items() if k != "raw_evidence"}
+            for st in state.db.list_sepolia_transfers(limit=25)
+        ]
+
         report = build_evidence_report(
             target_id=risk_rec["package_id"],
             target_name=risk_rec["package_id"].replace("package:npm:", ""),
@@ -821,6 +878,7 @@ def create_app(database_url: str | None = None) -> FastAPI:
             simulation_result=sim_out,
             allocation_result=alloc_out,
             evidence_citations=citations,
+            sepolia_testnet_transfers=sepolia_txs,
             limitations=bundle.limitations,
         )
         state.db.save_report(report)
@@ -863,6 +921,44 @@ def create_app(database_url: str | None = None) -> FastAPI:
         if payload is None:
             raise HTTPException(status_code=400, detail="Provide either 'report' JSON payload or 'report_id'")
         return verify_report_fingerprint(payload, expected_sha256=req.expected_sha256)
+
+    # --- Ethereum Sepolia Testnet Verification & Persistence (TESTNET_DEMO ONLY) ---
+    @app.post("/api/v1/sepolia/verify")
+    def verify_sepolia_tx(req: VerifySepoliaRequest) -> dict[str, Any]:
+        try:
+            record = verify_sepolia_transaction(
+                req.tx_hash,
+                project_id=req.project_id,
+                project_name=req.project_name,
+                source_flow=req.source_flow,
+            )
+        except SepoliaVerificationError as exc:
+            raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
+        state.db.save_sepolia_transfer(record)
+        return record
+
+    @app.get("/api/v1/sepolia/transfers")
+    def list_sepolia_transfers(
+        project_id: Optional[str] = Query(default=None),
+        limit: int = Query(default=100, ge=1, le=500),
+    ) -> dict[str, Any]:
+        rows = state.db.list_sepolia_transfers(limit=limit, project_id=project_id)
+        sanitized = [{k: v for k, v in r.items() if k != "raw_evidence"} for r in rows]
+        return {
+            "chain": "ethereum-sepolia",
+            "chain_id": SEPOLIA_CHAIN_ID,
+            "label": "TESTNET_DEMO",
+            "disclaimer": TESTNET_DISCLAIMER,
+            "total": len(sanitized),
+            "items": sanitized,
+        }
+
+    @app.get("/api/v1/sepolia/transfers/{tx_hash}")
+    def get_sepolia_transfer(tx_hash: str) -> dict[str, Any]:
+        rec = state.db.get_sepolia_transfer(tx_hash)
+        if rec is None:
+            raise HTTPException(status_code=404, detail=f"Sepolia transfer {tx_hash!r} not found")
+        return rec
 
     # --- Protected Admin Refresh ---
     @app.post("/api/v1/admin/refresh")

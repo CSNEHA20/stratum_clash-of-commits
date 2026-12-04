@@ -48,6 +48,12 @@ All four teammates' contributions have been integrated into a single cohesive, r
 - **Observed Funding-Ranking Eligibility (`F4` / `F6 observed_only`):** `0 / 20` packages eligible (`20 / 20` explicitly excluded with documented reasons: unverified grant-period payout transaction hashes and missing dated OP/OPx→USD FX feeds; unknown funding remains `null`, never `$0`).
 - **Hypothetical Planning Mode (`F6 hypothetical_planning`):** Explicitly labelled scenario mode allocates within budget across packages with observed GitHub maintenance requirements (`19` eligible, `1` excluded for missing maintenance requirement `M_i`).
 
+### Ethereum Sepolia Testnet & MetaMask Integration (`TESTNET_DEMO`)
+- **Wallet Integration (`ethers.js`):** Added `WalletProvider` and header `Connect Wallet` / Sepolia network switch (`11155111` / `0xaa36a7`) / balance / account-change / disconnect controls. Strictly restricted to Sepolia; never requests private keys or recovery phrases.
+- **Independent Backend JSON-RPC Verification (`api/sepolia.py`):** Verifies chain ID, receipt status, sender, recipient, exact wei/ETH value, block number & timestamp, gas fees, confirmations, and canonical SHA-256 raw RPC evidence via configurable `SEPOLIA_RPC_URL`.
+- **Live RPC Verification of User Test Transaction:** `0x00245136a21b68267ffecb93cccf3138367b1c77b9eea8e92709b4ca88623d1d` independently confirmed on Ethereum Sepolia (`chain_id=11155111`, `tx_status=CONFIRMED`, `value_wei=10000000000000000`, `value_eth=0.01`, `block_number=12271646`, `block_timestamp=2026-12-04T20:26:12+00:00`, `from=0x5c25d8307633349cd24dbe0b3e460330a60ace65`, `to=0xda6bae2826d7ad412b8d73ffd44084f463701cea`).
+- **Persistence & Strict Isolation:** Persisted in `stratum_sepolia_testnet_transfers` with chain-aware ID `ethereum-sepolia:11155111:<tx_hash>`, integrated into Evidence Explorer (`sepolia_testnet_demo`) and HTML/PDF reports, and strictly excluded from Optimism historical funding, USD coverage, and observed funding rankings.
+
 ---
 
 ## 4. Known Blockers & Honest Limitations

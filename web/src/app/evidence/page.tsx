@@ -133,6 +133,7 @@ export default function EvidenceExplorerPage() {
             <option value="npm_registry">npm_registry</option>
             <option value="github_api">github_api</option>
             <option value="deps_dev">deps_dev</option>
+            <option value="sepolia_testnet_demo">sepolia_testnet_demo (TESTNET_DEMO)</option>
           </select>
           <button
             type="submit"

@@ -14,10 +14,12 @@ import {
   Menu,
   Scale,
   ShieldCheck,
+  Wallet,
   X,
 } from "lucide-react";
 import { useSnapshot } from "./SnapshotContext";
-import { apiGet } from "@/lib/api";
+import { useWallet } from "./WalletContext";
+import { apiGet, shortHash } from "@/lib/api";
 
 const NAV_ITEMS = [
   { href: "/", label: "Overview", icon: LayoutDashboard },
@@ -34,6 +36,8 @@ const NAV_ITEMS = [
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { snapshotId, setSnapshotId } = useSnapshot();
+  const { address, isSepolia, balanceEth, connecting, error: walletError, connect, disconnect, switchToSepolia } =
+    useWallet();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [apiStatus, setApiStatus] = useState<"checking" | "ready" | "error">("checking");
 
@@ -144,21 +148,66 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <label htmlFor="snapshot-select" className="text-xs font-medium text-slate-400">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <label htmlFor="snapshot-select" className="hidden text-xs font-medium text-slate-400 sm:inline">
               Snapshot:
             </label>
             <select
               id="snapshot-select"
               value={snapshotId}
               onChange={(e) => setSnapshotId(e.target.value)}
-              className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-100 focus:border-sky-500 focus:outline-none"
+              className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-100 focus:border-sky-500 focus:outline-none"
             >
               <option value="real-v2">real-v2 (Real Optimism S8 + GitHub)</option>
               <option value="demo-v1">demo-v1 (Synthetic Demo Fixture)</option>
             </select>
+
+            {address ? (
+              <div className="flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1 text-xs">
+                {isSepolia ? (
+                  <span className="rounded bg-emerald-950 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-300 ring-1 ring-emerald-700/60">
+                    Sepolia
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={switchToSepolia}
+                    className="rounded bg-amber-950 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300 ring-1 ring-amber-600/70 hover:bg-amber-900"
+                  >
+                    Switch to Sepolia
+                  </button>
+                )}
+                <span className="font-mono text-sky-300">{shortHash(address, 6)}</span>
+                {balanceEth !== null && (
+                  <span className="hidden text-slate-300 md:inline">{balanceEth} ETH</span>
+                )}
+                <button
+                  type="button"
+                  onClick={disconnect}
+                  className="rounded border border-slate-700 px-1.5 py-0.5 text-[10px] text-slate-400 hover:border-rose-500 hover:text-rose-300"
+                >
+                  Disconnect
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={connect}
+                disabled={connecting}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-500 disabled:opacity-50"
+              >
+                <Wallet className="h-3.5 w-3.5" />
+                {connecting ? "Connecting…" : "Connect Wallet"}
+              </button>
+            )}
           </div>
         </header>
+
+        {walletError && (
+          <div className="border-b border-amber-800/70 bg-amber-950/50 px-4 py-2 text-xs text-amber-200 lg:px-8">
+            MetaMask: {walletError}
+          </div>
+        )}
 
         <main className="mx-auto w-full max-w-7xl flex-1 p-4 lg:p-8">{children}</main>
       </div>

@@ -62,6 +62,25 @@ class AllocationRunRecord(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
 
 
+class SepoliaTransferRecord(Base):
+    __tablename__ = "stratum_sepolia_testnet_transfers"
+
+    chain_tx_id: Mapped[str] = mapped_column(String(160), primary_key=True)
+    tx_hash: Mapped[str] = mapped_column(String(80), index=True, nullable=False)
+    chain_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    label: Mapped[str] = mapped_column(String(32), nullable=False)
+    tx_status: Mapped[str] = mapped_column(String(32), nullable=False)
+    from_address: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
+    to_address: Mapped[str | None] = mapped_column(String(64), index=True, nullable=True)
+    value_wei: Mapped[str] = mapped_column(String(128), nullable=False)
+    value_eth: Mapped[str] = mapped_column(String(64), nullable=False)
+    block_number: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    project_id: Mapped[str | None] = mapped_column(String(256), index=True, nullable=True)
+    evidence_sha256: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
+    payload_json: Mapped[str] = mapped_column(Text, nullable=False)
+    verified_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
 class StratumDatabase:
     """Thin database repository for snapshots, reports, simulations, and allocations."""
 
@@ -194,3 +213,44 @@ class StratumDatabase:
                 )
             )
             session.commit()
+
+    def save_sepolia_transfer(self, record: dict[str, Any]) -> None:
+        now = datetime.now(timezone.utc)
+        with self.session_factory() as session:
+            session.merge(
+                SepoliaTransferRecord(
+                    chain_tx_id=record["chain_tx_id"],
+                    tx_hash=record["tx_hash"],
+                    chain_id=int(record["chain_id"]),
+                    label=record.get("label", "TESTNET_DEMO"),
+                    tx_status=record["tx_status"],
+                    from_address=record["from_address"],
+                    to_address=record.get("to_address"),
+                    value_wei=str(record["value_wei"]),
+                    value_eth=str(record["value_eth"]),
+                    block_number=record.get("block_number"),
+                    project_id=record.get("project_id"),
+                    evidence_sha256=record["evidence_sha256"],
+                    payload_json=json.dumps(record, sort_keys=True, default=str),
+                    verified_at=now,
+                )
+            )
+            session.commit()
+
+    def list_sepolia_transfers(self, limit: int = 100, project_id: str | None = None) -> list[dict[str, Any]]:
+        with self.session_factory() as session:
+            stmt = select(SepoliaTransferRecord).order_by(SepoliaTransferRecord.verified_at.desc()).limit(limit)
+            if project_id:
+                stmt = stmt.where(SepoliaTransferRecord.project_id == project_id)
+            rows = session.scalars(stmt).all()
+            return [json.loads(r.payload_json) for r in rows]
+
+    def get_sepolia_transfer(self, tx_hash_or_id: str) -> dict[str, Any] | None:
+        key = tx_hash_or_id.strip().lower()
+        with self.session_factory() as session:
+            row = session.get(SepoliaTransferRecord, key)
+            if row is None:
+                row = session.scalars(
+                    select(SepoliaTransferRecord).where(SepoliaTransferRecord.tx_hash == key)
+                ).first()
+            return json.loads(row.payload_json) if row else None
