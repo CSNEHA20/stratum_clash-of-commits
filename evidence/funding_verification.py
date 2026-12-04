@@ -97,10 +97,11 @@ def verify_funding_links_and_build_edges(
             ):
                 project_wallets.setdefault(best.owner_entity_id, set()).add(wid)
 
-    # Index grants by recipient_id (sorted deterministically by round_id, grant_id)
+    # Index grants by recipient_id (sorted chronologically by award_date, then round_id, grant_id)
+    _min_dt = datetime.min.replace(tzinfo=timezone.utc)
     grants_by_project: dict[str, list[Grant]] = {}
     unmatched_grants: dict[str, Grant] = {g.grant_id: g for g in grants}
-    for gr in sorted(grants, key=lambda x: (x.round_id, x.grant_id)):
+    for gr in sorted(grants, key=lambda x: (x.award_date or _min_dt, x.round_id, x.grant_id)):
         if gr.recipient_id:
             grants_by_project.setdefault(gr.recipient_id, []).append(gr)
 

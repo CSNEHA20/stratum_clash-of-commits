@@ -468,9 +468,13 @@ class SnapshotHttpClient:
         key = capture_key or make_capture_key(method, url, canonical_body)
         if use_cached_capture and key in self.store.manifest.entries:
             existing = self.store.manifest.entries[key]
-            if existing.raw_rel_path is not None:
-                # Validate integrity on replay
-                self.store.read_bytes(key)
+            if existing.raw_rel_path is not None and existing.raw_sha256 is not None:
+                # Verify integrity of stored raw bytes (both SUCCESS and recorded HTTP_ERROR)
+                raw_file = self.store.root_dir / existing.raw_rel_path
+                if not raw_file.is_file():
+                    raise SnapshotIntegrityError(f"Missing raw snapshot file on disk: {raw_file}")
+                if compute_sha256_bytes(raw_file.read_bytes()) != existing.raw_sha256:
+                    raise SnapshotIntegrityError(f"SHA-256 mismatch on replay for {key!r}")
             return existing
 
         if self.offline:

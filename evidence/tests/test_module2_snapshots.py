@@ -139,6 +139,15 @@ def test_rate_limit_retry_after_and_permanent_error_non_retry(tmp_path: Path) ->
     with pytest.raises(SnapshotIntegrityError):
         store.make_evidence(err_entry.capture_key, "$")
 
+    # Offline replay of recorded HTTP_ERROR entry returns explicit HTTP_ERROR without raising or hitting network
+    offline_replay_client = SnapshotHttpClient(store, offline=True)
+    replayed_err = offline_replay_client.fetch(
+        "https://synthetic.example/missing",
+        source_type=SourceType.SYNTHETIC_FIXTURE,
+    )
+    assert replayed_err.fetch_status == FetchStatus.HTTP_ERROR
+    assert replayed_err.status_code == 404
+
 
 def test_secret_redaction_and_overwrite_guard(tmp_path: Path) -> None:
     def handler(request: httpx.Request) -> httpx.Response:

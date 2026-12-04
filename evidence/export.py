@@ -142,18 +142,19 @@ def export_consumer_artifacts(
 
     # Populate trace_examples deterministically if flagship_grant_id (or paid ledger grant) exists
     idx = EvidenceLookupIndex(canonical_bundle)
-    target_grant_ids: list[str] = []
-    if flagship_grant_id and flagship_grant_id in idx.grants_by_id:
-        target_grant_ids.append(flagship_grant_id)
-    for le in canonical_bundle.funding_ledger:
-        if le.grant_id not in target_grant_ids and len(target_grant_ids) < 3:
-            target_grant_ids.append(le.grant_id)
-
-    traces = [get_grant_trace(idx, gid) for gid in target_grant_ids]
-    if traces != canonical_bundle.trace_examples:
+    if flagship_grant_id or not canonical_bundle.trace_examples:
+        target_grant_ids: list[str] = []
+        if flagship_grant_id and flagship_grant_id in idx.grants_by_id:
+            target_grant_ids.append(flagship_grant_id)
+        for le in canonical_bundle.funding_ledger:
+            if le.grant_id not in target_grant_ids and len(target_grant_ids) < 3:
+                target_grant_ids.append(le.grant_id)
+        traces = [get_grant_trace(idx, gid) for gid in target_grant_ids]
         canonical_bundle = sort_and_canonicalize_bundle(
             canonical_bundle.model_copy(update={"trace_examples": traces})
         )
+    else:
+        traces = list(canonical_bundle.trace_examples)
 
     raw_dict = canonical_bundle.model_dump(mode="json")
 

@@ -18,6 +18,7 @@ from evidence.export import export_consumer_artifacts, sort_and_canonicalize_bun
 from evidence.funding_verification import verify_funding_links_and_build_edges
 from evidence.models import DatasetStatus, Edge, Evidence, EvidenceBundle
 from evidence.snapshots import SnapshotHttpClient, SnapshotStore
+from evidence.trace import EvidenceLookupIndex, get_grant_trace
 from evidence.wallet_verification import ingest_seed_wallet_ownership
 
 # Real S8 DevTooling `op_atlas_id` -> canonical `project:<slug>` mapping from `seed/registry.json`
@@ -259,4 +260,18 @@ def run_pipeline(
         conflicts=all_conflicts,
         limitations=DEFAULT_LIMITATIONS,
     )
-    return sort_and_canonicalize_bundle(raw_bundle), attr_res
+    initial_sorted = sort_and_canonicalize_bundle(raw_bundle)
+    idx = EvidenceLookupIndex(initial_sorted)
+    trace_gids: list[str] = []
+    # Put OpenZeppelin S8 M11 flagship trace first if present
+    for g in initial_sorted.grants:
+        if g.recipient_id == "project:openzeppelin-contracts" and g.round_id.endswith("m11"):
+            trace_gids.append(g.grant_id)
+    for le in initial_sorted.funding_ledger:
+        if le.confirmed_amount is not None and le.grant_id not in trace_gids and len(trace_gids) < 3:
+            trace_gids.append(le.grant_id)
+    traces = [get_grant_trace(idx, gid) for gid in trace_gids]
+    final_bundle = sort_and_canonicalize_bundle(
+        initial_sorted.model_copy(update={"trace_examples": traces})
+    )
+    return final_bundle, attr_res
