@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "snapshot_id": "synthetic-cycle-v1",
+    "scope": "synthetic_unit_fixture",
+    "as_of": "2026-01-01T00:00:00Z",
+    "fetched_at": "2026-01-01T00:00:00Z",
+    "snapshot_hash": "synthetic-fixture-cycle-001",
+    "method_version": "risk-v1",
+    "seed_packages": ["package:npm:pkg-x"],
+    "is_synthetic": true,
+    "limitations": [
+      "SYNTHETIC FIXTURE - NOT REAL DATA",
+      "Illustrative 3-node dependency cycle: X->Y, Y->Z, Z->X."
+    ]
+  },
+  "nodes": [
+    {
+      "version_key": {"ecosystem": "npm", "name": "pkg-x", "version": "1.0.0"},
+      "is_seed": true,
+      "resolution_status": "resolved"
+    },
+    {
+      "version_key": {"ecosystem": "npm", "name": "pkg-y", "version": "1.0.0"},
+      "is_seed": false,
+      "resolution_status": "resolved"
+    },
+    {
+      "version_key": {"ecosystem": "npm", "name": "pkg-z", "version": "1.0.0"},
+      "is_seed": false,
+      "resolution_status": "resolved"
+    }
+  ],
+  "edges": [
+    {
+      "source_node_id": "package:npm:pkg-x@1.0.0",
+      "target_node_id": "package:npm:pkg-y@1.0.0",
+      "relation": "depends_on",
+      "dependency_scope": "runtime",
+      "resolution_status": "resolved"
+    },
+    {
+      "source_node_id": "package:npm:pkg-y@1.0.0",
+      "target_node_id": "package:npm:pkg-z@1.0.0",
+      "relation": "depends_on",
+      "dependency_scope": "runtime",
+      "resolution_status": "resolved"
+    },
+    {
+      "source_node_id": "package:npm:pkg-z@1.0.0",
+      "target_node_id": "package:npm:pkg-x@1.0.0",
+      "relation": "depends_on",
+      "dependency_scope": "runtime",
+      "resolution_status": "resolved"
+    }
+  ]
+}
