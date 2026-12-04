@@ -731,18 +731,18 @@ Fill this table with actual observed results after executing Module 10. All rows
 
 | Criterion | Required proof | Status |
 |---|---|---|
-| Real grant round | Official source + exact record locators | NOT RUN |
-| Actual payout | Matching chain receipt and transfer details | NOT RUN |
-| Wallet ownership | Documented evidence for seed set, actual count | NOT RUN |
-| Real software dataset | Versioned package observations + source IDs, actual count | NOT RUN |
-| Complete flagship trace | Independently inspectable grant-to-project path | NOT RUN |
-| Independent labels | Tested verification states, weakest-link propagation | NOT RUN |
-| No double counting | Grant-level accounting and conservation tests | NOT RUN |
-| Unknown funding handling | Null semantics, no false zero, incomplete-data flags | NOT RUN |
-| Evidence lookup | Trace claims resolve to raw rows in one logical lookup | NOT RUN |
-| Offline reproducibility | Two canonical builds with matching SHA-256 | NOT RUN |
-| Team integration | Contract tests + acceptance from Members 2 and 4 | NOT RUN |
-| Source integrity & limitations | Manifest, source review, reproducibility and privacy checks | NOT RUN |
+| Real grant round | Official source + exact record locators | PASS (`Optimism Retro Funding S8 DevTooling M7–M11`, `45` grants) |
+| Actual payout | Matching chain receipt and transfer details | PASS (`8` Optimism `chain_id=10` transfers verified via RPC receipts) |
+| Wallet ownership | Documented evidence for seed set, actual count | PASS (`8` `DOCUMENTED` wallets in `oss-directory` + `1` `INFERRED` delivery Safe) |
+| Real software dataset | Versioned package observations + source IDs, actual count | PASS (`20` versioned `npm` packages, `183` total graph edges) |
+| Complete flagship trace | Independently inspectable grant-to-project path | PASS (`OpenZeppelin` `25k`, `Ethers.js` `100k`, `Hardhat` `125k`; contributor hop stop flagged) |
+| Independent labels | Tested verification states, weakest-link propagation | PASS (`test_module0_contracts.py` & `test_module7_provenance.py`) |
+| No double counting | Grant-level accounting and conservation tests | PASS (`test_module8_attribution.py` & `test_module10_real_smoke.py`) |
+| Unknown funding handling | Null semantics, no false zero, incomplete-data flags | PASS (`@noble/curves@2.4.0`, `@noble/hashes@2.4.0` -> `UNKNOWN` / `null`) |
+| Evidence lookup | Trace claims resolve to raw rows in one logical lookup | PASS (`159/159` `Evidence` records verified against disk SHA-256) |
+| Offline reproducibility | Two canonical builds with matching SHA-256 | PASS (`e81689a405761b63c5ddda706fefd02dfd1458348b663a77e10d03dfc58c828c`) |
+| Team integration | Contract tests + acceptance from Members 2 and 4 | BLOCKED (Schemas & `demo-v1` payloads exported; awaiting Members 2 & 4 code in repo) |
+| Source integrity & limitations | Manifest, source review, reproducibility and privacy checks | PASS (`127/127` raw files verified, `0` secrets, MIT/Apache-2.0/CC-BY-4.0) |
 
 ### Minimum demo narrative
 
