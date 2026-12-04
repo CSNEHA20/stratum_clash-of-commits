@@ -1,0 +1,407 @@
+{
+  "disputed_records": [
+    {
+      "flags": [
+        "INFERRED_AMOUNT_SIMILARITY_ONLY"
+      ],
+      "grant_id": "grant:optimism-retro-funding:s8-m11:solhint-fa7d950c",
+      "link_id": "link:grant:optimism-retro-funding:s8-m11:solhint-fa7d950c:0",
+      "project_id": "project:solhint",
+      "reason": "Uncertain ownership, inferred funding purpose, or conflicting evidence; excluded from confirmed totals."
+    }
+  ],
+  "excluded_records": [
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m7:openzeppelin-contracts-939241af",
+      "link_id": "link:grant:optimism-retro-funding:s8-m7:openzeppelin-contracts-939241af:award-only",
+      "observed_date": "2025-09-01",
+      "reason": "OUT_OF_PERIOD (2025-09-01 outside 2025-12-01..2026-12-01)"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m7:prettier-solidity-c6cac7cd",
+      "link_id": "link:grant:optimism-retro-funding:s8-m7:prettier-solidity-c6cac7cd:award-only",
+      "observed_date": "2025-09-01",
+      "reason": "OUT_OF_PERIOD (2025-09-01 outside 2025-12-01..2026-12-01)"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m7:solady-91516668",
+      "link_id": "link:grant:optimism-retro-funding:s8-m7:solady-91516668:award-only",
+      "observed_date": "2025-09-01",
+      "reason": "OUT_OF_PERIOD (2025-09-01 outside 2025-12-01..2026-12-01)"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m7:solhint-fa7d950c",
+      "link_id": "link:grant:optimism-retro-funding:s8-m7:solhint-fa7d950c:award-only",
+      "observed_date": "2025-09-01",
+      "reason": "OUT_OF_PERIOD (2025-09-01 outside 2025-12-01..2026-12-01)"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m7:solidity-coverage-2bb095e1",
+      "link_id": "link:grant:optimism-retro-funding:s8-m7:solidity-coverage-2bb095e1:award-only",
+      "observed_date": "2025-09-01",
+      "reason": "OUT_OF_PERIOD (2025-09-01 outside 2025-12-01..2026-12-01)"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m7:viem-typescript-interface-fo-6bd057da",
+      "link_id": "link:grant:optimism-retro-funding:s8-m7:viem-typescript-interface-fo-6bd057da:award-only",
+      "observed_date": "2025-09-01",
+      "reason": "OUT_OF_PERIOD (2025-09-01 outside 2025-12-01..2026-12-01)"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m7:wagmi-reactive-primitives-fo-c0615947",
+      "link_id": "link:grant:optimism-retro-funding:s8-m7:wagmi-reactive-primitives-fo-c0615947:award-only",
+      "observed_date": "2025-09-01",
+      "reason": "OUT_OF_PERIOD (2025-09-01 outside 2025-12-01..2026-12-01)"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m8:openzeppelin-contracts-939241af",
+      "link_id": "link:grant:optimism-retro-funding:s8-m8:openzeppelin-contracts-939241af:award-only",
+      "observed_date": "2025-10-01",
+      "reason": "OUT_OF_PERIOD (2025-10-01 outside 2025-12-01..2026-12-01)"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m8:prettier-solidity-c6cac7cd",
+      "link_id": "link:grant:optimism-retro-funding:s8-m8:prettier-solidity-c6cac7cd:award-only",
+      "observed_date": "2025-10-01",
+      "reason": "OUT_OF_PERIOD (2025-10-01 outside 2025-12-01..2026-12-01)"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m8:solady-91516668",
+      "link_id": "link:grant:optimism-retro-funding:s8-m8:solady-91516668:award-only",
+      "observed_date": "2025-10-01",
+      "reason": "OUT_OF_PERIOD (2025-10-01 outside 2025-12-01..2026-12-01)"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m8:solhint-fa7d950c",
+      "link_id": "link:grant:optimism-retro-funding:s8-m8:solhint-fa7d950c:award-only",
+      "observed_date": "2025-10-01",
+      "reason": "OUT_OF_PERIOD (2025-10-01 outside 2025-12-01..2026-12-01)"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m8:solidity-coverage-2bb095e1",
+      "link_id": "link:grant:optimism-retro-funding:s8-m8:solidity-coverage-2bb095e1:award-only",
+      "observed_date": "2025-10-01",
+      "reason": "OUT_OF_PERIOD (2025-10-01 outside 2025-12-01..2026-12-01)"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m8:viem-typescript-interface-fo-6bd057da",
+      "link_id": "link:grant:optimism-retro-funding:s8-m8:viem-typescript-interface-fo-6bd057da:award-only",
+      "observed_date": "2025-10-01",
+      "reason": "OUT_OF_PERIOD (2025-10-01 outside 2025-12-01..2026-12-01)"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m8:wagmi-reactive-primitives-fo-c0615947",
+      "link_id": "link:grant:optimism-retro-funding:s8-m8:wagmi-reactive-primitives-fo-c0615947:award-only",
+      "observed_date": "2025-10-01",
+      "reason": "OUT_OF_PERIOD (2025-10-01 outside 2025-12-01..2026-12-01)"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m9:openzeppelin-contracts-939241af",
+      "link_id": "link:grant:optimism-retro-funding:s8-m9:openzeppelin-contracts-939241af:award-only",
+      "observed_date": "2025-11-01",
+      "reason": "OUT_OF_PERIOD (2025-11-01 outside 2025-12-01..2026-12-01)"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m9:prettier-solidity-c6cac7cd",
+      "link_id": "link:grant:optimism-retro-funding:s8-m9:prettier-solidity-c6cac7cd:award-only",
+      "observed_date": "2025-11-01",
+      "reason": "OUT_OF_PERIOD (2025-11-01 outside 2025-12-01..2026-12-01)"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m9:solady-91516668",
+      "link_id": "link:grant:optimism-retro-funding:s8-m9:solady-91516668:award-only",
+      "observed_date": "2025-11-01",
+      "reason": "OUT_OF_PERIOD (2025-11-01 outside 2025-12-01..2026-12-01)"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m9:solhint-fa7d950c",
+      "link_id": "link:grant:optimism-retro-funding:s8-m9:solhint-fa7d950c:award-only",
+      "observed_date": "2025-11-01",
+      "reason": "OUT_OF_PERIOD (2025-11-01 outside 2025-12-01..2026-12-01)"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m9:solidity-coverage-2bb095e1",
+      "link_id": "link:grant:optimism-retro-funding:s8-m9:solidity-coverage-2bb095e1:award-only",
+      "observed_date": "2025-11-01",
+      "reason": "OUT_OF_PERIOD (2025-11-01 outside 2025-12-01..2026-12-01)"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m9:viem-typescript-interface-fo-6bd057da",
+      "link_id": "link:grant:optimism-retro-funding:s8-m9:viem-typescript-interface-fo-6bd057da:award-only",
+      "observed_date": "2025-11-01",
+      "reason": "OUT_OF_PERIOD (2025-11-01 outside 2025-12-01..2026-12-01)"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m9:wagmi-reactive-primitives-fo-c0615947",
+      "link_id": "link:grant:optimism-retro-funding:s8-m9:wagmi-reactive-primitives-fo-c0615947:award-only",
+      "observed_date": "2025-11-01",
+      "reason": "OUT_OF_PERIOD (2025-11-01 outside 2025-12-01..2026-12-01)"
+    }
+  ],
+  "included_records": [
+    {
+      "attribution_id": "attribution:grant-optimism-retro-funding-s8-m10-ethers-js-a3d07f45:project-ethers-js:op",
+      "confidence": "DOCUMENTED",
+      "confirmed_amount": "25000",
+      "currency": "OP",
+      "grant_id": "grant:optimism-retro-funding:s8-m10:ethers-js-a3d07f45",
+      "package_id": "package:npm:ethers@6.17.0",
+      "project_id": "project:ethers-js",
+      "value_high": "25000",
+      "value_low": "25000"
+    },
+    {
+      "attribution_id": "attribution:grant-optimism-retro-funding-s8-m10-hardhat-670a2982:project-hardhat:op",
+      "confidence": "DOCUMENTED",
+      "confirmed_amount": "25000",
+      "currency": "OP",
+      "grant_id": "grant:optimism-retro-funding:s8-m10:hardhat-670a2982",
+      "package_id": "package:npm:hardhat@2.22.17",
+      "project_id": "project:hardhat",
+      "value_high": "25000",
+      "value_low": "25000"
+    },
+    {
+      "attribution_id": "attribution:grant-optimism-retro-funding-s8-m10-openzeppelin-contracts-939241af:project-openzeppelin-contracts:op",
+      "confidence": "UNKNOWN",
+      "confirmed_amount": null,
+      "currency": "OP",
+      "grant_id": "grant:optimism-retro-funding:s8-m10:openzeppelin-contracts-939241af",
+      "package_id": "package:npm:@openzeppelin/contracts@5.6.1",
+      "project_id": "project:openzeppelin-contracts",
+      "value_high": "25000",
+      "value_low": "0"
+    },
+    {
+      "attribution_id": "attribution:grant-optimism-retro-funding-s8-m10-prettier-solidity-c6cac7cd:project-prettier-solidity:op",
+      "confidence": "UNKNOWN",
+      "confirmed_amount": null,
+      "currency": "OP",
+      "grant_id": "grant:optimism-retro-funding:s8-m10:prettier-solidity-c6cac7cd",
+      "package_id": "package:npm:prettier-plugin-solidity@2.5.0",
+      "project_id": "project:prettier-solidity",
+      "value_high": "9953.58",
+      "value_low": "0"
+    },
+    {
+      "attribution_id": "attribution:grant-optimism-retro-funding-s8-m10-solady-91516668:project-solady:op",
+      "confidence": "UNKNOWN",
+      "confirmed_amount": null,
+      "currency": "OP",
+      "grant_id": "grant:optimism-retro-funding:s8-m10:solady-91516668",
+      "package_id": "package:npm:solady@0.1.27",
+      "project_id": "project:solady",
+      "value_high": "13330.52",
+      "value_low": "0"
+    },
+    {
+      "attribution_id": "attribution:grant-optimism-retro-funding-s8-m10-solhint-fa7d950c:project-solhint:op",
+      "confidence": "UNKNOWN",
+      "confirmed_amount": null,
+      "currency": "OP",
+      "grant_id": "grant:optimism-retro-funding:s8-m10:solhint-fa7d950c",
+      "package_id": "package:npm:solhint@6.2.5",
+      "project_id": "project:solhint",
+      "value_high": "8605.56",
+      "value_low": "0"
+    },
+    {
+      "attribution_id": "attribution:grant-optimism-retro-funding-s8-m10-solidity-coverage-2bb095e1:project-solidity-coverage:op",
+      "confidence": "UNKNOWN",
+      "confirmed_amount": null,
+      "currency": "OP",
+      "grant_id": "grant:optimism-retro-funding:s8-m10:solidity-coverage-2bb095e1",
+      "package_id": "package:npm:solidity-coverage@0.8.17",
+      "project_id": "project:solidity-coverage",
+      "value_high": "11815.89",
+      "value_low": "0"
+    },
+    {
+      "attribution_id": "attribution:grant-optimism-retro-funding-s8-m10-viem-typescript-interface-fo-6bd057da:project-wevm:op",
+      "confidence": "UNKNOWN",
+      "confirmed_amount": null,
+      "currency": "OP",
+      "grant_id": "grant:optimism-retro-funding:s8-m10:viem-typescript-interface-fo-6bd057da",
+      "package_id": null,
+      "project_id": "project:wevm",
+      "value_high": "25000",
+      "value_low": "0"
+    },
+    {
+      "attribution_id": "attribution:grant-optimism-retro-funding-s8-m10-wagmi-reactive-primitives-fo-c0615947:project-wevm:op",
+      "confidence": "UNKNOWN",
+      "confirmed_amount": null,
+      "currency": "OP",
+      "grant_id": "grant:optimism-retro-funding:s8-m10:wagmi-reactive-primitives-fo-c0615947",
+      "package_id": null,
+      "project_id": "project:wevm",
+      "value_high": "25000",
+      "value_low": "0"
+    },
+    {
+      "attribution_id": "attribution:grant-optimism-retro-funding-s8-m11-ethers-js-a3d07f45:project-ethers-js:op",
+      "confidence": "UNKNOWN",
+      "confirmed_amount": null,
+      "currency": "OP",
+      "grant_id": "grant:optimism-retro-funding:s8-m11:ethers-js-a3d07f45",
+      "package_id": "package:npm:ethers@6.17.0",
+      "project_id": "project:ethers-js",
+      "value_high": "25000",
+      "value_low": "0"
+    },
+    {
+      "attribution_id": "attribution:grant-optimism-retro-funding-s8-m11-hardhat-670a2982:project-hardhat:op",
+      "confidence": "DOCUMENTED",
+      "confirmed_amount": "25000",
+      "currency": "OP",
+      "grant_id": "grant:optimism-retro-funding:s8-m11:hardhat-670a2982",
+      "package_id": "package:npm:hardhat@2.22.17",
+      "project_id": "project:hardhat",
+      "value_high": "25000",
+      "value_low": "25000"
+    },
+    {
+      "attribution_id": "attribution:grant-optimism-retro-funding-s8-m11-openzeppelin-contracts-939241af:project-openzeppelin-contracts:op",
+      "confidence": "DOCUMENTED",
+      "confirmed_amount": "25000",
+      "currency": "OP",
+      "grant_id": "grant:optimism-retro-funding:s8-m11:openzeppelin-contracts-939241af",
+      "package_id": "package:npm:@openzeppelin/contracts@5.6.1",
+      "project_id": "project:openzeppelin-contracts",
+      "value_high": "25000",
+      "value_low": "25000"
+    },
+    {
+      "attribution_id": "attribution:grant-optimism-retro-funding-s8-m11-prettier-solidity-c6cac7cd:project-prettier-solidity:op",
+      "confidence": "UNKNOWN",
+      "confirmed_amount": null,
+      "currency": "OP",
+      "grant_id": "grant:optimism-retro-funding:s8-m11:prettier-solidity-c6cac7cd",
+      "package_id": "package:npm:prettier-plugin-solidity@2.5.0",
+      "project_id": "project:prettier-solidity",
+      "value_high": "10001.5",
+      "value_low": "0"
+    },
+    {
+      "attribution_id": "attribution:grant-optimism-retro-funding-s8-m11-solady-91516668:project-solady:op",
+      "confidence": "UNKNOWN",
+      "confirmed_amount": null,
+      "currency": "OP",
+      "grant_id": "grant:optimism-retro-funding:s8-m11:solady-91516668",
+      "package_id": "package:npm:solady@0.1.27",
+      "project_id": "project:solady",
+      "value_high": "13131.79",
+      "value_low": "0"
+    },
+    {
+      "attribution_id": "attribution:grant-optimism-retro-funding-s8-m11-solhint-fa7d950c:project-solhint:op",
+      "confidence": "UNKNOWN",
+      "confirmed_amount": null,
+      "currency": "OP",
+      "grant_id": "grant:optimism-retro-funding:s8-m11:solhint-fa7d950c",
+      "package_id": "package:npm:solhint@6.2.5",
+      "project_id": "project:solhint",
+      "value_high": "8471.83",
+      "value_low": "0"
+    },
+    {
+      "attribution_id": "attribution:grant-optimism-retro-funding-s8-m11-solidity-coverage-2bb095e1:project-solidity-coverage:op",
+      "confidence": "UNKNOWN",
+      "confirmed_amount": null,
+      "currency": "OP",
+      "grant_id": "grant:optimism-retro-funding:s8-m11:solidity-coverage-2bb095e1",
+      "package_id": "package:npm:solidity-coverage@0.8.17",
+      "project_id": "project:solidity-coverage",
+      "value_high": "11798.47",
+      "value_low": "0"
+    },
+    {
+      "attribution_id": "attribution:grant-optimism-retro-funding-s8-m11-viem-typescript-interface-fo-6bd057da:project-wevm:op",
+      "confidence": "UNKNOWN",
+      "confirmed_amount": null,
+      "currency": "OP",
+      "grant_id": "grant:optimism-retro-funding:s8-m11:viem-typescript-interface-fo-6bd057da",
+      "package_id": null,
+      "project_id": "project:wevm",
+      "value_high": "25000",
+      "value_low": "0"
+    },
+    {
+      "attribution_id": "attribution:grant-optimism-retro-funding-s8-m11-wagmi-reactive-primitives-fo-c0615947:project-wevm:op",
+      "confidence": "UNKNOWN",
+      "confirmed_amount": null,
+      "currency": "OP",
+      "grant_id": "grant:optimism-retro-funding:s8-m11:wagmi-reactive-primitives-fo-c0615947",
+      "package_id": null,
+      "project_id": "project:wevm",
+      "value_high": "25000",
+      "value_low": "0"
+    },
+    {
+      "attribution_id": "attribution:grant-optimism-retro-funding-s8-m7-ethers-js-a3d07f45:project-ethers-js:op",
+      "confidence": "DOCUMENTED",
+      "confirmed_amount": "25000",
+      "currency": "OP",
+      "grant_id": "grant:optimism-retro-funding:s8-m7:ethers-js-a3d07f45",
+      "package_id": "package:npm:ethers@6.17.0",
+      "project_id": "project:ethers-js",
+      "value_high": "25000",
+      "value_low": "25000"
+    },
+    {
+      "attribution_id": "attribution:grant-optimism-retro-funding-s8-m7-hardhat-670a2982:project-hardhat:op",
+      "confidence": "DOCUMENTED",
+      "confirmed_amount": "25000",
+      "currency": "OP",
+      "grant_id": "grant:optimism-retro-funding:s8-m7:hardhat-670a2982",
+      "package_id": "package:npm:hardhat@2.22.17",
+      "project_id": "project:hardhat",
+      "value_high": "25000",
+      "value_low": "25000"
+    },
+    {
+      "attribution_id": "attribution:grant-optimism-retro-funding-s8-m8-ethers-js-a3d07f45:project-ethers-js:op",
+      "confidence": "DOCUMENTED",
+      "confirmed_amount": "25000",
+      "currency": "OP",
+      "grant_id": "grant:optimism-retro-funding:s8-m8:ethers-js-a3d07f45",
+      "package_id": "package:npm:ethers@6.17.0",
+      "project_id": "project:ethers-js",
+      "value_high": "25000",
+      "value_low": "25000"
+    },
+    {
+      "attribution_id": "attribution:grant-optimism-retro-funding-s8-m8-hardhat-670a2982:project-hardhat:op",
+      "confidence": "DOCUMENTED",
+      "confirmed_amount": "25000",
+      "currency": "OP",
+      "grant_id": "grant:optimism-retro-funding:s8-m8:hardhat-670a2982",
+      "package_id": "package:npm:hardhat@2.22.17",
+      "project_id": "project:hardhat",
+      "value_high": "25000",
+      "value_low": "25000"
+    },
+    {
+      "attribution_id": "attribution:grant-optimism-retro-funding-s8-m9-ethers-js-a3d07f45:project-ethers-js:op",
+      "confidence": "DOCUMENTED",
+      "confirmed_amount": "25000",
+      "currency": "OP",
+      "grant_id": "grant:optimism-retro-funding:s8-m9:ethers-js-a3d07f45",
+      "package_id": "package:npm:ethers@6.17.0",
+      "project_id": "project:ethers-js",
+      "value_high": "25000",
+      "value_low": "25000"
+    },
+    {
+      "attribution_id": "attribution:grant-optimism-retro-funding-s8-m9-hardhat-670a2982:project-hardhat:op",
+      "confidence": "DOCUMENTED",
+      "confirmed_amount": "25000",
+      "currency": "OP",
+      "grant_id": "grant:optimism-retro-funding:s8-m9:hardhat-670a2982",
+      "package_id": "package:npm:hardhat@2.22.17",
+      "project_id": "project:hardhat",
+      "value_high": "25000",
+      "value_low": "25000"
+    }
+  ]
+}

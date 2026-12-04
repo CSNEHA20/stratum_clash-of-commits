@@ -6,25 +6,31 @@ This repository hosts the shared workspace for **STRATUM**.
 
 ## Repository Layout
 
-- `evidence/` — **Member 1 (Evidence & Data Engine):** raw snapshots, source connectors, entity resolution, independent transaction/ownership/funding verification, grant-level attribution ledger, and consumer exports.
-- `schemas/` — Shared versioned JSON Schema contracts (`v1`) across Members 1–4.
-- `seed/` — Documented public grant, wallet, repository, and npm package seed registry and source manifest.
-- `docs/` — Member 1 sources, methodology, blockers, validation, and handoff documentation.
+- `evidence/` — **Member 1 (Evidence & Data Engine):** immutable raw snapshots (`snapshots.py`), source connectors (`grants.py`, `blockchain.py`, `deps_dev.py`, `github_data.py`), independent verification (`transaction_verification.py`, `wallet_verification.py`, `funding_verification.py`, `provenance.py`), flow-conserving attribution (`attribution.py`), trace lookup (`trace.py`), canonical exporter (`export.py`), and CLI (`cli.py`).
+- `schemas/v1/` — Shared Draft 2020-12 JSON Schema contracts (`v1.0.0`) across Members 1–4.
+- `seed/` — Verified Optimism Retro Funding Season 8 DevTooling seed registry (`registry.json`) and pinned source manifest (`source_manifest.json`).
+- `data/snapshots/demo-v1/` & `data/processed/demo-v1/` — Frozen real-data snapshot (`127` raw captures) and deterministic consumer bundle (`bundle.json`, `member2_risk_inputs.json`, `member4_explorer_payload.json`, `reconciliation_audit.json`, `demo_trace.md`).
+- `docs/` — Member 1 sources, methodology, validation, blockers, and handoff documentation (`docs/member1_*.md`).
 - `risk/` — *(Reserved for Member 2: Economic Risk & Graph Engine)*
 - `simulation/` — *(Reserved for Member 3: Maintainer Loss Simulator & Capital Allocation Engine)*
 - `api/` & `web/` — *(Reserved for Member 4: FastAPI Backend, Reports & Next.js Interface)*
 
-## Quick Start (Member 1 — Module 0 & Module 1)
+## Quick Start (Offline Replay & Test Suite — No Credentials Required)
 
 ```powershell
-# Create virtual environment and install dependencies
+# 1. Create Python 3.12 virtual environment and install dependencies
 uv venv --python 3.12 .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
 
-# Export JSON Schemas and validate synthetic fixtures
-.\.venv\Scripts\python.exe -m evidence.cli export-schemas --output-dir schemas/v1
-.\.venv\Scripts\python.exe -m evidence.cli validate-fixtures
+# 2. Validate frozen raw snapshot hashes and rebuild offline
+.\.venv\Scripts\python.exe -m evidence.cli validate-snapshot --snapshot-id demo-v1
+.\.venv\Scripts\python.exe -m evidence.cli build --snapshot-id demo-v1 --offline
+.\.venv\Scripts\python.exe -m evidence.cli export --snapshot-id demo-v1 --output data/processed/demo-v1/bundle.json
 
-# Run Member 1 unit and contract tests
-.\.venv\Scripts\python.exe -m pytest evidence/tests -q
+# 3. Query a real grant trace and raw evidence pointer
+.\.venv\Scripts\python.exe -m evidence.cli trace --snapshot-id demo-v1 --grant-id grant:optimism-retro-funding:s8-m11:openzeppelin-contracts-939241af
+.\.venv\Scripts\python.exe -m evidence.cli evidence --snapshot-id demo-v1 --evidence-id evidence:demo-v1:grant-s8-m10:8854bbd86290
+
+# 4. Run all 35 Member 1 unit, contract, conservation, and real-data smoke tests
+.\.venv\Scripts\python.exe -m pytest evidence/tests -v
 ```
