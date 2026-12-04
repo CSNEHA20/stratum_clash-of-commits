@@ -1,0 +1,235 @@
+{
+  "$defs": {
+    "DataCompleteness": {
+      "enum": [
+        "COMPLETE",
+        "PARTIAL",
+        "SAMPLED",
+        "UNKNOWN"
+      ],
+      "title": "DataCompleteness",
+      "type": "string"
+    },
+    "DatasetStatus": {
+      "enum": [
+        "SYNTHETIC",
+        "REAL"
+      ],
+      "title": "DatasetStatus",
+      "type": "string"
+    },
+    "DependencyObservation": {
+      "additionalProperties": false,
+      "description": "Versioned dependency relationship observed from deps.dev or package manifest.",
+      "properties": {
+        "is_direct": {
+          "default": true,
+          "title": "Is Direct",
+          "type": "boolean"
+        },
+        "scope": {
+          "default": "runtime",
+          "description": "e.g. runtime, dev, peer, optional",
+          "title": "Scope",
+          "type": "string"
+        },
+        "target_package_id": {
+          "minLength": 3,
+          "title": "Target Package Id",
+          "type": "string"
+        },
+        "version_requirement": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version Requirement"
+        }
+      },
+      "required": [
+        "target_package_id"
+      ],
+      "title": "DependencyObservation",
+      "type": "object"
+    }
+  },
+  "$id": "https://stratum.synthetic.example/schemas/v1/package_observation.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Member 1 Contract v1: Software package, dependency, and contributor facts for Member 2.",
+  "properties": {
+    "commit_count": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Commit Count"
+    },
+    "contributor_count": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Contributor Count"
+    },
+    "data_completeness": {
+      "$ref": "#/$defs/DataCompleteness"
+    },
+    "dataset_status": {
+      "$ref": "#/$defs/DatasetStatus",
+      "default": "REAL"
+    },
+    "dependency_edges": {
+      "items": {
+        "$ref": "#/$defs/DependencyObservation"
+      },
+      "title": "Dependency Edges",
+      "type": "array"
+    },
+    "dependent_count": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Dependent Count"
+    },
+    "ecosystem": {
+      "default": "npm",
+      "title": "Ecosystem",
+      "type": "string"
+    },
+    "evidence_ids": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+    },
+    "observed_at": {
+      "format": "date-time",
+      "title": "Observed At",
+      "type": "string"
+    },
+    "observed_period_end": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Observed Period End"
+    },
+    "observed_period_start": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Observed Period Start"
+    },
+    "package_id": {
+      "minLength": 3,
+      "title": "Package Id",
+      "type": "string"
+    },
+    "release_capable_maintainers": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Null when public GitHub endpoints do not expose release/merge permissions",
+      "title": "Release Capable Maintainers"
+    },
+    "release_count": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Release Count"
+    },
+    "repository_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Repository Id"
+    },
+    "version": {
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "package_id",
+    "name",
+    "version",
+    "observed_at",
+    "evidence_ids",
+    "data_completeness"
+  ],
+  "title": "PackageObservation",
+  "type": "object"
+}

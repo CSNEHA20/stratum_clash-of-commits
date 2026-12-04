@@ -1,0 +1,199 @@
+{
+  "$defs": {
+    "ConfidenceLevel": {
+      "description": "Normalized weakest-link confidence order: UNKNOWN < INFERRED < DOCUMENTED < VERIFIED.",
+      "enum": [
+        "UNKNOWN",
+        "INFERRED",
+        "DOCUMENTED",
+        "VERIFIED"
+      ],
+      "title": "ConfidenceLevel",
+      "type": "string"
+    },
+    "DatasetStatus": {
+      "enum": [
+        "SYNTHETIC",
+        "REAL"
+      ],
+      "title": "DatasetStatus",
+      "type": "string"
+    },
+    "FundingInputStatus": {
+      "enum": [
+        "ATTRIBUTED",
+        "PARTIAL",
+        "UNKNOWN",
+        "INSUFFICIENT_DATA",
+        "CONFLICTING"
+      ],
+      "title": "FundingInputStatus",
+      "type": "string"
+    }
+  },
+  "$id": "https://stratum.synthetic.example/schemas/v1/funding_input.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "UNKNOWN"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "known_attributed_amount": {
+            "type": "null"
+          },
+          "value_high": {
+            "type": "null"
+          },
+          "value_low": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ],
+  "description": "Member 1 Contract v1: Trailing-12-month attributable funding input for Member 2.",
+  "properties": {
+    "as_of": {
+      "format": "date",
+      "title": "As Of",
+      "type": "string"
+    },
+    "asset_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Asset Id"
+    },
+    "confidence": {
+      "$ref": "#/$defs/ConfidenceLevel"
+    },
+    "currency": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Currency"
+    },
+    "dataset_status": {
+      "$ref": "#/$defs/DatasetStatus",
+      "default": "REAL"
+    },
+    "evidence_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "flags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Flags",
+      "type": "array"
+    },
+    "inputs_hash": {
+      "title": "Inputs Hash",
+      "type": "string"
+    },
+    "known_attributed_amount": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Known Attributed Amount"
+    },
+    "ledger_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Ledger Ids",
+      "type": "array"
+    },
+    "method_version": {
+      "minLength": 1,
+      "title": "Method Version",
+      "type": "string"
+    },
+    "package_id": {
+      "minLength": 3,
+      "title": "Package Id",
+      "type": "string"
+    },
+    "period_end": {
+      "format": "date",
+      "title": "Period End",
+      "type": "string"
+    },
+    "period_start": {
+      "format": "date",
+      "title": "Period Start",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/FundingInputStatus"
+    },
+    "value_high": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Value High"
+    },
+    "value_low": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Value Low"
+    }
+  },
+  "required": [
+    "package_id",
+    "period_start",
+    "period_end",
+    "as_of",
+    "status",
+    "confidence",
+    "method_version",
+    "inputs_hash"
+  ],
+  "title": "FundingInput",
+  "type": "object"
+}

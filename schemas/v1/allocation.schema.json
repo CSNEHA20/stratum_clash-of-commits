@@ -1,0 +1,60 @@
+{
+  "$id": "https://stratum.synthetic.example/schemas/v1/allocation.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Shared Contract v1 Reference (Owned by Member 3; Member 1 does not emit Allocations).",
+  "properties": {
+    "amount": {
+      "title": "Amount",
+      "type": "string"
+    },
+    "budget": {
+      "title": "Budget",
+      "type": "string"
+    },
+    "currency": {
+      "default": "USD",
+      "title": "Currency",
+      "type": "string"
+    },
+    "method_version": {
+      "minLength": 1,
+      "title": "Method Version",
+      "type": "string"
+    },
+    "modeled_loss_after": {
+      "title": "Modeled Loss After",
+      "type": "string"
+    },
+    "modeled_loss_before": {
+      "title": "Modeled Loss Before",
+      "type": "string"
+    },
+    "project_id": {
+      "minLength": 3,
+      "title": "Project Id",
+      "type": "string"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "seed": {
+      "title": "Seed",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "run_id",
+    "budget",
+    "project_id",
+    "amount",
+    "modeled_loss_before",
+    "modeled_loss_after",
+    "seed",
+    "method_version"
+  ],
+  "title": "Allocation",
+  "type": "object"
+}

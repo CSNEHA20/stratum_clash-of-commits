@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "consumer": "Member 4 (API, Explorer & Reports)",
+  "dataset_status": "SYNTHETIC",
+  "note": "SYNTHETIC Module 0 parallel-development fixture showing three-dimensional labels and missing ownership degradation.",
+  "trace_preview": {
+    "grant_id": "grant:syn-retro:round-alpha:g-001",
+    "hops": [
+      {
+        "edge_id": "edge:owns:funder-wallet-0x1111",
+        "relation": "owns",
+        "overall_label": "DOCUMENTED"
+      },
+      {
+        "edge_id": "edge:transfers_to:tx-a-log-0",
+        "relation": "transfers_to",
+        "tx_hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "transaction_label": "ON_CHAIN_VERIFIED",
+        "ownership_label": "DOCUMENTED",
+        "funding_label": "DOCUMENTED",
+        "overall_label": "DOCUMENTED"
+      },
+      {
+        "edge_id": "edge:funds:g-001-to-funded-sdk",
+        "relation": "funds",
+        "amount": "6000.00",
+        "currency": "OP",
+        "overall_label": "DOCUMENTED"
+      }
+    ],
+    "degraded_example": {
+      "edge_id": "edge:funds:g-002-missing-ownership",
+      "transaction_label": "ON_CHAIN_VERIFIED",
+      "ownership_label": "UNKNOWN",
+      "funding_label": "INFERRED",
+      "overall_label": "UNKNOWN",
+      "reason": "Weakest-link propagation degrades overall_label to UNKNOWN because wallet 0x3333 has no ownership proof."
+    }
+  }
+}

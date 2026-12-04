@@ -1,0 +1,51 @@
+{
+  "$id": "https://stratum.synthetic.example/schemas/v1/metric.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Shared Contract v1 Reference (Owned by Member 2; Member 1 does not emit Metrics).",
+  "properties": {
+    "component_name": {
+      "minLength": 1,
+      "title": "Component Name",
+      "type": "string"
+    },
+    "computed_at": {
+      "format": "date-time",
+      "title": "Computed At",
+      "type": "string"
+    },
+    "entity_id": {
+      "minLength": 3,
+      "title": "Entity Id",
+      "type": "string"
+    },
+    "inputs_hash": {
+      "title": "Inputs Hash",
+      "type": "string"
+    },
+    "method_version": {
+      "minLength": 1,
+      "title": "Method Version",
+      "type": "string"
+    },
+    "value_high": {
+      "title": "Value High",
+      "type": "string"
+    },
+    "value_low": {
+      "title": "Value Low",
+      "type": "string"
+    }
+  },
+  "required": [
+    "entity_id",
+    "component_name",
+    "value_low",
+    "value_high",
+    "method_version",
+    "inputs_hash",
+    "computed_at"
+  ],
+  "title": "Metric",
+  "type": "object"
+}

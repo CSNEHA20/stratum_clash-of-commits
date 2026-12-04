@@ -1,0 +1,107 @@
+{
+  "$defs": {
+    "DatasetStatus": {
+      "enum": [
+        "SYNTHETIC",
+        "REAL"
+      ],
+      "title": "DatasetStatus",
+      "type": "string"
+    },
+    "SourceType": {
+      "enum": [
+        "grant_registry",
+        "block_explorer",
+        "chain_rpc",
+        "github_api",
+        "deps_dev_api",
+        "governance_forum",
+        "official_website",
+        "signed_message",
+        "safe_multisig",
+        "synthetic_fixture"
+      ],
+      "title": "SourceType",
+      "type": "string"
+    }
+  },
+  "$id": "https://stratum.synthetic.example/schemas/v1/evidence.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Member 1 Contract v1: Immutable raw evidence pointer.",
+  "properties": {
+    "dataset_status": {
+      "$ref": "#/$defs/DatasetStatus",
+      "default": "REAL"
+    },
+    "evidence_id": {
+      "minLength": 3,
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "fetched_at": {
+      "format": "date-time",
+      "title": "Fetched At",
+      "type": "string"
+    },
+    "method_version": {
+      "minLength": 1,
+      "title": "Method Version",
+      "type": "string"
+    },
+    "observed_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Observed At"
+    },
+    "raw_path": {
+      "minLength": 1,
+      "title": "Raw Path",
+      "type": "string"
+    },
+    "raw_sha256": {
+      "title": "Raw Sha256",
+      "type": "string"
+    },
+    "record_locator": {
+      "description": "JSON pointer, CSV row key, or log index",
+      "minLength": 1,
+      "title": "Record Locator",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "minLength": 1,
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "source_type": {
+      "$ref": "#/$defs/SourceType"
+    },
+    "source_url": {
+      "minLength": 8,
+      "title": "Source Url",
+      "type": "string"
+    }
+  },
+  "required": [
+    "evidence_id",
+    "source_url",
+    "source_type",
+    "snapshot_id",
+    "raw_path",
+    "raw_sha256",
+    "fetched_at",
+    "record_locator",
+    "method_version"
+  ],
+  "title": "Evidence",
+  "type": "object"
+}

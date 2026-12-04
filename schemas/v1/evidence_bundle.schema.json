@@ -1,0 +1,1444 @@
+{
+  "$defs": {
+    "ConfidenceLevel": {
+      "description": "Normalized weakest-link confidence order: UNKNOWN < INFERRED < DOCUMENTED < VERIFIED.",
+      "enum": [
+        "UNKNOWN",
+        "INFERRED",
+        "DOCUMENTED",
+        "VERIFIED"
+      ],
+      "title": "ConfidenceLevel",
+      "type": "string"
+    },
+    "DataCompleteness": {
+      "enum": [
+        "COMPLETE",
+        "PARTIAL",
+        "SAMPLED",
+        "UNKNOWN"
+      ],
+      "title": "DataCompleteness",
+      "type": "string"
+    },
+    "DatasetStatus": {
+      "enum": [
+        "SYNTHETIC",
+        "REAL"
+      ],
+      "title": "DatasetStatus",
+      "type": "string"
+    },
+    "DependencyObservation": {
+      "additionalProperties": false,
+      "description": "Versioned dependency relationship observed from deps.dev or package manifest.",
+      "properties": {
+        "is_direct": {
+          "default": true,
+          "title": "Is Direct",
+          "type": "boolean"
+        },
+        "scope": {
+          "default": "runtime",
+          "description": "e.g. runtime, dev, peer, optional",
+          "title": "Scope",
+          "type": "string"
+        },
+        "target_package_id": {
+          "minLength": 3,
+          "title": "Target Package Id",
+          "type": "string"
+        },
+        "version_requirement": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version Requirement"
+        }
+      },
+      "required": [
+        "target_package_id"
+      ],
+      "title": "DependencyObservation",
+      "type": "object"
+    },
+    "Edge": {
+      "additionalProperties": false,
+      "description": "Shared Contract v1: Labeled directed edge with separated verification dimensions.",
+      "properties": {
+        "amount": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amount"
+        },
+        "asset_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asset Id"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Currency"
+        },
+        "dataset_status": {
+          "$ref": "#/$defs/DatasetStatus",
+          "default": "REAL"
+        },
+        "edge_id": {
+          "minLength": 3,
+          "title": "Edge Id",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "evidence_url": {
+          "minLength": 8,
+          "title": "Evidence Url",
+          "type": "string"
+        },
+        "flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
+        },
+        "funding_label": {
+          "$ref": "#/$defs/FundingLabel"
+        },
+        "label_explanations": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Label Explanations",
+          "type": "object"
+        },
+        "method_version": {
+          "minLength": 1,
+          "title": "Method Version",
+          "type": "string"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "overall_label": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConfidenceLevel"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "ownership_label": {
+          "$ref": "#/$defs/OwnershipLabel"
+        },
+        "relation": {
+          "$ref": "#/$defs/EdgeRelation"
+        },
+        "source_confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConfidenceLevel"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Applicable source confidence for non-financial edges (depends_on, maintains, develops)"
+        },
+        "source_id": {
+          "minLength": 3,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "target_id": {
+          "minLength": 3,
+          "title": "Target Id",
+          "type": "string"
+        },
+        "transaction_label": {
+          "$ref": "#/$defs/TransactionLabel"
+        },
+        "transfer_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Transfer Ids",
+          "type": "array"
+        },
+        "tx_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tx Hash"
+        },
+        "value_high": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value High"
+        },
+        "value_low": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value Low"
+        }
+      },
+      "required": [
+        "edge_id",
+        "source_id",
+        "target_id",
+        "relation",
+        "transaction_label",
+        "ownership_label",
+        "funding_label",
+        "evidence_url",
+        "evidence_ids",
+        "observed_at",
+        "method_version"
+      ],
+      "title": "Edge",
+      "type": "object"
+    },
+    "EdgeRelation": {
+      "description": "Baseline \u00a75 edge types.",
+      "enum": [
+        "funds",
+        "transfers_to",
+        "owns",
+        "maintains",
+        "depends_on",
+        "develops"
+      ],
+      "title": "EdgeRelation",
+      "type": "string"
+    },
+    "Entity": {
+      "additionalProperties": false,
+      "description": "Shared Contract v1: Knowledge graph node.",
+      "properties": {
+        "address": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Address"
+        },
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "canonical_name": {
+          "minLength": 1,
+          "title": "Canonical Name",
+          "type": "string"
+        },
+        "chain_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chain Id"
+        },
+        "dataset_status": {
+          "$ref": "#/$defs/DatasetStatus",
+          "default": "REAL"
+        },
+        "ecosystem": {
+          "description": "e.g. 'npm', 'optimism', 'ethereum', 'global'",
+          "minLength": 1,
+          "title": "Ecosystem",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "id": {
+          "minLength": 3,
+          "title": "Id",
+          "type": "string"
+        },
+        "package_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Package Name"
+        },
+        "package_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Package Version"
+        },
+        "repo_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Repo Url"
+        },
+        "type": {
+          "$ref": "#/$defs/EntityType"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "canonical_name",
+        "ecosystem"
+      ],
+      "title": "Entity",
+      "type": "object"
+    },
+    "EntityType": {
+      "description": "Baseline \u00a75 entity types plus `project` proposal for multi-package recipients.",
+      "enum": [
+        "funder",
+        "grant_program",
+        "grant",
+        "treasury",
+        "wallet",
+        "transaction",
+        "repository",
+        "package",
+        "maintainer",
+        "dependent",
+        "project"
+      ],
+      "title": "EntityType",
+      "type": "string"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "description": "Member 1 Contract v1: Immutable raw evidence pointer.",
+      "properties": {
+        "dataset_status": {
+          "$ref": "#/$defs/DatasetStatus",
+          "default": "REAL"
+        },
+        "evidence_id": {
+          "minLength": 3,
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "fetched_at": {
+          "format": "date-time",
+          "title": "Fetched At",
+          "type": "string"
+        },
+        "method_version": {
+          "minLength": 1,
+          "title": "Method Version",
+          "type": "string"
+        },
+        "observed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed At"
+        },
+        "raw_path": {
+          "minLength": 1,
+          "title": "Raw Path",
+          "type": "string"
+        },
+        "raw_sha256": {
+          "title": "Raw Sha256",
+          "type": "string"
+        },
+        "record_locator": {
+          "description": "JSON pointer, CSV row key, or log index",
+          "minLength": 1,
+          "title": "Record Locator",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "minLength": 1,
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "source_type": {
+          "$ref": "#/$defs/SourceType"
+        },
+        "source_url": {
+          "minLength": 8,
+          "title": "Source Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "source_url",
+        "source_type",
+        "snapshot_id",
+        "raw_path",
+        "raw_sha256",
+        "fetched_at",
+        "record_locator",
+        "method_version"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "ExecutionStatus": {
+      "enum": [
+        "SUCCESS",
+        "REVERTED",
+        "UNVERIFIED"
+      ],
+      "title": "ExecutionStatus",
+      "type": "string"
+    },
+    "FundingInput": {
+      "additionalProperties": false,
+      "description": "Member 1 Contract v1: Trailing-12-month attributable funding input for Member 2.",
+      "properties": {
+        "as_of": {
+          "format": "date",
+          "title": "As Of",
+          "type": "string"
+        },
+        "asset_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asset Id"
+        },
+        "confidence": {
+          "$ref": "#/$defs/ConfidenceLevel"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Currency"
+        },
+        "dataset_status": {
+          "$ref": "#/$defs/DatasetStatus",
+          "default": "REAL"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
+        },
+        "inputs_hash": {
+          "title": "Inputs Hash",
+          "type": "string"
+        },
+        "known_attributed_amount": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Known Attributed Amount"
+        },
+        "ledger_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Ledger Ids",
+          "type": "array"
+        },
+        "method_version": {
+          "minLength": 1,
+          "title": "Method Version",
+          "type": "string"
+        },
+        "package_id": {
+          "minLength": 3,
+          "title": "Package Id",
+          "type": "string"
+        },
+        "period_end": {
+          "format": "date",
+          "title": "Period End",
+          "type": "string"
+        },
+        "period_start": {
+          "format": "date",
+          "title": "Period Start",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/FundingInputStatus"
+        },
+        "value_high": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value High"
+        },
+        "value_low": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value Low"
+        }
+      },
+      "required": [
+        "package_id",
+        "period_start",
+        "period_end",
+        "as_of",
+        "status",
+        "confidence",
+        "method_version",
+        "inputs_hash"
+      ],
+      "title": "FundingInput",
+      "type": "object"
+    },
+    "FundingInputStatus": {
+      "enum": [
+        "ATTRIBUTED",
+        "PARTIAL",
+        "UNKNOWN",
+        "INSUFFICIENT_DATA",
+        "CONFLICTING"
+      ],
+      "title": "FundingInputStatus",
+      "type": "string"
+    },
+    "FundingLabel": {
+      "description": "Dimension 3: Funding-purpose link verification.",
+      "enum": [
+        "DOCUMENTED",
+        "INFERRED",
+        "UNKNOWN",
+        "NOT_APPLICABLE"
+      ],
+      "title": "FundingLabel",
+      "type": "string"
+    },
+    "FundingLedger": {
+      "additionalProperties": false,
+      "description": "Member 1 Contract v1: Grant-level attribution entry enforcing single counting.",
+      "properties": {
+        "asset_id": {
+          "minLength": 3,
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "attribution_id": {
+          "minLength": 3,
+          "title": "Attribution Id",
+          "type": "string"
+        },
+        "confidence": {
+          "$ref": "#/$defs/ConfidenceLevel"
+        },
+        "confirmed_amount": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confirmed Amount"
+        },
+        "currency": {
+          "title": "Currency",
+          "type": "string"
+        },
+        "dataset_status": {
+          "$ref": "#/$defs/DatasetStatus",
+          "default": "REAL"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
+        },
+        "grant_id": {
+          "minLength": 3,
+          "title": "Grant Id",
+          "type": "string"
+        },
+        "inferred_amount": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inferred Amount"
+        },
+        "method_version": {
+          "minLength": 1,
+          "title": "Method Version",
+          "type": "string"
+        },
+        "package_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Null when grant is attributable only at project/repo level",
+          "title": "Package Id"
+        },
+        "period_end": {
+          "format": "date",
+          "title": "Period End",
+          "type": "string"
+        },
+        "period_start": {
+          "format": "date",
+          "title": "Period Start",
+          "type": "string"
+        },
+        "project_id": {
+          "minLength": 3,
+          "title": "Project Id",
+          "type": "string"
+        },
+        "transfer_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Transfer Ids",
+          "type": "array"
+        },
+        "value_high": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value High"
+        },
+        "value_low": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value Low"
+        }
+      },
+      "required": [
+        "attribution_id",
+        "grant_id",
+        "project_id",
+        "asset_id",
+        "currency",
+        "period_start",
+        "period_end",
+        "evidence_ids",
+        "confidence",
+        "method_version"
+      ],
+      "title": "FundingLedger",
+      "type": "object"
+    },
+    "Grant": {
+      "additionalProperties": false,
+      "description": "Member 1 Contract v1: Normalized public grant award record (separate from payouts).",
+      "properties": {
+        "asset_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "CAIP-19 or ISO-4217 asset identifier",
+          "title": "Asset Id"
+        },
+        "award_date": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Award Date"
+        },
+        "awarded_amount": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Published grant award; null if unknown, never inferred as 0",
+          "title": "Awarded Amount"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Currency"
+        },
+        "dataset_status": {
+          "$ref": "#/$defs/DatasetStatus",
+          "default": "REAL"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "grant_id": {
+          "minLength": 3,
+          "title": "Grant Id",
+          "type": "string"
+        },
+        "paid_amount": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Explicitly documented paid amount; never copied from awarded_amount",
+          "title": "Paid Amount"
+        },
+        "payment_date": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Payment Date"
+        },
+        "payout_tx_hashes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Payout Tx Hashes",
+          "type": "array"
+        },
+        "program_id": {
+          "minLength": 3,
+          "title": "Program Id",
+          "type": "string"
+        },
+        "project_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Project Ids",
+          "type": "array"
+        },
+        "recipient_address_raw": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recipient Address Raw"
+        },
+        "recipient_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Resolved recipient entity ID; null if unresolved",
+          "title": "Recipient Id"
+        },
+        "recipient_name_raw": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recipient Name Raw"
+        },
+        "round_id": {
+          "minLength": 1,
+          "title": "Round Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/GrantStatus"
+        }
+      },
+      "required": [
+        "grant_id",
+        "program_id",
+        "round_id",
+        "status",
+        "evidence_ids"
+      ],
+      "title": "Grant",
+      "type": "object"
+    },
+    "GrantStatus": {
+      "enum": [
+        "APPROVED",
+        "ALLOCATED",
+        "PAID",
+        "PARTIALLY_PAID",
+        "PENDING",
+        "UNKNOWN"
+      ],
+      "title": "GrantStatus",
+      "type": "string"
+    },
+    "OwnershipLabel": {
+      "description": "Dimension 2: Wallet / entity ownership verification.",
+      "enum": [
+        "OWNERSHIP_VERIFIED",
+        "DOCUMENTED",
+        "INFERRED",
+        "UNKNOWN",
+        "NOT_APPLICABLE"
+      ],
+      "title": "OwnershipLabel",
+      "type": "string"
+    },
+    "PackageObservation": {
+      "additionalProperties": false,
+      "description": "Member 1 Contract v1: Software package, dependency, and contributor facts for Member 2.",
+      "properties": {
+        "commit_count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Commit Count"
+        },
+        "contributor_count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contributor Count"
+        },
+        "data_completeness": {
+          "$ref": "#/$defs/DataCompleteness"
+        },
+        "dataset_status": {
+          "$ref": "#/$defs/DatasetStatus",
+          "default": "REAL"
+        },
+        "dependency_edges": {
+          "items": {
+            "$ref": "#/$defs/DependencyObservation"
+          },
+          "title": "Dependency Edges",
+          "type": "array"
+        },
+        "dependent_count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dependent Count"
+        },
+        "ecosystem": {
+          "default": "npm",
+          "title": "Ecosystem",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "observed_period_end": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed Period End"
+        },
+        "observed_period_start": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed Period Start"
+        },
+        "package_id": {
+          "minLength": 3,
+          "title": "Package Id",
+          "type": "string"
+        },
+        "release_capable_maintainers": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Null when public GitHub endpoints do not expose release/merge permissions",
+          "title": "Release Capable Maintainers"
+        },
+        "release_count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Release Count"
+        },
+        "repository_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Repository Id"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "package_id",
+        "name",
+        "version",
+        "observed_at",
+        "evidence_ids",
+        "data_completeness"
+      ],
+      "title": "PackageObservation",
+      "type": "object"
+    },
+    "SourceType": {
+      "enum": [
+        "grant_registry",
+        "block_explorer",
+        "chain_rpc",
+        "github_api",
+        "deps_dev_api",
+        "governance_forum",
+        "official_website",
+        "signed_message",
+        "safe_multisig",
+        "synthetic_fixture"
+      ],
+      "title": "SourceType",
+      "type": "string"
+    },
+    "TransactionLabel": {
+      "description": "Dimension 1: On-chain transaction execution verification.\n\nNote: Legacy baseline \u00a714 alias `VERIFIED` is normalized to `ON_CHAIN_VERIFIED`\nwith an explicit migration flag rather than silently changing semantics.",
+      "enum": [
+        "ON_CHAIN_VERIFIED",
+        "UNVERIFIED",
+        "NOT_APPLICABLE"
+      ],
+      "title": "TransactionLabel",
+      "type": "string"
+    },
+    "Transfer": {
+      "additionalProperties": false,
+      "description": "Member 1 Contract v1: On-chain value movement fact between two addresses.",
+      "properties": {
+        "amount": {
+          "title": "Amount",
+          "type": "string"
+        },
+        "amount_raw": {
+          "title": "Amount Raw",
+          "type": "string"
+        },
+        "asset_id": {
+          "description": "CAIP-19 native or ERC-20 token identifier",
+          "minLength": 3,
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "block_hash": {
+          "title": "Block Hash",
+          "type": "string"
+        },
+        "block_number": {
+          "minimum": 0,
+          "title": "Block Number",
+          "type": "integer"
+        },
+        "chain_id": {
+          "exclusiveMinimum": 0,
+          "title": "Chain Id",
+          "type": "integer"
+        },
+        "currency": {
+          "title": "Currency",
+          "type": "string"
+        },
+        "dataset_status": {
+          "$ref": "#/$defs/DatasetStatus",
+          "default": "REAL"
+        },
+        "decimals": {
+          "maximum": 36,
+          "minimum": 0,
+          "title": "Decimals",
+          "type": "integer"
+        },
+        "event_index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Event Index"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "execution_status": {
+          "$ref": "#/$defs/ExecutionStatus"
+        },
+        "from_address": {
+          "title": "From Address",
+          "type": "string"
+        },
+        "locator": {
+          "description": "e.g. 'log:0', 'native:top', 'trace:0.1'",
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "to_address": {
+          "title": "To Address",
+          "type": "string"
+        },
+        "token_contract": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Token Contract"
+        },
+        "transaction_label": {
+          "$ref": "#/$defs/TransactionLabel",
+          "default": "UNVERIFIED"
+        },
+        "transfer_id": {
+          "minLength": 3,
+          "title": "Transfer Id",
+          "type": "string"
+        },
+        "tx_hash": {
+          "title": "Tx Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "transfer_id",
+        "chain_id",
+        "tx_hash",
+        "locator",
+        "asset_id",
+        "currency",
+        "from_address",
+        "to_address",
+        "amount_raw",
+        "decimals",
+        "amount",
+        "block_number",
+        "block_hash",
+        "timestamp",
+        "execution_status",
+        "evidence_ids"
+      ],
+      "title": "Transfer",
+      "type": "object"
+    }
+  },
+  "$id": "https://stratum.synthetic.example/schemas/v1/evidence_bundle.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Consumer-ready versioned evidence bundle with collision and FK validation.",
+  "properties": {
+    "as_of": {
+      "format": "date",
+      "title": "As Of",
+      "type": "string"
+    },
+    "conflicts": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Conflicts",
+      "type": "array"
+    },
+    "dataset_status": {
+      "$ref": "#/$defs/DatasetStatus"
+    },
+    "edges": {
+      "items": {
+        "$ref": "#/$defs/Edge"
+      },
+      "title": "Edges",
+      "type": "array"
+    },
+    "entities": {
+      "items": {
+        "$ref": "#/$defs/Entity"
+      },
+      "title": "Entities",
+      "type": "array"
+    },
+    "evidence_index": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "title": "Evidence Index",
+      "type": "array"
+    },
+    "funding_inputs": {
+      "items": {
+        "$ref": "#/$defs/FundingInput"
+      },
+      "title": "Funding Inputs",
+      "type": "array"
+    },
+    "funding_ledger": {
+      "items": {
+        "$ref": "#/$defs/FundingLedger"
+      },
+      "title": "Funding Ledger",
+      "type": "array"
+    },
+    "grants": {
+      "items": {
+        "$ref": "#/$defs/Grant"
+      },
+      "title": "Grants",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "method_version": {
+      "minLength": 1,
+      "title": "Method Version",
+      "type": "string"
+    },
+    "package_observations": {
+      "items": {
+        "$ref": "#/$defs/PackageObservation"
+      },
+      "title": "Package Observations",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "minLength": 1,
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "transfers": {
+      "items": {
+        "$ref": "#/$defs/Transfer"
+      },
+      "title": "Transfers",
+      "type": "array"
+    }
+  },
+  "required": [
+    "method_version",
+    "snapshot_id",
+    "as_of",
+    "dataset_status"
+  ],
+  "title": "EvidenceBundle",
+  "type": "object"
+}

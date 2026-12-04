@@ -1,0 +1,167 @@
+{
+  "$defs": {
+    "DatasetStatus": {
+      "enum": [
+        "SYNTHETIC",
+        "REAL"
+      ],
+      "title": "DatasetStatus",
+      "type": "string"
+    },
+    "ExecutionStatus": {
+      "enum": [
+        "SUCCESS",
+        "REVERTED",
+        "UNVERIFIED"
+      ],
+      "title": "ExecutionStatus",
+      "type": "string"
+    },
+    "TransactionLabel": {
+      "description": "Dimension 1: On-chain transaction execution verification.\n\nNote: Legacy baseline \u00a714 alias `VERIFIED` is normalized to `ON_CHAIN_VERIFIED`\nwith an explicit migration flag rather than silently changing semantics.",
+      "enum": [
+        "ON_CHAIN_VERIFIED",
+        "UNVERIFIED",
+        "NOT_APPLICABLE"
+      ],
+      "title": "TransactionLabel",
+      "type": "string"
+    }
+  },
+  "$id": "https://stratum.synthetic.example/schemas/v1/transfer.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Member 1 Contract v1: On-chain value movement fact between two addresses.",
+  "properties": {
+    "amount": {
+      "title": "Amount",
+      "type": "string"
+    },
+    "amount_raw": {
+      "title": "Amount Raw",
+      "type": "string"
+    },
+    "asset_id": {
+      "description": "CAIP-19 native or ERC-20 token identifier",
+      "minLength": 3,
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "block_hash": {
+      "title": "Block Hash",
+      "type": "string"
+    },
+    "block_number": {
+      "minimum": 0,
+      "title": "Block Number",
+      "type": "integer"
+    },
+    "chain_id": {
+      "exclusiveMinimum": 0,
+      "title": "Chain Id",
+      "type": "integer"
+    },
+    "currency": {
+      "title": "Currency",
+      "type": "string"
+    },
+    "dataset_status": {
+      "$ref": "#/$defs/DatasetStatus",
+      "default": "REAL"
+    },
+    "decimals": {
+      "maximum": 36,
+      "minimum": 0,
+      "title": "Decimals",
+      "type": "integer"
+    },
+    "event_index": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Event Index"
+    },
+    "evidence_ids": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "execution_status": {
+      "$ref": "#/$defs/ExecutionStatus"
+    },
+    "from_address": {
+      "title": "From Address",
+      "type": "string"
+    },
+    "locator": {
+      "description": "e.g. 'log:0', 'native:top', 'trace:0.1'",
+      "minLength": 1,
+      "title": "Locator",
+      "type": "string"
+    },
+    "timestamp": {
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "to_address": {
+      "title": "To Address",
+      "type": "string"
+    },
+    "token_contract": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Token Contract"
+    },
+    "transaction_label": {
+      "$ref": "#/$defs/TransactionLabel",
+      "default": "UNVERIFIED"
+    },
+    "transfer_id": {
+      "minLength": 3,
+      "title": "Transfer Id",
+      "type": "string"
+    },
+    "tx_hash": {
+      "title": "Tx Hash",
+      "type": "string"
+    }
+  },
+  "required": [
+    "transfer_id",
+    "chain_id",
+    "tx_hash",
+    "locator",
+    "asset_id",
+    "currency",
+    "from_address",
+    "to_address",
+    "amount_raw",
+    "decimals",
+    "amount",
+    "block_number",
+    "block_hash",
+    "timestamp",
+    "execution_status",
+    "evidence_ids"
+  ],
+  "title": "Transfer",
+  "type": "object"
+}

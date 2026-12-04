@@ -1,0 +1,172 @@
+{
+  "$defs": {
+    "ConfidenceLevel": {
+      "description": "Normalized weakest-link confidence order: UNKNOWN < INFERRED < DOCUMENTED < VERIFIED.",
+      "enum": [
+        "UNKNOWN",
+        "INFERRED",
+        "DOCUMENTED",
+        "VERIFIED"
+      ],
+      "title": "ConfidenceLevel",
+      "type": "string"
+    },
+    "DatasetStatus": {
+      "enum": [
+        "SYNTHETIC",
+        "REAL"
+      ],
+      "title": "DatasetStatus",
+      "type": "string"
+    }
+  },
+  "$id": "https://stratum.synthetic.example/schemas/v1/funding_ledger.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Member 1 Contract v1: Grant-level attribution entry enforcing single counting.",
+  "properties": {
+    "asset_id": {
+      "minLength": 3,
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "attribution_id": {
+      "minLength": 3,
+      "title": "Attribution Id",
+      "type": "string"
+    },
+    "confidence": {
+      "$ref": "#/$defs/ConfidenceLevel"
+    },
+    "confirmed_amount": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Confirmed Amount"
+    },
+    "currency": {
+      "title": "Currency",
+      "type": "string"
+    },
+    "dataset_status": {
+      "$ref": "#/$defs/DatasetStatus",
+      "default": "REAL"
+    },
+    "evidence_ids": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "flags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Flags",
+      "type": "array"
+    },
+    "grant_id": {
+      "minLength": 3,
+      "title": "Grant Id",
+      "type": "string"
+    },
+    "inferred_amount": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Inferred Amount"
+    },
+    "method_version": {
+      "minLength": 1,
+      "title": "Method Version",
+      "type": "string"
+    },
+    "package_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Null when grant is attributable only at project/repo level",
+      "title": "Package Id"
+    },
+    "period_end": {
+      "format": "date",
+      "title": "Period End",
+      "type": "string"
+    },
+    "period_start": {
+      "format": "date",
+      "title": "Period Start",
+      "type": "string"
+    },
+    "project_id": {
+      "minLength": 3,
+      "title": "Project Id",
+      "type": "string"
+    },
+    "transfer_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Transfer Ids",
+      "type": "array"
+    },
+    "value_high": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Value High"
+    },
+    "value_low": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Value Low"
+    }
+  },
+  "required": [
+    "attribution_id",
+    "grant_id",
+    "project_id",
+    "asset_id",
+    "currency",
+    "period_start",
+    "period_end",
+    "evidence_ids",
+    "confidence",
+    "method_version"
+  ],
+  "title": "FundingLedger",
+  "type": "object"
+}

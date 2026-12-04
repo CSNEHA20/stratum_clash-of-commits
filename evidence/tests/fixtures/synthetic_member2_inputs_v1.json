@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0.0",
+  "consumer": "Member 2 (Economic Risk & Graph Engine)",
+  "dataset_status": "SYNTHETIC",
+  "note": "SYNTHETIC Module 0 parallel-development fixture. Do not use as real funding evidence.",
+  "package_observations": [
+    {
+      "package_id": "package:npm:@synthetic/funded-sdk@2.0.0",
+      "ecosystem": "npm",
+      "name": "@synthetic/funded-sdk",
+      "version": "2.0.0",
+      "repository_id": "repository:github:syn-org/funded-sdk",
+      "dependency_edges": [
+        {
+          "target_package_id": "package:npm:@synthetic/untracked-core@1.2.0",
+          "version_requirement": "^1.2.0",
+          "is_direct": true,
+          "scope": "runtime"
+        }
+      ],
+      "dependent_count": 42,
+      "contributor_count": 4,
+      "commit_count": 96,
+      "release_count": 6,
+      "release_capable_maintainers": null,
+      "observed_period_start": "2025-12-01",
+      "observed_period_end": "2026-12-01",
+      "observed_at": "2026-12-01T00:00:00Z",
+      "evidence_ids": ["evidence:syn:deps-funded-sdk"],
+      "data_completeness": "PARTIAL",
+      "notes": ["SYNTHETIC fixture"],
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "package_id": "package:npm:@synthetic/untracked-core@1.2.0",
+      "ecosystem": "npm",
+      "name": "@synthetic/untracked-core",
+      "version": "1.2.0",
+      "repository_id": null,
+      "dependency_edges": [],
+      "dependent_count": 850,
+      "contributor_count": 1,
+      "commit_count": 12,
+      "release_count": 1,
+      "release_capable_maintainers": null,
+      "observed_period_start": "2025-12-01",
+      "observed_period_end": "2026-12-01",
+      "observed_at": "2026-12-01T00:00:00Z",
+      "evidence_ids": ["evidence:syn:deps-untracked-core"],
+      "data_completeness": "PARTIAL",
+      "notes": ["SYNTHETIC fixture"],
+      "dataset_status": "SYNTHETIC"
+    }
+  ],
+  "funding_inputs": [
+    {
+      "package_id": "package:npm:@synthetic/funded-sdk@2.0.0",
+      "period_start": "2025-12-01",
+      "period_end": "2026-12-01",
+      "as_of": "2026-12-01",
+      "currency": "OP",
+      "asset_id": "eip155:10/erc20:0x4200000000000000000000000000000000000042",
+      "value_low": "6000.00",
+      "value_high": "10000.00",
+      "known_attributed_amount": "6000.00",
+      "status": "PARTIAL",
+      "confidence": "DOCUMENTED",
+      "evidence_ids": [
+        "evidence:syn:grant-csv-row-1",
+        "evidence:syn:project-wallet-doc",
+        "evidence:syn:rpc-receipt-tx-a"
+      ],
+      "ledger_ids": ["attribution:g-001:funded-sdk:op"],
+      "flags": ["SYNTHETIC_FIXTURE"],
+      "method_version": "evidence-v1.0.0",
+      "inputs_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "package_id": "package:npm:@synthetic/untracked-core@1.2.0",
+      "period_start": "2025-12-01",
+      "period_end": "2026-12-01",
+      "as_of": "2026-12-01",
+      "currency": null,
+      "asset_id": null,
+      "value_low": null,
+      "value_high": null,
+      "known_attributed_amount": null,
+      "status": "UNKNOWN",
+      "confidence": "UNKNOWN",
+      "evidence_ids": [],
+      "ledger_ids": [],
+      "flags": ["SYNTHETIC_FIXTURE", "NO_PUBLIC_FUNDING_RECORDS_FOUND_NOT_ZERO"],
+      "method_version": "evidence-v1.0.0",
+      "inputs_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "dataset_status": "SYNTHETIC"
+    }
+  ]
+}

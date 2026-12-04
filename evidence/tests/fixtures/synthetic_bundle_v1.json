@@ -1,0 +1,604 @@
+{
+  "schema_version": "1.0.0",
+  "method_version": "evidence-v1.0.0",
+  "snapshot_id": "synthetic-fixture-m0-v1",
+  "as_of": "2026-12-01",
+  "dataset_status": "SYNTHETIC",
+  "entities": [
+    {
+      "id": "funder:synthetic-foundation",
+      "type": "funder",
+      "canonical_name": "Synthetic Public Goods Foundation (SYNTHETIC)",
+      "ecosystem": "optimism",
+      "aliases": ["SynFoundation"],
+      "evidence_ids": ["evidence:syn:grant-csv-row-1"],
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "id": "grant_program:syn-retro",
+      "type": "grant_program",
+      "canonical_name": "Synthetic Retro Funding Program (SYNTHETIC)",
+      "ecosystem": "optimism",
+      "aliases": [],
+      "evidence_ids": ["evidence:syn:grant-csv-row-1"],
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "id": "grant:syn-retro:round-alpha:g-001",
+      "type": "grant",
+      "canonical_name": "Synthetic Grant G-001 to Funded SDK (SYNTHETIC)",
+      "ecosystem": "optimism",
+      "aliases": [],
+      "evidence_ids": ["evidence:syn:grant-csv-row-1"],
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "id": "grant:syn-retro:round-alpha:g-002",
+      "type": "grant",
+      "canonical_name": "Synthetic Grant G-002 with Unverified Recipient Wallet (SYNTHETIC)",
+      "ecosystem": "optimism",
+      "aliases": [],
+      "evidence_ids": ["evidence:syn:grant-csv-row-2"],
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "id": "wallet:eip155:10:0x1111111111111111111111111111111111111111",
+      "type": "wallet",
+      "canonical_name": "Synthetic Foundation Disburser Safe (SYNTHETIC)",
+      "ecosystem": "optimism",
+      "chain_id": 10,
+      "address": "0x1111111111111111111111111111111111111111",
+      "evidence_ids": ["evidence:syn:funder-wallet-doc"],
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "id": "wallet:eip155:10:0x2222222222222222222222222222222222222222",
+      "type": "wallet",
+      "canonical_name": "Synthetic Funded SDK Project Wallet (SYNTHETIC)",
+      "ecosystem": "optimism",
+      "chain_id": 10,
+      "address": "0x2222222222222222222222222222222222222222",
+      "evidence_ids": ["evidence:syn:project-wallet-doc"],
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "id": "wallet:eip155:10:0x3333333333333333333333333333333333333333",
+      "type": "wallet",
+      "canonical_name": "Unattributed Recipient Address 0x3333 (SYNTHETIC — Missing Ownership)",
+      "ecosystem": "optimism",
+      "chain_id": 10,
+      "address": "0x3333333333333333333333333333333333333333",
+      "evidence_ids": ["evidence:syn:rpc-receipt-tx-b"],
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "id": "project:synthetic-funded-sdk",
+      "type": "project",
+      "canonical_name": "Synthetic Funded SDK Project (SYNTHETIC)",
+      "ecosystem": "npm",
+      "repo_url": "https://synthetic.example/repos/syn-org/funded-sdk",
+      "evidence_ids": ["evidence:syn:grant-csv-row-1"],
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "id": "project:synthetic-mystery-tool",
+      "type": "project",
+      "canonical_name": "Synthetic Mystery Tool Project (SYNTHETIC)",
+      "ecosystem": "npm",
+      "evidence_ids": ["evidence:syn:grant-csv-row-2"],
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "id": "repository:github:syn-org/funded-sdk",
+      "type": "repository",
+      "canonical_name": "syn-org/funded-sdk (SYNTHETIC)",
+      "ecosystem": "npm",
+      "repo_url": "https://synthetic.example/repos/syn-org/funded-sdk",
+      "evidence_ids": ["evidence:syn:deps-funded-sdk"],
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "id": "package:npm:@synthetic/funded-sdk@2.0.0",
+      "type": "package",
+      "canonical_name": "@synthetic/funded-sdk@2.0.0 (SYNTHETIC)",
+      "ecosystem": "npm",
+      "package_name": "@synthetic/funded-sdk",
+      "package_version": "2.0.0",
+      "evidence_ids": ["evidence:syn:deps-funded-sdk"],
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "id": "package:npm:@synthetic/untracked-core@1.2.0",
+      "type": "package",
+      "canonical_name": "@synthetic/untracked-core@1.2.0 (SYNTHETIC — Unknown Funding)",
+      "ecosystem": "npm",
+      "package_name": "@synthetic/untracked-core",
+      "package_version": "1.2.0",
+      "evidence_ids": ["evidence:syn:deps-untracked-core"],
+      "dataset_status": "SYNTHETIC"
+    }
+  ],
+  "evidence_index": [
+    {
+      "evidence_id": "evidence:syn:grant-csv-row-1",
+      "source_url": "https://synthetic.example/grants/round-alpha/export.csv#row=1",
+      "source_type": "synthetic_fixture",
+      "snapshot_id": "synthetic-fixture-m0-v1",
+      "raw_path": "fixtures/synthetic/round_alpha_export.csv",
+      "raw_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "fetched_at": "2026-12-01T00:00:00Z",
+      "record_locator": "csv:row=1",
+      "observed_at": "2026-06-15T12:00:00Z",
+      "method_version": "evidence-v1.0.0",
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "evidence_id": "evidence:syn:grant-csv-row-2",
+      "source_url": "https://synthetic.example/grants/round-alpha/export.csv#row=2",
+      "source_type": "synthetic_fixture",
+      "snapshot_id": "synthetic-fixture-m0-v1",
+      "raw_path": "fixtures/synthetic/round_alpha_export.csv",
+      "raw_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "fetched_at": "2026-12-01T00:00:00Z",
+      "record_locator": "csv:row=2",
+      "observed_at": "2026-06-15T12:00:00Z",
+      "method_version": "evidence-v1.0.0",
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "evidence_id": "evidence:syn:funder-wallet-doc",
+      "source_url": "https://synthetic.example/governance/disburser-addresses.json",
+      "source_type": "synthetic_fixture",
+      "snapshot_id": "synthetic-fixture-m0-v1",
+      "raw_path": "fixtures/synthetic/disburser_addresses.json",
+      "raw_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "fetched_at": "2026-12-01T00:00:00Z",
+      "record_locator": "$['disburser_safe']",
+      "observed_at": "2026-06-01T00:00:00Z",
+      "method_version": "evidence-v1.0.0",
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "evidence_id": "evidence:syn:project-wallet-doc",
+      "source_url": "https://synthetic.example/repos/syn-org/funded-sdk/FUNDING.json",
+      "source_type": "synthetic_fixture",
+      "snapshot_id": "synthetic-fixture-m0-v1",
+      "raw_path": "fixtures/synthetic/project_funding_manifest.json",
+      "raw_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "fetched_at": "2026-12-01T00:00:00Z",
+      "record_locator": "$['optimism_payout_address']",
+      "observed_at": "2026-06-10T00:00:00Z",
+      "method_version": "evidence-v1.0.0",
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "evidence_id": "evidence:syn:rpc-receipt-tx-a",
+      "source_url": "https://synthetic.example/rpc/optimism/receipt/0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_type": "synthetic_fixture",
+      "snapshot_id": "synthetic-fixture-m0-v1",
+      "raw_path": "fixtures/synthetic/receipt_tx_a.json",
+      "raw_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "fetched_at": "2026-12-01T00:00:00Z",
+      "record_locator": "$['result']['logs'][0]",
+      "observed_at": "2026-07-01T10:30:00Z",
+      "method_version": "evidence-v1.0.0",
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "evidence_id": "evidence:syn:rpc-receipt-tx-b",
+      "source_url": "https://synthetic.example/rpc/optimism/receipt/0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_type": "synthetic_fixture",
+      "snapshot_id": "synthetic-fixture-m0-v1",
+      "raw_path": "fixtures/synthetic/receipt_tx_b.json",
+      "raw_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "fetched_at": "2026-12-01T00:00:00Z",
+      "record_locator": "$['result']['logs'][0]",
+      "observed_at": "2026-07-02T14:00:00Z",
+      "method_version": "evidence-v1.0.0",
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "evidence_id": "evidence:syn:deps-funded-sdk",
+      "source_url": "https://synthetic.example/depsdev/npm/@synthetic%2Ffunded-sdk/2.0.0",
+      "source_type": "synthetic_fixture",
+      "snapshot_id": "synthetic-fixture-m0-v1",
+      "raw_path": "fixtures/synthetic/deps_funded_sdk.json",
+      "raw_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "fetched_at": "2026-12-01T00:00:00Z",
+      "record_locator": "$['version']",
+      "observed_at": "2026-11-20T00:00:00Z",
+      "method_version": "evidence-v1.0.0",
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "evidence_id": "evidence:syn:deps-untracked-core",
+      "source_url": "https://synthetic.example/depsdev/npm/@synthetic%2Funtracked-core/1.2.0",
+      "source_type": "synthetic_fixture",
+      "snapshot_id": "synthetic-fixture-m0-v1",
+      "raw_path": "fixtures/synthetic/deps_untracked_core.json",
+      "raw_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+      "fetched_at": "2026-12-01T00:00:00Z",
+      "record_locator": "$['version']",
+      "observed_at": "2026-11-20T00:00:00Z",
+      "method_version": "evidence-v1.0.0",
+      "dataset_status": "SYNTHETIC"
+    }
+  ],
+  "grants": [
+    {
+      "grant_id": "grant:syn-retro:round-alpha:g-001",
+      "program_id": "grant_program:syn-retro",
+      "round_id": "round-alpha",
+      "recipient_id": "project:synthetic-funded-sdk",
+      "recipient_name_raw": "Synthetic Funded SDK",
+      "recipient_address_raw": "0x2222222222222222222222222222222222222222",
+      "project_ids": ["project:synthetic-funded-sdk"],
+      "awarded_amount": "10000.00",
+      "paid_amount": "6000.00",
+      "currency": "OP",
+      "asset_id": "eip155:10/erc20:0x4200000000000000000000000000000000000042",
+      "status": "PARTIALLY_PAID",
+      "award_date": "2026-06-15T12:00:00Z",
+      "payment_date": "2026-07-01T10:30:00Z",
+      "payout_tx_hashes": [
+        "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "evidence_ids": ["evidence:syn:grant-csv-row-1", "evidence:syn:rpc-receipt-tx-a"],
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "grant_id": "grant:syn-retro:round-alpha:g-002",
+      "program_id": "grant_program:syn-retro",
+      "round_id": "round-alpha",
+      "recipient_id": "project:synthetic-mystery-tool",
+      "recipient_name_raw": "Synthetic Mystery Tool",
+      "recipient_address_raw": null,
+      "project_ids": ["project:synthetic-mystery-tool"],
+      "awarded_amount": "2500.00",
+      "paid_amount": null,
+      "currency": "OP",
+      "asset_id": "eip155:10/erc20:0x4200000000000000000000000000000000000042",
+      "status": "ALLOCATED",
+      "award_date": "2026-06-15T12:00:00Z",
+      "payment_date": null,
+      "payout_tx_hashes": [],
+      "evidence_ids": ["evidence:syn:grant-csv-row-2"],
+      "dataset_status": "SYNTHETIC"
+    }
+  ],
+  "transfers": [
+    {
+      "transfer_id": "transfer:eip155:10:0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:log:0",
+      "chain_id": 10,
+      "tx_hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "locator": "log:0",
+      "event_index": 0,
+      "asset_id": "eip155:10/erc20:0x4200000000000000000000000000000000000042",
+      "currency": "OP",
+      "token_contract": "0x4200000000000000000000000000000000000042",
+      "from_address": "0x1111111111111111111111111111111111111111",
+      "to_address": "0x2222222222222222222222222222222222222222",
+      "amount_raw": "6000000000000000000000",
+      "decimals": 18,
+      "amount": "6000",
+      "block_number": 122000001,
+      "block_hash": "0x9999999999999999999999999999999999999999999999999999999999999999",
+      "timestamp": "2026-07-01T10:30:00Z",
+      "execution_status": "SUCCESS",
+      "transaction_label": "ON_CHAIN_VERIFIED",
+      "evidence_ids": ["evidence:syn:rpc-receipt-tx-a"],
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "transfer_id": "transfer:eip155:10:0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:log:0",
+      "chain_id": 10,
+      "tx_hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "locator": "log:0",
+      "event_index": 0,
+      "asset_id": "eip155:10/erc20:0x4200000000000000000000000000000000000042",
+      "currency": "OP",
+      "token_contract": "0x4200000000000000000000000000000000000042",
+      "from_address": "0x1111111111111111111111111111111111111111",
+      "to_address": "0x3333333333333333333333333333333333333333",
+      "amount_raw": "2500000000000000000000",
+      "decimals": 18,
+      "amount": "2500",
+      "block_number": 122005000,
+      "block_hash": "0x8888888888888888888888888888888888888888888888888888888888888888",
+      "timestamp": "2026-07-02T14:00:00Z",
+      "execution_status": "SUCCESS",
+      "transaction_label": "ON_CHAIN_VERIFIED",
+      "evidence_ids": ["evidence:syn:rpc-receipt-tx-b"],
+      "dataset_status": "SYNTHETIC"
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "edge:owns:funder-wallet-0x1111",
+      "source_id": "funder:synthetic-foundation",
+      "target_id": "wallet:eip155:10:0x1111111111111111111111111111111111111111",
+      "relation": "owns",
+      "transaction_label": "NOT_APPLICABLE",
+      "ownership_label": "DOCUMENTED",
+      "funding_label": "NOT_APPLICABLE",
+      "overall_label": "DOCUMENTED",
+      "evidence_url": "https://synthetic.example/governance/disburser-addresses.json",
+      "evidence_ids": ["evidence:syn:funder-wallet-doc"],
+      "observed_at": "2026-06-01T00:00:00Z",
+      "flags": ["SYNTHETIC_FIXTURE"],
+      "label_explanations": {
+        "ownership": "Published in synthetic governance address manifest."
+      },
+      "method_version": "evidence-v1.0.0",
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "edge_id": "edge:owns:project-wallet-0x2222",
+      "source_id": "project:synthetic-funded-sdk",
+      "target_id": "wallet:eip155:10:0x2222222222222222222222222222222222222222",
+      "relation": "owns",
+      "transaction_label": "NOT_APPLICABLE",
+      "ownership_label": "DOCUMENTED",
+      "funding_label": "NOT_APPLICABLE",
+      "overall_label": "DOCUMENTED",
+      "evidence_url": "https://synthetic.example/repos/syn-org/funded-sdk/FUNDING.json",
+      "evidence_ids": ["evidence:syn:project-wallet-doc"],
+      "observed_at": "2026-06-10T00:00:00Z",
+      "flags": ["SYNTHETIC_FIXTURE"],
+      "label_explanations": {
+        "ownership": "Published in synthetic repository FUNDING.json."
+      },
+      "method_version": "evidence-v1.0.0",
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "edge_id": "edge:transfers_to:tx-a-log-0",
+      "source_id": "wallet:eip155:10:0x1111111111111111111111111111111111111111",
+      "target_id": "wallet:eip155:10:0x2222222222222222222222222222222222222222",
+      "relation": "transfers_to",
+      "amount": "6000",
+      "currency": "OP",
+      "asset_id": "eip155:10/erc20:0x4200000000000000000000000000000000000042",
+      "transaction_label": "ON_CHAIN_VERIFIED",
+      "ownership_label": "DOCUMENTED",
+      "funding_label": "DOCUMENTED",
+      "overall_label": "DOCUMENTED",
+      "tx_hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "transfer_ids": [
+        "transfer:eip155:10:0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:log:0"
+      ],
+      "evidence_url": "https://synthetic.example/rpc/optimism/receipt/0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "evidence_ids": [
+        "evidence:syn:rpc-receipt-tx-a",
+        "evidence:syn:project-wallet-doc",
+        "evidence:syn:grant-csv-row-1"
+      ],
+      "observed_at": "2026-07-01T10:30:00Z",
+      "flags": ["SYNTHETIC_FIXTURE"],
+      "label_explanations": {
+        "transaction": "Matched synthetic receipt log:0 Transfer event.",
+        "ownership": "Both sender and recipient wallets documented in synthetic fixtures.",
+        "funding": "Tx hash explicitly referenced in synthetic grant row 1."
+      },
+      "method_version": "evidence-v1.0.0",
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "edge_id": "edge:funds:g-001-to-funded-sdk",
+      "source_id": "grant:syn-retro:round-alpha:g-001",
+      "target_id": "project:synthetic-funded-sdk",
+      "relation": "funds",
+      "amount": "6000.00",
+      "currency": "OP",
+      "asset_id": "eip155:10/erc20:0x4200000000000000000000000000000000000042",
+      "value_low": "6000.00",
+      "value_high": "10000.00",
+      "transaction_label": "ON_CHAIN_VERIFIED",
+      "ownership_label": "DOCUMENTED",
+      "funding_label": "DOCUMENTED",
+      "overall_label": "DOCUMENTED",
+      "tx_hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "transfer_ids": [
+        "transfer:eip155:10:0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:log:0"
+      ],
+      "evidence_url": "https://synthetic.example/grants/round-alpha/export.csv#row=1",
+      "evidence_ids": [
+        "evidence:syn:grant-csv-row-1",
+        "evidence:syn:project-wallet-doc",
+        "evidence:syn:rpc-receipt-tx-a"
+      ],
+      "observed_at": "2026-07-01T10:30:00Z",
+      "flags": ["SYNTHETIC_FIXTURE", "PARTIAL_PAYOUT_OBSERVED"],
+      "label_explanations": {
+        "transaction": "6000 OP payout confirmed in synthetic chain receipt.",
+        "ownership": "Recipient wallet documented by project manifest.",
+        "funding": "Grant export names Synthetic Funded SDK as recipient."
+      },
+      "method_version": "evidence-v1.0.0",
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "edge_id": "edge:funds:g-002-missing-ownership",
+      "source_id": "grant:syn-retro:round-alpha:g-002",
+      "target_id": "project:synthetic-mystery-tool",
+      "relation": "funds",
+      "amount": "2500.00",
+      "currency": "OP",
+      "asset_id": "eip155:10/erc20:0x4200000000000000000000000000000000000042",
+      "value_low": "0.00",
+      "value_high": "2500.00",
+      "transaction_label": "ON_CHAIN_VERIFIED",
+      "ownership_label": "UNKNOWN",
+      "funding_label": "INFERRED",
+      "overall_label": "UNKNOWN",
+      "tx_hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "transfer_ids": [
+        "transfer:eip155:10:0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:log:0"
+      ],
+      "evidence_url": "https://synthetic.example/grants/round-alpha/export.csv#row=2",
+      "evidence_ids": ["evidence:syn:grant-csv-row-2", "evidence:syn:rpc-receipt-tx-b"],
+      "observed_at": "2026-07-02T14:00:00Z",
+      "flags": ["SYNTHETIC_FIXTURE", "MISSING_RECIPIENT_WALLET_OWNERSHIP"],
+      "label_explanations": {
+        "transaction": "2500 OP transfer executed on-chain to 0x3333.",
+        "ownership": "No evidence links 0x3333 to Synthetic Mystery Tool (UNKNOWN).",
+        "funding": "Amount/date similarity only (INFERRED); overall degrades to UNKNOWN."
+      },
+      "method_version": "evidence-v1.0.0",
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "edge_id": "edge:depends_on:funded-sdk-to-untracked-core",
+      "source_id": "package:npm:@synthetic/funded-sdk@2.0.0",
+      "target_id": "package:npm:@synthetic/untracked-core@1.2.0",
+      "relation": "depends_on",
+      "transaction_label": "NOT_APPLICABLE",
+      "ownership_label": "NOT_APPLICABLE",
+      "funding_label": "NOT_APPLICABLE",
+      "source_confidence": "DOCUMENTED",
+      "overall_label": "DOCUMENTED",
+      "evidence_url": "https://synthetic.example/depsdev/npm/@synthetic%2Ffunded-sdk/2.0.0",
+      "evidence_ids": ["evidence:syn:deps-funded-sdk"],
+      "observed_at": "2026-11-20T00:00:00Z",
+      "flags": ["SYNTHETIC_FIXTURE", "NON_FINANCIAL_DEPENDENCY_EDGE"],
+      "label_explanations": {
+        "source_confidence": "Declared direct runtime dependency in package metadata."
+      },
+      "method_version": "evidence-v1.0.0",
+      "dataset_status": "SYNTHETIC"
+    }
+  ],
+  "funding_ledger": [
+    {
+      "attribution_id": "attribution:g-001:funded-sdk:op",
+      "grant_id": "grant:syn-retro:round-alpha:g-001",
+      "project_id": "project:synthetic-funded-sdk",
+      "package_id": "package:npm:@synthetic/funded-sdk@2.0.0",
+      "asset_id": "eip155:10/erc20:0x4200000000000000000000000000000000000042",
+      "currency": "OP",
+      "period_start": "2025-12-01",
+      "period_end": "2026-12-01",
+      "confirmed_amount": "6000.00",
+      "inferred_amount": null,
+      "value_low": "6000.00",
+      "value_high": "10000.00",
+      "transfer_ids": [
+        "transfer:eip155:10:0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:log:0"
+      ],
+      "evidence_ids": [
+        "evidence:syn:grant-csv-row-1",
+        "evidence:syn:project-wallet-doc",
+        "evidence:syn:rpc-receipt-tx-a"
+      ],
+      "confidence": "DOCUMENTED",
+      "flags": ["SYNTHETIC_FIXTURE", "SINGLE_PACKAGE_PROJECT"],
+      "method_version": "evidence-v1.0.0",
+      "dataset_status": "SYNTHETIC"
+    }
+  ],
+  "package_observations": [
+    {
+      "package_id": "package:npm:@synthetic/funded-sdk@2.0.0",
+      "ecosystem": "npm",
+      "name": "@synthetic/funded-sdk",
+      "version": "2.0.0",
+      "repository_id": "repository:github:syn-org/funded-sdk",
+      "dependency_edges": [
+        {
+          "target_package_id": "package:npm:@synthetic/untracked-core@1.2.0",
+          "version_requirement": "^1.2.0",
+          "is_direct": true,
+          "scope": "runtime"
+        }
+      ],
+      "dependent_count": 42,
+      "contributor_count": 4,
+      "commit_count": 96,
+      "release_count": 6,
+      "release_capable_maintainers": null,
+      "observed_period_start": "2025-12-01",
+      "observed_period_end": "2026-12-01",
+      "observed_at": "2026-12-01T00:00:00Z",
+      "evidence_ids": ["evidence:syn:deps-funded-sdk"],
+      "data_completeness": "PARTIAL",
+      "notes": ["SYNTHETIC fixture; public API does not expose npm publish permissions."],
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "package_id": "package:npm:@synthetic/untracked-core@1.2.0",
+      "ecosystem": "npm",
+      "name": "@synthetic/untracked-core",
+      "version": "1.2.0",
+      "repository_id": null,
+      "dependency_edges": [],
+      "dependent_count": 850,
+      "contributor_count": 1,
+      "commit_count": 12,
+      "release_count": 1,
+      "release_capable_maintainers": null,
+      "observed_period_start": "2025-12-01",
+      "observed_period_end": "2026-12-01",
+      "observed_at": "2026-12-01T00:00:00Z",
+      "evidence_ids": ["evidence:syn:deps-untracked-core"],
+      "data_completeness": "PARTIAL",
+      "notes": ["SYNTHETIC fixture; high dependent count, zero documented funding records."],
+      "dataset_status": "SYNTHETIC"
+    }
+  ],
+  "funding_inputs": [
+    {
+      "package_id": "package:npm:@synthetic/funded-sdk@2.0.0",
+      "period_start": "2025-12-01",
+      "period_end": "2026-12-01",
+      "as_of": "2026-12-01",
+      "currency": "OP",
+      "asset_id": "eip155:10/erc20:0x4200000000000000000000000000000000000042",
+      "value_low": "6000.00",
+      "value_high": "10000.00",
+      "known_attributed_amount": "6000.00",
+      "status": "PARTIAL",
+      "confidence": "DOCUMENTED",
+      "evidence_ids": [
+        "evidence:syn:grant-csv-row-1",
+        "evidence:syn:project-wallet-doc",
+        "evidence:syn:rpc-receipt-tx-a"
+      ],
+      "ledger_ids": ["attribution:g-001:funded-sdk:op"],
+      "flags": ["SYNTHETIC_FIXTURE", "UNPAID_AWARD_REMAINDER_IN_UPPER_BOUND"],
+      "method_version": "evidence-v1.0.0",
+      "inputs_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "dataset_status": "SYNTHETIC"
+    },
+    {
+      "package_id": "package:npm:@synthetic/untracked-core@1.2.0",
+      "period_start": "2025-12-01",
+      "period_end": "2026-12-01",
+      "as_of": "2026-12-01",
+      "currency": null,
+      "asset_id": null,
+      "value_low": null,
+      "value_high": null,
+      "known_attributed_amount": null,
+      "status": "UNKNOWN",
+      "confidence": "UNKNOWN",
+      "evidence_ids": [],
+      "ledger_ids": [],
+      "flags": ["SYNTHETIC_FIXTURE", "NO_PUBLIC_FUNDING_RECORDS_FOUND_NOT_ZERO"],
+      "method_version": "evidence-v1.0.0",
+      "inputs_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "dataset_status": "SYNTHETIC"
+    }
+  ],
+  "conflicts": [
+    {
+      "conflict_id": "conflict:syn:g-002-unverified-wallet",
+      "grant_id": "grant:syn-retro:round-alpha:g-002",
+      "reason": "Transfer of 2500 OP to 0x3333 lacks wallet ownership proof and payout reference.",
+      "dataset_status": "SYNTHETIC"
+    }
+  ],
+  "limitations": [
+    "SYNTHETIC MODULE 0 FIXTURE ONLY — Contains zero real grant, wallet, or transaction claims.",
+    "Dependencies (@synthetic/untracked-core) do not inherit upstream grant funding; missing funding is null, never zero."
+  ]
+}

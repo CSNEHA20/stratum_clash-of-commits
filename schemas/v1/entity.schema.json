@@ -1,0 +1,142 @@
+{
+  "$defs": {
+    "DatasetStatus": {
+      "enum": [
+        "SYNTHETIC",
+        "REAL"
+      ],
+      "title": "DatasetStatus",
+      "type": "string"
+    },
+    "EntityType": {
+      "description": "Baseline \u00a75 entity types plus `project` proposal for multi-package recipients.",
+      "enum": [
+        "funder",
+        "grant_program",
+        "grant",
+        "treasury",
+        "wallet",
+        "transaction",
+        "repository",
+        "package",
+        "maintainer",
+        "dependent",
+        "project"
+      ],
+      "title": "EntityType",
+      "type": "string"
+    }
+  },
+  "$id": "https://stratum.synthetic.example/schemas/v1/entity.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Shared Contract v1: Knowledge graph node.",
+  "properties": {
+    "address": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Address"
+    },
+    "aliases": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Aliases",
+      "type": "array"
+    },
+    "canonical_name": {
+      "minLength": 1,
+      "title": "Canonical Name",
+      "type": "string"
+    },
+    "chain_id": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Chain Id"
+    },
+    "dataset_status": {
+      "$ref": "#/$defs/DatasetStatus",
+      "default": "REAL"
+    },
+    "ecosystem": {
+      "description": "e.g. 'npm', 'optimism', 'ethereum', 'global'",
+      "minLength": 1,
+      "title": "Ecosystem",
+      "type": "string"
+    },
+    "evidence_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "id": {
+      "minLength": 3,
+      "title": "Id",
+      "type": "string"
+    },
+    "package_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Package Name"
+    },
+    "package_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Package Version"
+    },
+    "repo_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Repo Url"
+    },
+    "type": {
+      "$ref": "#/$defs/EntityType"
+    }
+  },
+  "required": [
+    "id",
+    "type",
+    "canonical_name",
+    "ecosystem"
+  ],
+  "title": "Entity",
+  "type": "object"
+}

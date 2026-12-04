@@ -1,0 +1,197 @@
+{
+  "$defs": {
+    "DatasetStatus": {
+      "enum": [
+        "SYNTHETIC",
+        "REAL"
+      ],
+      "title": "DatasetStatus",
+      "type": "string"
+    },
+    "GrantStatus": {
+      "enum": [
+        "APPROVED",
+        "ALLOCATED",
+        "PAID",
+        "PARTIALLY_PAID",
+        "PENDING",
+        "UNKNOWN"
+      ],
+      "title": "GrantStatus",
+      "type": "string"
+    }
+  },
+  "$id": "https://stratum.synthetic.example/schemas/v1/grant.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Member 1 Contract v1: Normalized public grant award record (separate from payouts).",
+  "properties": {
+    "asset_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "CAIP-19 or ISO-4217 asset identifier",
+      "title": "Asset Id"
+    },
+    "award_date": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Award Date"
+    },
+    "awarded_amount": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Published grant award; null if unknown, never inferred as 0",
+      "title": "Awarded Amount"
+    },
+    "currency": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Currency"
+    },
+    "dataset_status": {
+      "$ref": "#/$defs/DatasetStatus",
+      "default": "REAL"
+    },
+    "evidence_ids": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "grant_id": {
+      "minLength": 3,
+      "title": "Grant Id",
+      "type": "string"
+    },
+    "paid_amount": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Explicitly documented paid amount; never copied from awarded_amount",
+      "title": "Paid Amount"
+    },
+    "payment_date": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Payment Date"
+    },
+    "payout_tx_hashes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Payout Tx Hashes",
+      "type": "array"
+    },
+    "program_id": {
+      "minLength": 3,
+      "title": "Program Id",
+      "type": "string"
+    },
+    "project_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Project Ids",
+      "type": "array"
+    },
+    "recipient_address_raw": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Recipient Address Raw"
+    },
+    "recipient_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Resolved recipient entity ID; null if unresolved",
+      "title": "Recipient Id"
+    },
+    "recipient_name_raw": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Recipient Name Raw"
+    },
+    "round_id": {
+      "minLength": 1,
+      "title": "Round Id",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/GrantStatus"
+    }
+  },
+  "required": [
+    "grant_id",
+    "program_id",
+    "round_id",
+    "status",
+    "evidence_ids"
+  ],
+  "title": "Grant",
+  "type": "object"
+}
