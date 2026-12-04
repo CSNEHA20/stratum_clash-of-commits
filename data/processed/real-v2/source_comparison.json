@@ -1,0 +1,1634 @@
+{
+  "grant_facts": [
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m10:ethers-js-a3d07f45",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m10:hardhat-670a2982",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m10:openzeppelin-contracts-939241af",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m10:prettier-solidity-c6cac7cd",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m10:solady-91516668",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m10:solhint-fa7d950c",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m10:solidity-coverage-2bb095e1",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m10:viem-typescript-interface-fo-6bd057da",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m10:wagmi-reactive-primitives-fo-c0615947",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m11:ethers-js-a3d07f45",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m11:hardhat-670a2982",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m11:openzeppelin-contracts-939241af",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m11:prettier-solidity-c6cac7cd",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m11:solady-91516668",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m11:solhint-fa7d950c",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m11:solidity-coverage-2bb095e1",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m11:viem-typescript-interface-fo-6bd057da",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m11:wagmi-reactive-primitives-fo-c0615947",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m7:ethers-js-a3d07f45",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m7:hardhat-670a2982",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m7:openzeppelin-contracts-939241af",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m7:prettier-solidity-c6cac7cd",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m7:solady-91516668",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m7:solhint-fa7d950c",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m7:solidity-coverage-2bb095e1",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m7:viem-typescript-interface-fo-6bd057da",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m7:wagmi-reactive-primitives-fo-c0615947",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m8:ethers-js-a3d07f45",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m8:hardhat-670a2982",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m8:openzeppelin-contracts-939241af",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m8:prettier-solidity-c6cac7cd",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m8:solady-91516668",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m8:solhint-fa7d950c",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m8:solidity-coverage-2bb095e1",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m8:viem-typescript-interface-fo-6bd057da",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m8:wagmi-reactive-primitives-fo-c0615947",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m9:ethers-js-a3d07f45",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m9:hardhat-670a2982",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m9:openzeppelin-contracts-939241af",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m9:prettier-solidity-c6cac7cd",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m9:solady-91516668",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m9:solhint-fa7d950c",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m9:solidity-coverage-2bb095e1",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m9:viem-typescript-interface-fo-6bd057da",
+      "state": "MATCH"
+    },
+    {
+      "grant_id": "grant:optimism-retro-funding:s8-m9:wagmi-reactive-primitives-fo-c0615947",
+      "state": "MATCH"
+    }
+  ],
+  "new_snapshot": "real-v2",
+  "old_snapshot": "demo-v1",
+  "source_captures": [
+    {
+      "capture_key": "blockscout_tx_transfers_0ae206bd0c01f27c",
+      "new_sha256": "8fc25ac5353eff47bbaf6a203086bd9ce0b851ec52282a47aec655d188ca1c22",
+      "new_status": "SUCCESS",
+      "old_sha256": "8a98c5c18fcddc23c1dc0d34d33c795eb0439dace4f43f9a252ee16b2d02b7f0",
+      "old_status": "SUCCESS",
+      "source_type": "block_explorer",
+      "source_url": "https://explorer.optimism.io/api/v2/transactions/0x0ae206bd0c01f27c30b3d82b60a75af91f8ddc27b245134b7261a8d814da5cda/token-transfers",
+      "state": "CHANGED_RESPONSE"
+    },
+    {
+      "capture_key": "blockscout_tx_transfers_3db9aca4e1a52769",
+      "new_sha256": "520b7f88bf21d5436e0f92d471a3866b529b71ff29ea44b52985b975bc0d5457",
+      "new_status": "SUCCESS",
+      "old_sha256": "69351958690a1277be5eee5416c5bf557735f43b3db1cf4c61a81b121154d531",
+      "old_status": "SUCCESS",
+      "source_type": "block_explorer",
+      "source_url": "https://explorer.optimism.io/api/v2/transactions/0x3db9aca4e1a52769da53f7f3cfa25dd128d39a5e9c078fb5ba9ef647b0815f31/token-transfers",
+      "state": "CHANGED_RESPONSE"
+    },
+    {
+      "capture_key": "blockscout_tx_transfers_5630bab200718438",
+      "new_sha256": "78708b10b668d06874ccdb2806157e6a8e7ce5c42e7756ae7213808a0653beb6",
+      "new_status": "SUCCESS",
+      "old_sha256": "8cf3b7e174cc05d3c144996510ff139353889d6e3d78f5992d6db58741e4d102",
+      "old_status": "SUCCESS",
+      "source_type": "block_explorer",
+      "source_url": "https://explorer.optimism.io/api/v2/transactions/0x5630bab2007184388d3c213f70669c75b586d7d15a708121003da59037e7e783/token-transfers",
+      "state": "CHANGED_RESPONSE"
+    },
+    {
+      "capture_key": "blockscout_tx_transfers_5a756c5f9195e569",
+      "new_sha256": "c098fcf4596d071aa5dbad2b5d2e1696cb15517f252cf8b77252c93567753ef1",
+      "new_status": "SUCCESS",
+      "old_sha256": "f2784494026a5263569995949db6b416109fcb53f2b74baf864de80dd93c9d04",
+      "old_status": "SUCCESS",
+      "source_type": "block_explorer",
+      "source_url": "https://explorer.optimism.io/api/v2/transactions/0x5a756c5f9195e569737febff2563c75b68458c9c28b10a48060397c982f01a2f/token-transfers",
+      "state": "CHANGED_RESPONSE"
+    },
+    {
+      "capture_key": "blockscout_tx_transfers_5c38e53651763042",
+      "new_sha256": "b07c0c18ae193c22864c89a48bf0b8ab98801280413d21e0a9635191c6fd3cb1",
+      "new_status": "SUCCESS",
+      "old_sha256": "e803347fa2139e2834191bd9bf39febb58810f892cd8f45334eae7eed18866c2",
+      "old_status": "SUCCESS",
+      "source_type": "block_explorer",
+      "source_url": "https://explorer.optimism.io/api/v2/transactions/0x5c38e53651763042fedbffa6971aabce626e3bedf38ca01a82b37ff8ed36fb13/token-transfers",
+      "state": "CHANGED_RESPONSE"
+    },
+    {
+      "capture_key": "blockscout_tx_transfers_b11f02c82a1aa10e",
+      "new_sha256": "784634ce6fd72958e6e1e044fea838bc0458dfcc5ddb8e315daad77801b43ca6",
+      "new_status": "SUCCESS",
+      "old_sha256": "65449db2a0fa035ecf49e60df6dfd1345538d2025ab9badf5f3ab7f98df0ed7c",
+      "old_status": "SUCCESS",
+      "source_type": "block_explorer",
+      "source_url": "https://explorer.optimism.io/api/v2/transactions/0xb11f02c82a1aa10ea3d84f76f87f75a34a30ec8a77a406b4e8d7a497dd1b9a52/token-transfers",
+      "state": "CHANGED_RESPONSE"
+    },
+    {
+      "capture_key": "blockscout_tx_transfers_deeb84a4b15e1211",
+      "new_sha256": "733b7f357f65fca85baf46c7a4a3a860f4ab217dde1f3021b320e7a4f8b5a868",
+      "new_status": "SUCCESS",
+      "old_sha256": "dfd099bff0824a714b2e54db46fa35bf137195f7ae9d76d9f5a8b2e420ccb960",
+      "old_status": "SUCCESS",
+      "source_type": "block_explorer",
+      "source_url": "https://explorer.optimism.io/api/v2/transactions/0xdeeb84a4b15e1211ca1567072ef845b2dedda0c4644723a6608fcca7b6ab693d/token-transfers",
+      "state": "CHANGED_RESPONSE"
+    },
+    {
+      "capture_key": "depsdev_deps_abitype-1-3-0",
+      "new_sha256": "64dc49a2e10e9439c307bb4e2e13cd7dcbae41dc26dd21df7904ae54bcfe7811",
+      "new_status": "SUCCESS",
+      "old_sha256": "64dc49a2e10e9439c307bb4e2e13cd7dcbae41dc26dd21df7904ae54bcfe7811",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/abitype/versions/1.3.0:dependencies",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_deps_adraffy-ens-normalize-1-10-1",
+      "new_sha256": "9f4435e2d55b5d9f3f1420ff23c13703a438c2bc12208d2dd29a26d735b2631e",
+      "new_status": "SUCCESS",
+      "old_sha256": "9f4435e2d55b5d9f3f1420ff23c13703a438c2bc12208d2dd29a26d735b2631e",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/%40adraffy%2Fens-normalize/versions/1.10.1:dependencies",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_deps_aes-js-3-1-2",
+      "new_sha256": "8550fa3f3a78a90f392473a4967483cef09fb45e45571bb5b1a93da441a21b87",
+      "new_status": "SUCCESS",
+      "old_sha256": "8550fa3f3a78a90f392473a4967483cef09fb45e45571bb5b1a93da441a21b87",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/aes-js/versions/3.1.2:dependencies",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_deps_ethers-6-17-0",
+      "new_sha256": "467048da42cd7366732e0efbdb3f69155f4c12461e07b8d41883bfbe5bd42af6",
+      "new_status": "SUCCESS",
+      "old_sha256": "467048da42cd7366732e0efbdb3f69155f4c12461e07b8d41883bfbe5bd42af6",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/ethers/versions/6.17.0:dependencies",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_deps_hardhat-2-22-17",
+      "new_sha256": "2ee3a56949df8843f974da3cbef91c3dc59a6adef4fc9358c667b04ba65c4606",
+      "new_status": "SUCCESS",
+      "old_sha256": "2ee3a56949df8843f974da3cbef91c3dc59a6adef4fc9358c667b04ba65c4606",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/hardhat/versions/2.22.17:dependencies",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_deps_isows-1-0-7",
+      "new_sha256": "e1b7cb9aad3fc184d9851bd931e73e3355ab88c926ce63f4cbdb46a68beb244c",
+      "new_status": "SUCCESS",
+      "old_sha256": "e1b7cb9aad3fc184d9851bd931e73e3355ab88c926ce63f4cbdb46a68beb244c",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/isows/versions/1.0.7:dependencies",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_deps_noble-curves-2-4-0",
+      "new_sha256": "7f898a550f444cac37eabaf0edf23a8112a3298008621fc65939b6277e8a8a01",
+      "new_status": "SUCCESS",
+      "old_sha256": "7f898a550f444cac37eabaf0edf23a8112a3298008621fc65939b6277e8a8a01",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/%40noble%2Fcurves/versions/2.4.0:dependencies",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_deps_noble-hashes-2-4-0",
+      "new_sha256": "e8d108dad1c7ba39776f6fe74349be8e2fffc36d27d707485013cf0a31c91abd",
+      "new_status": "SUCCESS",
+      "old_sha256": "e8d108dad1c7ba39776f6fe74349be8e2fffc36d27d707485013cf0a31c91abd",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/%40noble%2Fhashes/versions/2.4.0:dependencies",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_deps_openzeppelin-contracts-5-6-1",
+      "new_sha256": "30052e45f7d001fa359a6cec00b994a273ce1f5d6a64f0c5e10bfa4e4402e6bb",
+      "new_status": "SUCCESS",
+      "old_sha256": "30052e45f7d001fa359a6cec00b994a273ce1f5d6a64f0c5e10bfa4e4402e6bb",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/%40openzeppelin%2Fcontracts/versions/5.6.1:dependencies",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_deps_prettier-plugin-solidity-2-5-0",
+      "new_sha256": "9a45f85df470628056004889257b0fd1377b57762ffd4b0ed3443ebc0814837a",
+      "new_status": "HTTP_ERROR",
+      "old_sha256": "9a45f85df470628056004889257b0fd1377b57762ffd4b0ed3443ebc0814837a",
+      "old_status": "HTTP_ERROR",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/prettier-plugin-solidity/versions/2.5.0:dependencies",
+      "state": "UNREVALIDATED"
+    },
+    {
+      "capture_key": "depsdev_deps_scure-base-2-4-0",
+      "new_sha256": "448b5974934d491a31548f64857edba69bbe87ca63f5e8ecc71205973679bcff",
+      "new_status": "SUCCESS",
+      "old_sha256": "448b5974934d491a31548f64857edba69bbe87ca63f5e8ecc71205973679bcff",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/%40scure%2Fbase/versions/2.4.0:dependencies",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_deps_scure-bip32-2-4-0",
+      "new_sha256": "948b71874f6f9dab591e14caaa31b41f757530baf0eac9304d9c3eed2ba7011a",
+      "new_status": "SUCCESS",
+      "old_sha256": "948b71874f6f9dab591e14caaa31b41f757530baf0eac9304d9c3eed2ba7011a",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/%40scure%2Fbip32/versions/2.4.0:dependencies",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_deps_scure-bip39-2-4-0",
+      "new_sha256": "8325280a969a99b7970229b9098b2e3b470030debebf9f48a590356b465210a5",
+      "new_status": "SUCCESS",
+      "old_sha256": "8325280a969a99b7970229b9098b2e3b470030debebf9f48a590356b465210a5",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/%40scure%2Fbip39/versions/2.4.0:dependencies",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_deps_solady-0-1-27",
+      "new_sha256": "9a45f85df470628056004889257b0fd1377b57762ffd4b0ed3443ebc0814837a",
+      "new_status": "HTTP_ERROR",
+      "old_sha256": "9a45f85df470628056004889257b0fd1377b57762ffd4b0ed3443ebc0814837a",
+      "old_status": "HTTP_ERROR",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/solady/versions/0.1.27:dependencies",
+      "state": "UNREVALIDATED"
+    },
+    {
+      "capture_key": "depsdev_deps_solhint-6-2-5",
+      "new_sha256": "6b1a3ea1e892ce61319802f0c923ddc5fce92d5e0b8ec81df185f80b9917fcc8",
+      "new_status": "SUCCESS",
+      "old_sha256": "6b1a3ea1e892ce61319802f0c923ddc5fce92d5e0b8ec81df185f80b9917fcc8",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/solhint/versions/6.2.5:dependencies",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_deps_solidity-coverage-0-8-17",
+      "new_sha256": "c3075b6606b27bba2d54311bec0bafe4ed6e73af86814a6f56934506931c6fa9",
+      "new_status": "SUCCESS",
+      "old_sha256": "c3075b6606b27bba2d54311bec0bafe4ed6e73af86814a6f56934506931c6fa9",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/solidity-coverage/versions/0.8.17:dependencies",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_deps_viem-2-21-0",
+      "new_sha256": "0568fcfa304cc181bf9148419346d3f4af738b0544fa0d1611a1bf95ac5bc0fe",
+      "new_status": "SUCCESS",
+      "old_sha256": "0568fcfa304cc181bf9148419346d3f4af738b0544fa0d1611a1bf95ac5bc0fe",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/viem/versions/2.21.0:dependencies",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_deps_wagmi-2-14-11",
+      "new_sha256": "53916400429a2ad3c76372c4abb8358f4a3d492948ff7e5003a7a635ea1dfba1",
+      "new_status": "SUCCESS",
+      "old_sha256": "53916400429a2ad3c76372c4abb8358f4a3d492948ff7e5003a7a635ea1dfba1",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/wagmi/versions/2.14.11:dependencies",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_deps_wagmi-core-2-16-3",
+      "new_sha256": "ceb783f9a0df34c3ddbb70eeb26ec9c42cd64b67251559d823561d2b9a59304f",
+      "new_status": "SUCCESS",
+      "old_sha256": "ceb783f9a0df34c3ddbb70eeb26ec9c42cd64b67251559d823561d2b9a59304f",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/%40wagmi%2Fcore/versions/2.16.3:dependencies",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_deps_ws-8-23-1",
+      "new_sha256": "9a45f85df470628056004889257b0fd1377b57762ffd4b0ed3443ebc0814837a",
+      "new_status": "HTTP_ERROR",
+      "old_sha256": "9a45f85df470628056004889257b0fd1377b57762ffd4b0ed3443ebc0814837a",
+      "old_status": "HTTP_ERROR",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/ws/versions/8.23.1:dependencies",
+      "state": "UNREVALIDATED"
+    },
+    {
+      "capture_key": "depsdev_ver_abitype-1-3-0",
+      "new_sha256": "5ca839c7ae4cf64774569dc8b55b1fd5b1a8ee66f89a80083559c3b561f5cd56",
+      "new_status": "SUCCESS",
+      "old_sha256": "5ca839c7ae4cf64774569dc8b55b1fd5b1a8ee66f89a80083559c3b561f5cd56",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/abitype/versions/1.3.0",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_ver_adraffy-ens-normalize-1-10-1",
+      "new_sha256": "d88a012195a6b82f70f880d024fb765c11dc7157c32a32eba01372b7c0fbe49a",
+      "new_status": "SUCCESS",
+      "old_sha256": "d88a012195a6b82f70f880d024fb765c11dc7157c32a32eba01372b7c0fbe49a",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/%40adraffy%2Fens-normalize/versions/1.10.1",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_ver_aes-js-3-1-2",
+      "new_sha256": "dc0da8b2e196fa05dd2c4cf9ddb7a7aa915dad0bccabe29c5fb5b9dcaf347d5f",
+      "new_status": "SUCCESS",
+      "old_sha256": "dc0da8b2e196fa05dd2c4cf9ddb7a7aa915dad0bccabe29c5fb5b9dcaf347d5f",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/aes-js/versions/3.1.2",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_ver_ethers-6-17-0",
+      "new_sha256": "dfd9df03745ffa200a8506e0e08a39db058345c1537a24fa9edcdf69e85af4c6",
+      "new_status": "SUCCESS",
+      "old_sha256": "dfd9df03745ffa200a8506e0e08a39db058345c1537a24fa9edcdf69e85af4c6",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/ethers/versions/6.17.0",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_ver_hardhat-2-22-17",
+      "new_sha256": "d908b618a21b1d8b894e736ba49f43d3c223d7df548a2eff2fc6b0381c011963",
+      "new_status": "SUCCESS",
+      "old_sha256": "d908b618a21b1d8b894e736ba49f43d3c223d7df548a2eff2fc6b0381c011963",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/hardhat/versions/2.22.17",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_ver_isows-1-0-7",
+      "new_sha256": "1c0b864adc4349f4a95e728135b2bbbf11d1dcaa42b288e2c050fd152b48b532",
+      "new_status": "SUCCESS",
+      "old_sha256": "1c0b864adc4349f4a95e728135b2bbbf11d1dcaa42b288e2c050fd152b48b532",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/isows/versions/1.0.7",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_ver_noble-curves-2-4-0",
+      "new_sha256": "acc67a92c9903d702c426122e0efc8da85e897967a1cf30e83409e487a6307cc",
+      "new_status": "SUCCESS",
+      "old_sha256": "acc67a92c9903d702c426122e0efc8da85e897967a1cf30e83409e487a6307cc",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/%40noble%2Fcurves/versions/2.4.0",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_ver_noble-hashes-2-4-0",
+      "new_sha256": "4c3f9f0bd6c9bd780ff7ba3bd7fe96ebae6562a66ff06e4f19706e1207c9512f",
+      "new_status": "SUCCESS",
+      "old_sha256": "4c3f9f0bd6c9bd780ff7ba3bd7fe96ebae6562a66ff06e4f19706e1207c9512f",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/%40noble%2Fhashes/versions/2.4.0",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_ver_openzeppelin-contracts-5-6-1",
+      "new_sha256": "16475304668345663c5a2899bbc694ecf4718816dd3c5e9b499e0e218661b6da",
+      "new_status": "SUCCESS",
+      "old_sha256": "16475304668345663c5a2899bbc694ecf4718816dd3c5e9b499e0e218661b6da",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/%40openzeppelin%2Fcontracts/versions/5.6.1",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_ver_prettier-plugin-solidity-2-5-0",
+      "new_sha256": "33675b0ed9d66a2814b417724900bbd5f71e8e877b2998cda8489416ac201eb2",
+      "new_status": "SUCCESS",
+      "old_sha256": "33675b0ed9d66a2814b417724900bbd5f71e8e877b2998cda8489416ac201eb2",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/prettier-plugin-solidity/versions/2.5.0",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_ver_scure-base-2-4-0",
+      "new_sha256": "42ac964d1bbb6502e09438403f4c9e4a9b70d07d7ea6122c081da44335be8f8f",
+      "new_status": "SUCCESS",
+      "old_sha256": "42ac964d1bbb6502e09438403f4c9e4a9b70d07d7ea6122c081da44335be8f8f",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/%40scure%2Fbase/versions/2.4.0",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_ver_scure-bip32-2-4-0",
+      "new_sha256": "32492eb3337b2c777835a825b4a26d3858603c9dae89b6e446f6e0f7d0c8b5d0",
+      "new_status": "SUCCESS",
+      "old_sha256": "32492eb3337b2c777835a825b4a26d3858603c9dae89b6e446f6e0f7d0c8b5d0",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/%40scure%2Fbip32/versions/2.4.0",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_ver_scure-bip39-2-4-0",
+      "new_sha256": "fd08a1bda2fb6d52ee1769bdfe3a5ae5aa76943f7b46609a1318290e31c3b1ee",
+      "new_status": "SUCCESS",
+      "old_sha256": "fd08a1bda2fb6d52ee1769bdfe3a5ae5aa76943f7b46609a1318290e31c3b1ee",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/%40scure%2Fbip39/versions/2.4.0",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_ver_solady-0-1-27",
+      "new_sha256": "b38a36fc9144c8138653d30dd266b1c760f8c210fe06b2efbd94c3c0e05fb5c0",
+      "new_status": "SUCCESS",
+      "old_sha256": "b38a36fc9144c8138653d30dd266b1c760f8c210fe06b2efbd94c3c0e05fb5c0",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/solady/versions/0.1.27",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_ver_solhint-6-2-5",
+      "new_sha256": "a75eae10b0d5071aa13c91eb293d4d796599b1070a6c7d2303e3b3881bca31ee",
+      "new_status": "SUCCESS",
+      "old_sha256": "a75eae10b0d5071aa13c91eb293d4d796599b1070a6c7d2303e3b3881bca31ee",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/solhint/versions/6.2.5",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_ver_solidity-coverage-0-8-17",
+      "new_sha256": "25d0314c582f298a7a39549a1c98801a3ff09bbcad08ee5014461ad81b81549f",
+      "new_status": "SUCCESS",
+      "old_sha256": "25d0314c582f298a7a39549a1c98801a3ff09bbcad08ee5014461ad81b81549f",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/solidity-coverage/versions/0.8.17",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_ver_viem-2-21-0",
+      "new_sha256": "3f6cf945853d3613f314345ede9299e2d5da5a02283b6f616c9eed28d92f8e79",
+      "new_status": "SUCCESS",
+      "old_sha256": "3f6cf945853d3613f314345ede9299e2d5da5a02283b6f616c9eed28d92f8e79",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/viem/versions/2.21.0",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_ver_wagmi-2-14-11",
+      "new_sha256": "fffb6923b391c275c6f5c6b723ab823a4b9199d8195bb0940a84e318abc878b8",
+      "new_status": "SUCCESS",
+      "old_sha256": "fffb6923b391c275c6f5c6b723ab823a4b9199d8195bb0940a84e318abc878b8",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/wagmi/versions/2.14.11",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_ver_wagmi-core-2-16-3",
+      "new_sha256": "b38a25aa2c10d9064b762345226b56e868d76525ec4f1a5ce0d742c13aca273e",
+      "new_status": "SUCCESS",
+      "old_sha256": "b38a25aa2c10d9064b762345226b56e868d76525ec4f1a5ce0d742c13aca273e",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/%40wagmi%2Fcore/versions/2.16.3",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "depsdev_ver_ws-8-23-1",
+      "new_sha256": "812d7a8ab7e3d3f22c1d9f0b62057b030f92e3a15c186a9b800201de8c1c17ca",
+      "new_status": "SUCCESS",
+      "old_sha256": "812d7a8ab7e3d3f22c1d9f0b62057b030f92e3a15c186a9b800201de8c1c17ca",
+      "old_status": "SUCCESS",
+      "source_type": "deps_dev_api",
+      "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/ws/versions/8.23.1",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "get_api_github_com_repos_adraffy_ens-normalize_js_co_30cd975acfc46482511f",
+      "new_sha256": "6d0edd8f1c4f9dacf32307684ea7505b7993085ede888d63d0ed3f6fd8f8d0d4",
+      "new_status": "SUCCESS",
+      "old_sha256": "6d0edd8f1c4f9dacf32307684ea7505b7993085ede888d63d0ed3f6fd8f8d0d4",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/adraffy/ens-normalize.js/contributors?per_page=100&page=1",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "get_api_github_com_repos_ethers-io_ethers_js_contrib_02b20152572ac21904ae",
+      "new_sha256": "d88212b3abbafbf1544e779ad8593c677a6cc73a2db796e2c5c7b89f4cd01fd2",
+      "new_status": "SUCCESS",
+      "old_sha256": "d88212b3abbafbf1544e779ad8593c677a6cc73a2db796e2c5c7b89f4cd01fd2",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/ethers-io/ethers.js/contributors?per_page=100&page=1",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "get_api_github_com_repos_nomicfoundation_hardhat_con_5ce076272d4d4919a4a1",
+      "new_sha256": "4bb85a614567e0ea2204ce9892a7b73b87df9ffb4e13e5eab864be1e8c1b5753",
+      "new_status": "SUCCESS",
+      "old_sha256": "4bb85a614567e0ea2204ce9892a7b73b87df9ffb4e13e5eab864be1e8c1b5753",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/nomicfoundation/hardhat/contributors?per_page=100&page=1",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "get_api_github_com_repos_openzeppelin_openzeppelin-c_eb0562a2d44cb11c003d",
+      "new_sha256": "66ba7d9540435029c1596b9e2cfb9332d2c656e5a5dd9a9dcfd21ac77062f182",
+      "new_status": "SUCCESS",
+      "old_sha256": "66ba7d9540435029c1596b9e2cfb9332d2c656e5a5dd9a9dcfd21ac77062f182",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/openzeppelin/openzeppelin-contracts/contributors?per_page=100&page=1",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "get_api_github_com_repos_paulmillr_noble-curves_cont_5ababbd80dad89529fbd",
+      "new_sha256": "30f16de74b89a74510790c090c68319c586ff9b79b1665353ff248854961547b",
+      "new_status": "SUCCESS",
+      "old_sha256": "30f16de74b89a74510790c090c68319c586ff9b79b1665353ff248854961547b",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/paulmillr/noble-curves/contributors?per_page=100&page=1",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "get_api_github_com_repos_paulmillr_noble-hashes_cont_2ac0564fd5548928376b",
+      "new_sha256": "fc9cfcb7f2089d8f345586c2494b04443f630b7f9fcaeccbd1bb51d4b3f11cc7",
+      "new_status": "SUCCESS",
+      "old_sha256": "fc9cfcb7f2089d8f345586c2494b04443f630b7f9fcaeccbd1bb51d4b3f11cc7",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/paulmillr/noble-hashes/contributors?per_page=100&page=1",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "get_api_github_com_repos_paulmillr_scure-base_contri_6b3016803b777f838ffa",
+      "new_sha256": "dd55370661058b459cbde9daf0b46b125d7403f252000d53351f43e8fec83a7f",
+      "new_status": "SUCCESS",
+      "old_sha256": "dd55370661058b459cbde9daf0b46b125d7403f252000d53351f43e8fec83a7f",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/paulmillr/scure-base/contributors?per_page=100&page=1",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "get_api_github_com_repos_paulmillr_scure-bip32_contr_074b67ef356e14882438",
+      "new_sha256": "02f22772d44700f6cdf9b62eba3bb0872beec6aa91505936b4975c7c6a5d80bd",
+      "new_status": "SUCCESS",
+      "old_sha256": "02f22772d44700f6cdf9b62eba3bb0872beec6aa91505936b4975c7c6a5d80bd",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/paulmillr/scure-bip32/contributors?per_page=100&page=1",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "get_api_github_com_repos_paulmillr_scure-bip39_contr_37b4610050c3e54837c4",
+      "new_sha256": "e6239275f842fb55a9ad6883c68355d79fad54c2ab5d35dcc178146e7040f6fe",
+      "new_status": "SUCCESS",
+      "old_sha256": "e6239275f842fb55a9ad6883c68355d79fad54c2ab5d35dcc178146e7040f6fe",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/paulmillr/scure-bip39/contributors?per_page=100&page=1",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "get_api_github_com_repos_prettier-solidity_prettier-_fbbef99d1c3d5cb31d67",
+      "new_sha256": "9f566ca29a237607d9827d406e968c13556c0a96835c43c38787ddfc77ddd20d",
+      "new_status": "SUCCESS",
+      "old_sha256": "9f566ca29a237607d9827d406e968c13556c0a96835c43c38787ddfc77ddd20d",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/prettier-solidity/prettier-plugin-solidity/contributors?per_page=100&page=1",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "get_api_github_com_repos_protofire_solhint_contribut_d3f31a02a6074c0b06da",
+      "new_sha256": "013c3a8d00ad1d67ae9778f8957d4ce332c0c3eedd270658cef161350fae2efc",
+      "new_status": "SUCCESS",
+      "old_sha256": "013c3a8d00ad1d67ae9778f8957d4ce332c0c3eedd270658cef161350fae2efc",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/protofire/solhint/contributors?per_page=100&page=1",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "get_api_github_com_repos_ricmoo_aes-js_contributors_48da41d5bc1cfcbc6d9d",
+      "new_sha256": "cf25a3459dab46d709569e720b374764954cc798ca592958ec86acebb407f542",
+      "new_status": "SUCCESS",
+      "old_sha256": "cf25a3459dab46d709569e720b374764954cc798ca592958ec86acebb407f542",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/ricmoo/aes-js/contributors?per_page=100&page=1",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "get_api_github_com_repos_sc-forks_solidity-coverage_56c34057f68ac0617395",
+      "new_sha256": "fe78c05746b4feeb030bc0a4f196396de22e78bdbcea9c94377bd7714ab68e09",
+      "new_status": "SUCCESS",
+      "old_sha256": "77a9740a35cf98b8665cdf30cd7acf4177f66d5f27d9aa252bc99e2bbdd47663",
+      "old_status": "HTTP_ERROR",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/sc-forks/solidity-coverage/contributors?per_page=100&page=1",
+      "state": "CHANGED_RESPONSE"
+    },
+    {
+      "capture_key": "get_api_github_com_repos_vectorized_solady_contribut_de03d88b76db878fcdb8",
+      "new_sha256": "478ea89b9c0839c840efb96d03ccb82a6510124ebce51ea48b7720d174eecf7e",
+      "new_status": "SUCCESS",
+      "old_sha256": null,
+      "old_status": null,
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/vectorized/solady/contributors?per_page=100&page=1",
+      "state": "NEW_CAPTURE"
+    },
+    {
+      "capture_key": "get_api_github_com_repos_websockets_ws_contributors_896dc28d44a6e1ea26ab",
+      "new_sha256": "b2a00cfe45cfb890f54cd1b7415abaaf2a9cdc0bf750bd4cd84504584dca935c",
+      "new_status": "SUCCESS",
+      "old_sha256": null,
+      "old_status": null,
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/websockets/ws/contributors?per_page=100&page=1",
+      "state": "NEW_CAPTURE"
+    },
+    {
+      "capture_key": "get_api_github_com_repos_wevm_abitype_contributors_p_4e707d6f2dd24bf7b649",
+      "new_sha256": "09ab909c32fb05b9c54a662f823f67574a578e101f8c985a4c25f822504c0b46",
+      "new_status": "SUCCESS",
+      "old_sha256": null,
+      "old_status": null,
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/wevm/abitype/contributors?per_page=100&page=1",
+      "state": "NEW_CAPTURE"
+    },
+    {
+      "capture_key": "get_api_github_com_repos_wevm_isows_contributors_per_60a016409dcbfd162e44",
+      "new_sha256": "558c6a2460cbdb94a00e09b34767516db938de25edfe9d9848aff9134ca8d8fd",
+      "new_status": "SUCCESS",
+      "old_sha256": null,
+      "old_status": null,
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/wevm/isows/contributors?per_page=100&page=1",
+      "state": "NEW_CAPTURE"
+    },
+    {
+      "capture_key": "get_api_github_com_repos_wevm_viem_contributors_per_63a2855783003c677e71",
+      "new_sha256": "85216302aedb8b929e08995d200e2d3c0cec2df3ca1ff965628d2930a5462779",
+      "new_status": "SUCCESS",
+      "old_sha256": null,
+      "old_status": null,
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/wevm/viem/contributors?per_page=100&page=1",
+      "state": "NEW_CAPTURE"
+    },
+    {
+      "capture_key": "get_api_github_com_repos_wevm_wagmi_contributors_per_1bf27fc30c53f2c481e3",
+      "new_sha256": "069c7a16457325113b7382caae96b010837f145478ea44ec64a8ac2887779004",
+      "new_status": "SUCCESS",
+      "old_sha256": null,
+      "old_status": null,
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/wevm/wagmi/contributors?per_page=100&page=1",
+      "state": "NEW_CAPTURE"
+    },
+    {
+      "capture_key": "get_explorer_optimism_io_api_v2_transactions_0xb11f0_28a846d3423e004fb670",
+      "new_sha256": "784634ce6fd72958e6e1e044fea838bc0458dfcc5ddb8e315daad77801b43ca6",
+      "new_status": "SUCCESS",
+      "old_sha256": "a64eae399a345f46818c2e8880097c0dd1286409fd2644813269742b034087da",
+      "old_status": "SUCCESS",
+      "source_type": "block_explorer",
+      "source_url": "https://explorer.optimism.io/api/v2/transactions/0xb11f02c82a1aa10ea3d84f76f87f75a34a30ec8a77a406b4e8d7a497dd1b9a52/token-transfers",
+      "state": "CHANGED_RESPONSE"
+    },
+    {
+      "capture_key": "get_raw_githubusercontent_com_ethereum-optimism_Retr_6bc9870f92c259100559",
+      "new_sha256": "292323a4fb4f0dc7d978d235b5de555ff107dfbe8de006e402da2484c247bdc1",
+      "new_status": "SUCCESS",
+      "old_sha256": "292323a4fb4f0dc7d978d235b5de555ff107dfbe8de006e402da2484c247bdc1",
+      "old_status": "SUCCESS",
+      "source_type": "grant_registry",
+      "source_url": "https://raw.githubusercontent.com/ethereum-optimism/Retro-Funding/24c3bad69a0d7a5714f03decaebf44c999b6598c/results/S8/M10/outputs/devtooling__results.json",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "get_raw_githubusercontent_com_ethereum-optimism_Retr_933bee624be78f84d1b5",
+      "new_sha256": "b73c40406cca47d9e064b580932e6020a6789e40498ac1bc6303ec53091e36c1",
+      "new_status": "SUCCESS",
+      "old_sha256": "b73c40406cca47d9e064b580932e6020a6789e40498ac1bc6303ec53091e36c1",
+      "old_status": "SUCCESS",
+      "source_type": "grant_registry",
+      "source_url": "https://raw.githubusercontent.com/ethereum-optimism/Retro-Funding/24c3bad69a0d7a5714f03decaebf44c999b6598c/results/S8/M9/outputs/devtooling__results.json",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "get_raw_githubusercontent_com_ethereum-optimism_Retr_c4bb630826dadb4dde9c",
+      "new_sha256": "86618a524749f3b76ab5d8b436f050e5326c3b2af05b1deb830fe8e0aaaf9cda",
+      "new_status": "SUCCESS",
+      "old_sha256": "86618a524749f3b76ab5d8b436f050e5326c3b2af05b1deb830fe8e0aaaf9cda",
+      "old_status": "SUCCESS",
+      "source_type": "grant_registry",
+      "source_url": "https://raw.githubusercontent.com/ethereum-optimism/Retro-Funding/24c3bad69a0d7a5714f03decaebf44c999b6598c/results/S8/M11/outputs/devtooling__results.json",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "get_raw_githubusercontent_com_ethereum-optimism_Retr_d5eab5e7b5add2d3f74e",
+      "new_sha256": "c358642c4997ac41111ab67e7c8eac4270eb409065d9c79c647a6a32e0db724f",
+      "new_status": "SUCCESS",
+      "old_sha256": "c358642c4997ac41111ab67e7c8eac4270eb409065d9c79c647a6a32e0db724f",
+      "old_status": "SUCCESS",
+      "source_type": "grant_registry",
+      "source_url": "https://raw.githubusercontent.com/ethereum-optimism/Retro-Funding/24c3bad69a0d7a5714f03decaebf44c999b6598c/results/S8/M7/outputs/devtooling__results.json",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "get_raw_githubusercontent_com_ethereum-optimism_Retr_ebbeafbbcf9bb02167e6",
+      "new_sha256": "3ab1fcd65073d75af932277232743d8e2572445b73f6f7ac620cc4d1e6b70088",
+      "new_status": "SUCCESS",
+      "old_sha256": "3ab1fcd65073d75af932277232743d8e2572445b73f6f7ac620cc4d1e6b70088",
+      "old_status": "SUCCESS",
+      "source_type": "grant_registry",
+      "source_url": "https://raw.githubusercontent.com/ethereum-optimism/Retro-Funding/24c3bad69a0d7a5714f03decaebf44c999b6598c/results/S8/M8/outputs/devtooling__results.json",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "get_raw_githubusercontent_com_opensource-observer_os_08d154ea5c844133663a",
+      "new_sha256": "eed7772ee05e25f72ca4fad8b9dac77f208818402d9606185d76a5d529d7974c",
+      "new_status": "SUCCESS",
+      "old_sha256": "eed7772ee05e25f72ca4fad8b9dac77f208818402d9606185d76a5d529d7974c",
+      "old_status": "SUCCESS",
+      "source_type": "grant_registry",
+      "source_url": "https://raw.githubusercontent.com/opensource-observer/oss-directory/4842aa3ac634b254e5a4b6ae1b7b53f199cc47c0/data/projects/o/openzeppelin.yaml",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "get_raw_githubusercontent_com_opensource-observer_os_0f6c1d53b6806042489d",
+      "new_sha256": "a1c6dc8ec02a509198b042bdbb51e812417c2afe429aa0e7dabeb3d8bfa8bd6e",
+      "new_status": "SUCCESS",
+      "old_sha256": "a1c6dc8ec02a509198b042bdbb51e812417c2afe429aa0e7dabeb3d8bfa8bd6e",
+      "old_status": "SUCCESS",
+      "source_type": "grant_registry",
+      "source_url": "https://raw.githubusercontent.com/opensource-observer/oss-directory/4842aa3ac634b254e5a4b6ae1b7b53f199cc47c0/data/projects/p/prettier-solidity.yaml",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "get_raw_githubusercontent_com_opensource-observer_os_3613183c4bd8f7e4dac4",
+      "new_sha256": "afd007dbe9f78f294640b6a31e2f28aa7b2ece49f412430d2dc7be4ed007b0a2",
+      "new_status": "SUCCESS",
+      "old_sha256": "afd007dbe9f78f294640b6a31e2f28aa7b2ece49f412430d2dc7be4ed007b0a2",
+      "old_status": "SUCCESS",
+      "source_type": "grant_registry",
+      "source_url": "https://raw.githubusercontent.com/opensource-observer/oss-directory/4842aa3ac634b254e5a4b6ae1b7b53f199cc47c0/data/projects/s/solady-vectorized.yaml",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "get_raw_githubusercontent_com_opensource-observer_os_af6903f44a23b7e29531",
+      "new_sha256": "35fa8734f0abc51f58a0404832a6640815c2a5c04ff8f0489d5922a8f0fdb24e",
+      "new_status": "SUCCESS",
+      "old_sha256": "35fa8734f0abc51f58a0404832a6640815c2a5c04ff8f0489d5922a8f0fdb24e",
+      "old_status": "SUCCESS",
+      "source_type": "grant_registry",
+      "source_url": "https://raw.githubusercontent.com/opensource-observer/oss-directory/4842aa3ac634b254e5a4b6ae1b7b53f199cc47c0/data/projects/e/ethers-io.yaml",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "get_raw_githubusercontent_com_opensource-observer_os_b7f7f6a941bb04278659",
+      "new_sha256": "e6a504fd18791a7b8aa7c578acdd5b7c1a644e1ffa0e5028ed49012634523c91",
+      "new_status": "SUCCESS",
+      "old_sha256": "e6a504fd18791a7b8aa7c578acdd5b7c1a644e1ffa0e5028ed49012634523c91",
+      "old_status": "SUCCESS",
+      "source_type": "grant_registry",
+      "source_url": "https://raw.githubusercontent.com/opensource-observer/oss-directory/4842aa3ac634b254e5a4b6ae1b7b53f199cc47c0/data/projects/w/wevm.yaml",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "get_raw_githubusercontent_com_opensource-observer_os_ce3701ef48ee3c3a8fee",
+      "new_sha256": "124cd23b69e235c5fbfb8c09c01f2e0b222bc0a6d321aa192a8a3547f8a9888c",
+      "new_status": "SUCCESS",
+      "old_sha256": "124cd23b69e235c5fbfb8c09c01f2e0b222bc0a6d321aa192a8a3547f8a9888c",
+      "old_status": "SUCCESS",
+      "source_type": "grant_registry",
+      "source_url": "https://raw.githubusercontent.com/opensource-observer/oss-directory/4842aa3ac634b254e5a4b6ae1b7b53f199cc47c0/data/projects/s/solhint-protofire.yaml",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "get_raw_githubusercontent_com_opensource-observer_os_cfe7a392c527c7851604",
+      "new_sha256": "317fb254c73bd064774c23ed3c32e6bbd0693cb920722643db8ac6a1a04e7a08",
+      "new_status": "SUCCESS",
+      "old_sha256": "317fb254c73bd064774c23ed3c32e6bbd0693cb920722643db8ac6a1a04e7a08",
+      "old_status": "SUCCESS",
+      "source_type": "grant_registry",
+      "source_url": "https://raw.githubusercontent.com/opensource-observer/oss-directory/4842aa3ac634b254e5a4b6ae1b7b53f199cc47c0/data/projects/h/hardhat-nomicfoundation.yaml",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "github_releases_adraffy-ens-normalize-js",
+      "new_sha256": "3091bc7af5fd37f09e0817ea5f7287e5aefafab16c330de88e600902513371f1",
+      "new_status": "SUCCESS",
+      "old_sha256": "3091bc7af5fd37f09e0817ea5f7287e5aefafab16c330de88e600902513371f1",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/adraffy/ens-normalize.js/releases?per_page=100",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "github_releases_ethers-io-ethers-js",
+      "new_sha256": "79b2c48646c4c36ba74dc27b147893e083c1e172d30723cf6488c412a1a2ca88",
+      "new_status": "SUCCESS",
+      "old_sha256": "79b2c48646c4c36ba74dc27b147893e083c1e172d30723cf6488c412a1a2ca88",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/ethers-io/ethers.js/releases?per_page=100",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "github_releases_nomicfoundation-hardhat",
+      "new_sha256": "9cee435c6e108514d57849beb92042a673a9ef6cbaf3f7690e1118d93e8ce869",
+      "new_status": "SUCCESS",
+      "old_sha256": "9cee435c6e108514d57849beb92042a673a9ef6cbaf3f7690e1118d93e8ce869",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/nomicfoundation/hardhat/releases?per_page=100",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "github_releases_openzeppelin-openzeppelin-contracts",
+      "new_sha256": "cb861bbfb79eb4087381df4431d436116fe6c454dd65e2a7670791748217c75a",
+      "new_status": "SUCCESS",
+      "old_sha256": "cb861bbfb79eb4087381df4431d436116fe6c454dd65e2a7670791748217c75a",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/openzeppelin/openzeppelin-contracts/releases?per_page=100",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "github_releases_paulmillr-noble-curves",
+      "new_sha256": "949fada6451e30006dd7c752e28d40de2aabe8576c490e48decf4114ff49863c",
+      "new_status": "SUCCESS",
+      "old_sha256": "949fada6451e30006dd7c752e28d40de2aabe8576c490e48decf4114ff49863c",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/paulmillr/noble-curves/releases?per_page=100",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "github_releases_paulmillr-noble-hashes",
+      "new_sha256": "92c441988e671c64cb1f7b1cc3739e8458ceaff2c58a6ee58a4c325627d411d4",
+      "new_status": "SUCCESS",
+      "old_sha256": "92c441988e671c64cb1f7b1cc3739e8458ceaff2c58a6ee58a4c325627d411d4",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/paulmillr/noble-hashes/releases?per_page=100",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "github_releases_paulmillr-scure-base",
+      "new_sha256": "e39be95081aa7f89c15ae838dafd848f7986562b06a8ed9123bb6ce97ec36259",
+      "new_status": "SUCCESS",
+      "old_sha256": "e39be95081aa7f89c15ae838dafd848f7986562b06a8ed9123bb6ce97ec36259",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/paulmillr/scure-base/releases?per_page=100",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "github_releases_paulmillr-scure-bip32",
+      "new_sha256": "5fed39080b34a45fd0e3e79ee9217acb7ce9765c277ee43272751cf6934eba3c",
+      "new_status": "SUCCESS",
+      "old_sha256": "5fed39080b34a45fd0e3e79ee9217acb7ce9765c277ee43272751cf6934eba3c",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/paulmillr/scure-bip32/releases?per_page=100",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "github_releases_paulmillr-scure-bip39",
+      "new_sha256": "16e6a081ff1afb68ccc68232ca43b6185125f7f9b982d77cae0b325ed55b86d9",
+      "new_status": "SUCCESS",
+      "old_sha256": "16e6a081ff1afb68ccc68232ca43b6185125f7f9b982d77cae0b325ed55b86d9",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/paulmillr/scure-bip39/releases?per_page=100",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "github_releases_prettier-solidity-prettier-plugin-solidity",
+      "new_sha256": "eb8878a60b6d1b8be3b20e6a7bdc68838284df888ba2a6b875e885be9ad24156",
+      "new_status": "SUCCESS",
+      "old_sha256": "eb8878a60b6d1b8be3b20e6a7bdc68838284df888ba2a6b875e885be9ad24156",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/prettier-solidity/prettier-plugin-solidity/releases?per_page=100",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "github_releases_protofire-solhint",
+      "new_sha256": "d16c456ebb65662d6431414c4a70c02a44a069fb27d83de2c01252ccabd1191d",
+      "new_status": "SUCCESS",
+      "old_sha256": "d16c456ebb65662d6431414c4a70c02a44a069fb27d83de2c01252ccabd1191d",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/protofire/solhint/releases?per_page=100",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "github_releases_ricmoo-aes-js",
+      "new_sha256": "800c6cdd2e7d393c067271ffc93cd5db823a630fa02fdfeeaf9e730ae1d0db0e",
+      "new_status": "SUCCESS",
+      "old_sha256": "800c6cdd2e7d393c067271ffc93cd5db823a630fa02fdfeeaf9e730ae1d0db0e",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/ricmoo/aes-js/releases?per_page=100",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "github_releases_sc-forks-solidity-coverage",
+      "new_sha256": "030834831b622e9c8a30236f7718222b2089de6c452553afb4ac91028e6474ad",
+      "new_status": "SUCCESS",
+      "old_sha256": "030834831b622e9c8a30236f7718222b2089de6c452553afb4ac91028e6474ad",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/sc-forks/solidity-coverage/releases?per_page=100",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "github_releases_vectorized-solady",
+      "new_sha256": "0bfb070ee96b01ec0eec77574357584ce928d246589df0a96b1ab0b552adb233",
+      "new_status": "SUCCESS",
+      "old_sha256": null,
+      "old_status": null,
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/vectorized/solady/releases?per_page=100",
+      "state": "NEW_CAPTURE"
+    },
+    {
+      "capture_key": "github_releases_websockets-ws",
+      "new_sha256": "3ba39d302eb97852aecc40f0f05f01e5478f1e4a36e4b8851952fc8c536d5148",
+      "new_status": "SUCCESS",
+      "old_sha256": null,
+      "old_status": null,
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/websockets/ws/releases?per_page=100",
+      "state": "NEW_CAPTURE"
+    },
+    {
+      "capture_key": "github_releases_wevm-abitype",
+      "new_sha256": "fd974e764a654e8aadad88294c214a1bf419df53ddc10066ee46affaed7f273b",
+      "new_status": "SUCCESS",
+      "old_sha256": null,
+      "old_status": null,
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/wevm/abitype/releases?per_page=100",
+      "state": "NEW_CAPTURE"
+    },
+    {
+      "capture_key": "github_releases_wevm-isows",
+      "new_sha256": "45805bc0013631316f67878154fa6fb104c23e142327f67d8814f13b45603877",
+      "new_status": "SUCCESS",
+      "old_sha256": null,
+      "old_status": null,
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/wevm/isows/releases?per_page=100",
+      "state": "NEW_CAPTURE"
+    },
+    {
+      "capture_key": "github_releases_wevm-viem",
+      "new_sha256": "907834f56a0f35680592288d6f1b5e938940bd8dc5172afaf01befc57e6ea54e",
+      "new_status": "SUCCESS",
+      "old_sha256": null,
+      "old_status": null,
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/wevm/viem/releases?per_page=100",
+      "state": "NEW_CAPTURE"
+    },
+    {
+      "capture_key": "github_releases_wevm-wagmi",
+      "new_sha256": "7498d47aeaa3ccb1313ad3a5bf9cbb2901ea95da88cfa5824f8f3631e6bf9b56",
+      "new_status": "SUCCESS",
+      "old_sha256": null,
+      "old_status": null,
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/wevm/wagmi/releases?per_page=100",
+      "state": "NEW_CAPTURE"
+    },
+    {
+      "capture_key": "github_repo_adraffy-ens-normalize-js",
+      "new_sha256": "8a5723e0ea2a9ef04a50a5b9b70d5ed2439294503a76a5848f82fbef1ad05c10",
+      "new_status": "SUCCESS",
+      "old_sha256": "8a5723e0ea2a9ef04a50a5b9b70d5ed2439294503a76a5848f82fbef1ad05c10",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/adraffy/ens-normalize.js",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "github_repo_ethers-io-ethers-js",
+      "new_sha256": "cedb817efdfe3ba1d4ca0a97a390c7aa11b738b04ec49cd45fe805f5ff77a3c0",
+      "new_status": "SUCCESS",
+      "old_sha256": "cedb817efdfe3ba1d4ca0a97a390c7aa11b738b04ec49cd45fe805f5ff77a3c0",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/ethers-io/ethers.js",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "github_repo_nomicfoundation-hardhat",
+      "new_sha256": "4c91114b4a48c86cecb3bdb7a8173b9f9500bce13dfbfffe850b781941aac6ae",
+      "new_status": "SUCCESS",
+      "old_sha256": "c8e31befaea653c125b4137110c5cb2c3f19dd049d575dd8ba3c1c60f953834d",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/nomicfoundation/hardhat",
+      "state": "CHANGED_RESPONSE"
+    },
+    {
+      "capture_key": "github_repo_openzeppelin-openzeppelin-contracts",
+      "new_sha256": "d709d7d14628ca1948206d75d4c026ed4029adeeebb7f87ede2902ef585cf5d6",
+      "new_status": "SUCCESS",
+      "old_sha256": "3f5d25adf5139bb905d597ffd8b013fb068d278e430588b34a060089db79175a",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/openzeppelin/openzeppelin-contracts",
+      "state": "CHANGED_RESPONSE"
+    },
+    {
+      "capture_key": "github_repo_paulmillr-noble-curves",
+      "new_sha256": "263284958c62b8352483d061ca27aa485dd7ea0e461df4c21ebaaffb03f5f009",
+      "new_status": "SUCCESS",
+      "old_sha256": "263284958c62b8352483d061ca27aa485dd7ea0e461df4c21ebaaffb03f5f009",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/paulmillr/noble-curves",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "github_repo_paulmillr-noble-hashes",
+      "new_sha256": "99623ffad2b2b4086eab7e8d80b055baec72f9b5e23b4863dfcf871d00e19aff",
+      "new_status": "SUCCESS",
+      "old_sha256": "99623ffad2b2b4086eab7e8d80b055baec72f9b5e23b4863dfcf871d00e19aff",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/paulmillr/noble-hashes",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "github_repo_paulmillr-scure-base",
+      "new_sha256": "9f12ee4f9eac5aff58d3f645d9643dec1b18abcf025f8542094ecf0b2831a086",
+      "new_status": "SUCCESS",
+      "old_sha256": "9f12ee4f9eac5aff58d3f645d9643dec1b18abcf025f8542094ecf0b2831a086",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/paulmillr/scure-base",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "github_repo_paulmillr-scure-bip32",
+      "new_sha256": "7558c06a7a5f2c9136b632d6f37c085db476c90db6a5f921b1b4a360f709a99a",
+      "new_status": "SUCCESS",
+      "old_sha256": "7558c06a7a5f2c9136b632d6f37c085db476c90db6a5f921b1b4a360f709a99a",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/paulmillr/scure-bip32",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "github_repo_paulmillr-scure-bip39",
+      "new_sha256": "8f5d16aa25cb130a6266caa14b26bc5bddb74450592a0e365000c4a4909207da",
+      "new_status": "SUCCESS",
+      "old_sha256": "8f5d16aa25cb130a6266caa14b26bc5bddb74450592a0e365000c4a4909207da",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/paulmillr/scure-bip39",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "github_repo_prettier-solidity-prettier-plugin-solidity",
+      "new_sha256": "bc18969dff6ed12bf4beb5f6c1c021e86b53b70d3463122381a4ca5d4dab228f",
+      "new_status": "SUCCESS",
+      "old_sha256": "ae3b6cf2a762794b0b0a40a34f9a0e3aa12256eb9300ba0a07f21dc7e89f7ac7",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/prettier-solidity/prettier-plugin-solidity",
+      "state": "CHANGED_RESPONSE"
+    },
+    {
+      "capture_key": "github_repo_protofire-solhint",
+      "new_sha256": "72a2bbab41952c126ab54b6a30698670ef9d5bb50c468b40ab6e24ebb57078e4",
+      "new_status": "SUCCESS",
+      "old_sha256": "72a2bbab41952c126ab54b6a30698670ef9d5bb50c468b40ab6e24ebb57078e4",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/protofire/solhint",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "github_repo_ricmoo-aes-js",
+      "new_sha256": "439d84bc0b2373a2b50c10cb7b2b5f45a28362027f28e3a53abad32d88d65f6c",
+      "new_status": "SUCCESS",
+      "old_sha256": "439d84bc0b2373a2b50c10cb7b2b5f45a28362027f28e3a53abad32d88d65f6c",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/ricmoo/aes-js",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "github_repo_sc-forks-solidity-coverage",
+      "new_sha256": "4fd54e32065628b00009b19addf9894ae320bf245ce84c73a99e4c59eeb2205e",
+      "new_status": "SUCCESS",
+      "old_sha256": "4fd54e32065628b00009b19addf9894ae320bf245ce84c73a99e4c59eeb2205e",
+      "old_status": "SUCCESS",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/sc-forks/solidity-coverage",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "github_repo_vectorized-solady",
+      "new_sha256": "d1bcb3a99c50eb3b337f79f012779ddeb0e0019fcdec207cf881962acb37c363",
+      "new_status": "SUCCESS",
+      "old_sha256": "77a9740a35cf98b8665cdf30cd7acf4177f66d5f27d9aa252bc99e2bbdd47663",
+      "old_status": "HTTP_ERROR",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/vectorized/solady",
+      "state": "CHANGED_RESPONSE"
+    },
+    {
+      "capture_key": "github_repo_websockets-ws",
+      "new_sha256": "b5c422b0e7d2f8e9682c26b5a525ec9446255b252f54fd6341de70a4a6c0a15c",
+      "new_status": "SUCCESS",
+      "old_sha256": "77a9740a35cf98b8665cdf30cd7acf4177f66d5f27d9aa252bc99e2bbdd47663",
+      "old_status": "HTTP_ERROR",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/websockets/ws",
+      "state": "CHANGED_RESPONSE"
+    },
+    {
+      "capture_key": "github_repo_wevm-abitype",
+      "new_sha256": "1d059a3825583c983f49fed11f7250b49489c324e63bbc44d98db688a20c8d70",
+      "new_status": "SUCCESS",
+      "old_sha256": "77a9740a35cf98b8665cdf30cd7acf4177f66d5f27d9aa252bc99e2bbdd47663",
+      "old_status": "HTTP_ERROR",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/wevm/abitype",
+      "state": "CHANGED_RESPONSE"
+    },
+    {
+      "capture_key": "github_repo_wevm-isows",
+      "new_sha256": "bde5444128f317580fb56cfad7807a501033301f0e7894afd92dc10154b9ea50",
+      "new_status": "SUCCESS",
+      "old_sha256": "77a9740a35cf98b8665cdf30cd7acf4177f66d5f27d9aa252bc99e2bbdd47663",
+      "old_status": "HTTP_ERROR",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/wevm/isows",
+      "state": "CHANGED_RESPONSE"
+    },
+    {
+      "capture_key": "github_repo_wevm-viem",
+      "new_sha256": "6b812f1f8b678838558b2e3222dd875e10dba92eb0350672e09e1c630f3b48c0",
+      "new_status": "SUCCESS",
+      "old_sha256": "77a9740a35cf98b8665cdf30cd7acf4177f66d5f27d9aa252bc99e2bbdd47663",
+      "old_status": "HTTP_ERROR",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/wevm/viem",
+      "state": "CHANGED_RESPONSE"
+    },
+    {
+      "capture_key": "github_repo_wevm-wagmi",
+      "new_sha256": "6e5dfc07c50cc5613e1b7a01ce714df24a6daa8eff119b4955439c07adb5d757",
+      "new_status": "SUCCESS",
+      "old_sha256": "77a9740a35cf98b8665cdf30cd7acf4177f66d5f27d9aa252bc99e2bbdd47663",
+      "old_status": "HTTP_ERROR",
+      "source_type": "github_api",
+      "source_url": "https://api.github.com/repos/wevm/wagmi",
+      "state": "CHANGED_RESPONSE"
+    },
+    {
+      "capture_key": "rpc_eth_chainId_chain_10",
+      "new_sha256": "30f888a61faf6834b77b24f6c2a6fed186db37b394aabc2fa88cf350a705913b",
+      "new_status": "SUCCESS",
+      "old_sha256": "30f888a61faf6834b77b24f6c2a6fed186db37b394aabc2fa88cf350a705913b",
+      "old_status": "SUCCESS",
+      "source_type": "chain_rpc",
+      "source_url": "https://mainnet.optimism.io",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "rpc_eth_getBlockByNumber_10_0x85d9248",
+      "new_sha256": "c0a4e724b93da60bb122e63f9b3f6bd5a17e2afbf885e75aa1ab4f13bc7b0d6b",
+      "new_status": "SUCCESS",
+      "old_sha256": "c0a4e724b93da60bb122e63f9b3f6bd5a17e2afbf885e75aa1ab4f13bc7b0d6b",
+      "old_status": "SUCCESS",
+      "source_type": "chain_rpc",
+      "source_url": "https://mainnet.optimism.io",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "rpc_eth_getBlockByNumber_10_0x8c437bb",
+      "new_sha256": "5602113dfc537cbfc66c108e3aa74da564ee3d2dbf440ec022c2fc5de88407e6",
+      "new_status": "SUCCESS",
+      "old_sha256": "5602113dfc537cbfc66c108e3aa74da564ee3d2dbf440ec022c2fc5de88407e6",
+      "old_status": "SUCCESS",
+      "source_type": "chain_rpc",
+      "source_url": "https://mainnet.optimism.io",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "rpc_eth_getBlockByNumber_10_0x8d47ae9",
+      "new_sha256": "4b4481e41a67eb3a4cb044e12184153462102911902745e7197d5c889710142a",
+      "new_status": "SUCCESS",
+      "old_sha256": "4b4481e41a67eb3a4cb044e12184153462102911902745e7197d5c889710142a",
+      "old_status": "SUCCESS",
+      "source_type": "chain_rpc",
+      "source_url": "https://mainnet.optimism.io",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "rpc_eth_getBlockByNumber_10_0x8d62c4d",
+      "new_sha256": "988aa5bde073e63f4cadb8888c4b0017d73ba5e870f69da2e2ba0c240aad91f5",
+      "new_status": "SUCCESS",
+      "old_sha256": "988aa5bde073e63f4cadb8888c4b0017d73ba5e870f69da2e2ba0c240aad91f5",
+      "old_status": "SUCCESS",
+      "source_type": "chain_rpc",
+      "source_url": "https://mainnet.optimism.io",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "rpc_eth_getBlockByNumber_10_0x8d63d4d",
+      "new_sha256": "2a3230f6d8538e4f0db2aa2e505127a6f293340dab2a4fd4ba139d942890cc33",
+      "new_status": "SUCCESS",
+      "old_sha256": "2a3230f6d8538e4f0db2aa2e505127a6f293340dab2a4fd4ba139d942890cc33",
+      "old_status": "SUCCESS",
+      "source_type": "chain_rpc",
+      "source_url": "https://mainnet.optimism.io",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "rpc_eth_getBlockByNumber_10_0x8d6c914",
+      "new_sha256": "038092ece47c77241d2178878ec1c11eba292af069132228ea810ee470ffa5fe",
+      "new_status": "SUCCESS",
+      "old_sha256": "038092ece47c77241d2178878ec1c11eba292af069132228ea810ee470ffa5fe",
+      "old_status": "SUCCESS",
+      "source_type": "chain_rpc",
+      "source_url": "https://mainnet.optimism.io",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "rpc_eth_getBlockByNumber_10_0x8de18e0",
+      "new_sha256": "9e3f30620d5fc0056fc636ba4830c12139468bb72ba2298765e8117a7a75027d",
+      "new_status": "SUCCESS",
+      "old_sha256": "9e3f30620d5fc0056fc636ba4830c12139468bb72ba2298765e8117a7a75027d",
+      "old_status": "SUCCESS",
+      "source_type": "chain_rpc",
+      "source_url": "https://mainnet.optimism.io",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "rpc_eth_getTransactionByHash_0ae206bd0c01f27c",
+      "new_sha256": "f5b4d173b1bd197807f5a4635de6325f5702dac147a885258c819611117a4fb8",
+      "new_status": "SUCCESS",
+      "old_sha256": "f5b4d173b1bd197807f5a4635de6325f5702dac147a885258c819611117a4fb8",
+      "old_status": "SUCCESS",
+      "source_type": "chain_rpc",
+      "source_url": "https://mainnet.optimism.io",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "rpc_eth_getTransactionByHash_3db9aca4e1a52769",
+      "new_sha256": "1f6d0db65517759dbff69bcc43722ff254ec6ef32b889638943d4da3e4415d16",
+      "new_status": "SUCCESS",
+      "old_sha256": "1f6d0db65517759dbff69bcc43722ff254ec6ef32b889638943d4da3e4415d16",
+      "old_status": "SUCCESS",
+      "source_type": "chain_rpc",
+      "source_url": "https://mainnet.optimism.io",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "rpc_eth_getTransactionByHash_5630bab200718438",
+      "new_sha256": "5913c665ca122a669a7e13dbf83feb9d79bcc1290084a99455f800d56a0fc4a9",
+      "new_status": "SUCCESS",
+      "old_sha256": "5913c665ca122a669a7e13dbf83feb9d79bcc1290084a99455f800d56a0fc4a9",
+      "old_status": "SUCCESS",
+      "source_type": "chain_rpc",
+      "source_url": "https://mainnet.optimism.io",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "rpc_eth_getTransactionByHash_5a756c5f9195e569",
+      "new_sha256": "98b481abe7520187d84c730930bd76fb86a556ff4db96e0cd22bf30d57d3ed38",
+      "new_status": "SUCCESS",
+      "old_sha256": "98b481abe7520187d84c730930bd76fb86a556ff4db96e0cd22bf30d57d3ed38",
+      "old_status": "SUCCESS",
+      "source_type": "chain_rpc",
+      "source_url": "https://mainnet.optimism.io",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "rpc_eth_getTransactionByHash_5c38e53651763042",
+      "new_sha256": "fe49259eab1f770ff5861460fc2f17cd0239af822b8bca4ae93b6777aeeadc5a",
+      "new_status": "SUCCESS",
+      "old_sha256": "fe49259eab1f770ff5861460fc2f17cd0239af822b8bca4ae93b6777aeeadc5a",
+      "old_status": "SUCCESS",
+      "source_type": "chain_rpc",
+      "source_url": "https://mainnet.optimism.io",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "rpc_eth_getTransactionByHash_b11f02c82a1aa10e",
+      "new_sha256": "e4feb5ba685c5b9a98c2655934f893877f6683428529cf13e0fe38493bd7f853",
+      "new_status": "SUCCESS",
+      "old_sha256": "e4feb5ba685c5b9a98c2655934f893877f6683428529cf13e0fe38493bd7f853",
+      "old_status": "SUCCESS",
+      "source_type": "chain_rpc",
+      "source_url": "https://mainnet.optimism.io",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "rpc_eth_getTransactionByHash_deeb84a4b15e1211",
+      "new_sha256": "df48221626172f0cf8dab5cbe5ecf4e8ba61191e3996debcd51aaa23147a1a54",
+      "new_status": "SUCCESS",
+      "old_sha256": "df48221626172f0cf8dab5cbe5ecf4e8ba61191e3996debcd51aaa23147a1a54",
+      "old_status": "SUCCESS",
+      "source_type": "chain_rpc",
+      "source_url": "https://mainnet.optimism.io",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "rpc_eth_getTransactionReceipt_0ae206bd0c01f27c",
+      "new_sha256": "78af026de64cdb5318404558fd44d303c2148520bdf225e1e517a6cb7390c25d",
+      "new_status": "SUCCESS",
+      "old_sha256": "78af026de64cdb5318404558fd44d303c2148520bdf225e1e517a6cb7390c25d",
+      "old_status": "SUCCESS",
+      "source_type": "chain_rpc",
+      "source_url": "https://mainnet.optimism.io",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "rpc_eth_getTransactionReceipt_3db9aca4e1a52769",
+      "new_sha256": "581c0e9584946e2a1379816e930209f2e76f376bbad9a8fbfe62b08e861eed33",
+      "new_status": "SUCCESS",
+      "old_sha256": "581c0e9584946e2a1379816e930209f2e76f376bbad9a8fbfe62b08e861eed33",
+      "old_status": "SUCCESS",
+      "source_type": "chain_rpc",
+      "source_url": "https://mainnet.optimism.io",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "rpc_eth_getTransactionReceipt_5630bab200718438",
+      "new_sha256": "7cfbbc55a2977fadbe3cf89a64d4c2ae154a9bac97e685537d8b57bfbbf81ab5",
+      "new_status": "SUCCESS",
+      "old_sha256": "7cfbbc55a2977fadbe3cf89a64d4c2ae154a9bac97e685537d8b57bfbbf81ab5",
+      "old_status": "SUCCESS",
+      "source_type": "chain_rpc",
+      "source_url": "https://mainnet.optimism.io",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "rpc_eth_getTransactionReceipt_5a756c5f9195e569",
+      "new_sha256": "79c0ae7fcbca20c28f4d06fcb709b4ce2b8bb886043d09b013dfc07fff5b71a6",
+      "new_status": "SUCCESS",
+      "old_sha256": "79c0ae7fcbca20c28f4d06fcb709b4ce2b8bb886043d09b013dfc07fff5b71a6",
+      "old_status": "SUCCESS",
+      "source_type": "chain_rpc",
+      "source_url": "https://mainnet.optimism.io",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "rpc_eth_getTransactionReceipt_5c38e53651763042",
+      "new_sha256": "7d72b76360b609864e8d79d86d2a1595f3a61efe5f8516788e5eaeb461350cff",
+      "new_status": "SUCCESS",
+      "old_sha256": "7d72b76360b609864e8d79d86d2a1595f3a61efe5f8516788e5eaeb461350cff",
+      "old_status": "SUCCESS",
+      "source_type": "chain_rpc",
+      "source_url": "https://mainnet.optimism.io",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "rpc_eth_getTransactionReceipt_b11f02c82a1aa10e",
+      "new_sha256": "c5a319eb5606b532d5242ff000ef6d804f504a41afd12a5f473c51ab860a1939",
+      "new_status": "SUCCESS",
+      "old_sha256": "c5a319eb5606b532d5242ff000ef6d804f504a41afd12a5f473c51ab860a1939",
+      "old_status": "SUCCESS",
+      "source_type": "chain_rpc",
+      "source_url": "https://mainnet.optimism.io",
+      "state": "MATCH"
+    },
+    {
+      "capture_key": "rpc_eth_getTransactionReceipt_deeb84a4b15e1211",
+      "new_sha256": "2c64c7e723d1511e74d50588f2a9abc2bd760cd1963de9821c2590eb7d7caf5e",
+      "new_status": "SUCCESS",
+      "old_sha256": "2c64c7e723d1511e74d50588f2a9abc2bd760cd1963de9821c2590eb7d7caf5e",
+      "old_status": "SUCCESS",
+      "source_type": "chain_rpc",
+      "source_url": "https://mainnet.optimism.io",
+      "state": "MATCH"
+    }
+  ],
+  "summary": {
+    "captures": {
+      "CHANGED_RESPONSE": 18,
+      "MATCH": 106,
+      "NEW_CAPTURE": 12,
+      "UNREVALIDATED": 3
+    },
+    "grants": {
+      "MATCH": 45
+    },
+    "transfers": {
+      "MATCH": 8
+    }
+  },
+  "transfer_facts": [
+    {
+      "changed_fields": [],
+      "state": "MATCH",
+      "transfer_id": "transfer:eip155:10:0x0ae206bd0c01f27c30b3d82b60a75af91f8ddc27b245134b7261a8d814da5cda:log:72"
+    },
+    {
+      "changed_fields": [],
+      "state": "MATCH",
+      "transfer_id": "transfer:eip155:10:0x3db9aca4e1a52769da53f7f3cfa25dd128d39a5e9c078fb5ba9ef647b0815f31:log:100"
+    },
+    {
+      "changed_fields": [],
+      "state": "MATCH",
+      "transfer_id": "transfer:eip155:10:0x3db9aca4e1a52769da53f7f3cfa25dd128d39a5e9c078fb5ba9ef647b0815f31:log:101"
+    },
+    {
+      "changed_fields": [],
+      "state": "MATCH",
+      "transfer_id": "transfer:eip155:10:0x5630bab2007184388d3c213f70669c75b586d7d15a708121003da59037e7e783:log:335"
+    },
+    {
+      "changed_fields": [],
+      "state": "MATCH",
+      "transfer_id": "transfer:eip155:10:0x5a756c5f9195e569737febff2563c75b68458c9c28b10a48060397c982f01a2f:log:72"
+    },
+    {
+      "changed_fields": [],
+      "state": "MATCH",
+      "transfer_id": "transfer:eip155:10:0x5c38e53651763042fedbffa6971aabce626e3bedf38ca01a82b37ff8ed36fb13:log:176"
+    },
+    {
+      "changed_fields": [],
+      "state": "MATCH",
+      "transfer_id": "transfer:eip155:10:0xb11f02c82a1aa10ea3d84f76f87f75a34a30ec8a77a406b4e8d7a497dd1b9a52:log:160"
+    },
+    {
+      "changed_fields": [],
+      "state": "MATCH",
+      "transfer_id": "transfer:eip155:10:0xdeeb84a4b15e1211ca1567072ef845b2dedda0c4644723a6608fcca7b6ab693d:log:62"
+    }
+  ]
+}

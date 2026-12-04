@@ -10,6 +10,7 @@ This repository hosts the shared workspace for **STRATUM**.
 - `schemas/v1/` — Shared Draft 2020-12 JSON Schema contracts (`v1.0.0`) across Members 1–4.
 - `seed/` — Verified Optimism Retro Funding Season 8 DevTooling seed registry (`registry.json`) and pinned source manifest (`source_manifest.json`).
 - `data/snapshots/demo-v1/` & `data/processed/demo-v1/` — Frozen real-data snapshot (`127` raw captures) and deterministic consumer bundle (`bundle.json`, `member2_risk_inputs.json`, `member4_explorer_payload.json`, `reconciliation_audit.json`, `demo_trace.md`).
+- `data/snapshots/real-v2/` & `data/processed/real-v2/` — Freshly fetched, conservative real-data export. Its grant-to-payment links require explicit payout references; unresolved funding stays null. See `docs/real_v2_validation.md`.
 - `docs/` — Member 1 sources, methodology, validation, blockers, and handoff documentation (`docs/member1_*.md`).
 - `risk/` — *(Reserved for Member 2: Economic Risk & Graph Engine)*
 - `simulation/` — *(Reserved for Member 3: Maintainer Loss Simulator & Capital Allocation Engine)*
@@ -23,14 +24,17 @@ uv venv --python 3.12 .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
 
 # 2. Validate frozen raw snapshot hashes and rebuild offline
-.\.venv\Scripts\python.exe -m evidence.cli validate-snapshot --snapshot-id demo-v1
-.\.venv\Scripts\python.exe -m evidence.cli build --snapshot-id demo-v1 --offline
-.\.venv\Scripts\python.exe -m evidence.cli export --snapshot-id demo-v1 --output data/processed/demo-v1/bundle.json
+.\.venv\Scripts\python.exe -m evidence.cli validate-snapshot --snapshot-id real-v2
+.\.venv\Scripts\python.exe -m evidence.cli build --snapshot-id real-v2 --offline
+.\.venv\Scripts\python.exe -m evidence.cli validate-release --snapshot-id real-v2
 
 # 3. Query a real grant trace and raw evidence pointer
-.\.venv\Scripts\python.exe -m evidence.cli trace --snapshot-id demo-v1 --grant-id grant:optimism-retro-funding:s8-m11:openzeppelin-contracts-939241af
-.\.venv\Scripts\python.exe -m evidence.cli evidence --snapshot-id demo-v1 --evidence-id evidence:demo-v1:grant-s8-m10:8854bbd86290
+.\.venv\Scripts\python.exe -m evidence.cli trace --snapshot-id real-v2 --grant-id grant:optimism-retro-funding:s8-m11:openzeppelin-contracts-939241af
 
-# 4. Run all 35 Member 1 unit, contract, conservation, and real-data smoke tests
+# 4. Run Member 1 unit, contract, conservation, and real-data smoke tests
 .\.venv\Scripts\python.exe -m pytest evidence/tests -v
 ```
+
+To replay the historical `demo-v1` with its original attribution rules, set
+`STRATUM_METHOD_VERSION=evidence-v1.0.0` for that command. The `real-v2` export
+is the current consumer input; its `UNKNOWN` funding values must stay null.
