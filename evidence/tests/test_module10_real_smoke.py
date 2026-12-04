@@ -127,6 +127,7 @@ def test_real_demo_v1_integrity_reconciliation_and_offline_reproducibility(tmp_p
     cfg = EvidenceConfig(
         snapshot_dir=REPO_ROOT / "data" / "snapshots",
         processed_dir=tmp_path / "processed",
+        method_version="evidence-v1.0.0",
     )
     rebuild_1, _ = run_pipeline(
         registry_path=REPO_ROOT / "seed" / "registry.json",

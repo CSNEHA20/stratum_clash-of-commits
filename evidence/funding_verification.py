@@ -38,7 +38,23 @@ from evidence.provenance import (
 from evidence.wallet_verification import WalletOwnershipClaim
 
 SUPERFLUID_OPX_CONTRACT = "0x1828bff08bd244f7990eddcd9b19cc654b33cdb4"
+OP_ASSET = "eip155:10/erc20:0x4200000000000000000000000000000000000042"
+OPX_ASSET = f"eip155:10/erc20:{SUPERFLUID_OPX_CONTRACT}"
 ZERO_ADDRESS = "0x0000000000000000000000000000000000000000"
+
+
+def _eligible(grant: Grant, transfer: Transfer, *, strict: bool) -> bool:
+    if not strict:
+        return True
+    if transfer.chain_id != 10 or transfer.amount == "0":
+        return False
+    if grant.currency != transfer.currency and not (grant.currency == "OP" and transfer.currency == "OPx"):
+        return False
+    if grant.asset_id != transfer.asset_id and not (grant.asset_id == OP_ASSET and transfer.asset_id == OPX_ASSET):
+        return False
+    if transfer.asset_id not in (OP_ASSET, OPX_ASSET):
+        return False
+    return grant.award_date is None or transfer.timestamp >= grant.award_date
 
 
 class FundingVerificationResult(BaseModel):
@@ -81,6 +97,7 @@ def verify_funding_links_and_build_edges(
 ) -> FundingVerificationResult:
     """Join grants, verified transfers, and wallet ownership claims with explicit provenance."""
     disbursers = {normalize_evm_address(a) for a in (disburser_addresses or set())}
+    strict = method_version != "evidence-v1.0.0"
     res = FundingVerificationResult()
 
     # Map owner_entity_id -> set of documented/verified wallet IDs
@@ -122,7 +139,7 @@ def verify_funding_links_and_build_edges(
 
         # Case A: Sender is a known grant disburser and recipient wallet has documented project owner
         if (
-            (not disbursers or from_norm in disbursers)
+            ((not disbursers or from_norm in disbursers) if not strict else from_norm in disbursers)
             and to_claim is not None
             and to_claim.owner_entity_id
             and to_claim.ownership_label in (OwnershipLabel.OWNERSHIP_VERIFIED, OwnershipLabel.DOCUMENTED)
@@ -133,6 +150,7 @@ def verify_funding_links_and_build_edges(
                 g
                 for g in grants_by_project.get(pid, [])
                 if g.grant_id in unmatched_grants and g.awarded_amount is not None
+                and _eligible(g, tr, strict=strict) and (not strict or g.award_date is not None)
             ]
             tr_dec = Decimal(tr.amount)
 
@@ -152,7 +170,7 @@ def verify_funding_links_and_build_edges(
                 continue
 
             exact_single = [g for g in reversed(cand_grants) if Decimal(g.awarded_amount or "0") == tr_dec]
-            if exact_single:
+            if exact_single and not strict:
                 g_hit = exact_single[0]
                 transfer_allocations[tr.transfer_id] = [
                     (
@@ -178,7 +196,7 @@ def verify_funding_links_and_build_edges(
                 if running == tr_dec:
                     break
 
-            if prefix_grants and running == tr_dec:
+            if prefix_grants and running == tr_dec and not strict:
                 slices: list[tuple[Grant, Decimal, FundingLabel, str]] = []
                 for g_item in prefix_grants:
                     s_amt = Decimal(g_item.awarded_amount or "0")
@@ -195,12 +213,13 @@ def verify_funding_links_and_build_edges(
                 continue
 
         # Case B: Sender is disburser, recipient wallet is UNDOCUMENTED/UNKNOWN, but exact non-round distinctive award matches
-        if not disbursers or from_norm in disbursers:
+        if (not disbursers or from_norm in disbursers) if not strict else from_norm in disbursers:
             tr_dec = Decimal(tr.amount)
             amt_matches = [
                 g
                 for g in unmatched_grants.values()
                 if g.awarded_amount is not None and Decimal(g.awarded_amount) == tr_dec and tr_dec > Decimal(0)
+                and _eligible(g, tr, strict=strict)
             ]
             if len(amt_matches) == 1:
                 g_inf = amt_matches[0]

@@ -23,6 +23,7 @@ from evidence.config import EvidenceConfig
 from evidence.export import export_consumer_artifacts, load_bundle
 from evidence.models import EvidenceBundle
 from evidence.pipeline import run_pipeline
+from evidence.release_validation import validate_real_release_paths
 from evidence.schema_export import export_schemas
 from evidence.snapshots import SnapshotStore
 from evidence.trace import get_claim_evidence, get_evidence, get_grant_trace
@@ -119,6 +120,14 @@ def _cmd_validate_snapshot(args: argparse.Namespace) -> int:
     store = SnapshotStore(cfg.snapshot_dir, args.snapshot_id)
     summary = store.validate_snapshot()
     print(json.dumps({"status": "SNAPSHOT_VALID", **summary}, indent=2, sort_keys=True))
+    return 0
+
+
+def _cmd_validate_release(args: argparse.Namespace) -> int:
+    cfg = EvidenceConfig.from_env(dotenv_path=Path(args.dotenv) if args.dotenv else None)
+    bundle_path = Path(args.bundle) if args.bundle else _default_bundle_path(cfg, args.snapshot_id)
+    result = validate_real_release_paths(bundle_path, cfg.snapshot_dir / args.snapshot_id)
+    print(json.dumps({"status": "REAL_RELEASE_VALID", **result}, indent=2, sort_keys=True))
     return 0
 
 
@@ -232,6 +241,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_val.add_argument("--snapshot-id", required=True)
     p_val.add_argument("--dotenv", default=".env")
     p_val.set_defaults(func=_cmd_validate_snapshot)
+
+    p_release = sub.add_parser("validate-release", help="Validate frozen real-source consumer exports")
+    p_release.add_argument("--snapshot-id", required=True)
+    p_release.add_argument("--bundle", default=None)
+    p_release.add_argument("--dotenv", default=".env")
+    p_release.set_defaults(func=_cmd_validate_release)
 
     p_build = sub.add_parser("build", help="Rebuild bundle from snapshot (supports --offline)")
     p_build.add_argument("--snapshot-id", required=True)
