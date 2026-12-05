@@ -76,7 +76,7 @@ class EvidenceConfig(BaseModel):
     snapshot_dir: Path = Field(default=Path("data/snapshots"))
     processed_dir: Path = Field(default=Path("data/processed"))
     as_of_date: date = Field(default=date(2026, 12, 1))
-    method_version: str = Field(default="evidence-v1.0.0")
+    method_version: str = Field(default="evidence-v2.0.0")
 
     @classmethod
     def from_env(

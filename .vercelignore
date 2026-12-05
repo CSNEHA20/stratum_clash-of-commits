@@ -1,0 +1,14 @@
+.venv
+web
+data/cache
+data/stratum_app.db
+risk/data/snapshots
+risk/tests
+evidence/tests
+simulation/tests
+api/tests
+app/tests
+.git
+__pycache__
+*.pyc
+.pytest_cache

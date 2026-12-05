@@ -602,7 +602,7 @@ def load_seed_packages_from_registry(registry_path: Path) -> list[dict[str, Any]
 
 
 def snapshot_from_member1_risk_inputs(risk_inputs_path: Path) -> GraphSnapshot:
-    """Convert Member 1's `data/processed/demo-v1/member2_risk_inputs.json` into a `GraphSnapshot`."""
+    """Convert a Member 1 risk export into a snapshot-scoped dependency graph."""
     payload = json.loads(risk_inputs_path.read_text(encoding="utf-8"))
     snapshot_id = payload.get("snapshot_id", "demo-v1")
     as_of_dt = datetime.fromisoformat(f"{payload['as_of']}T00:00:00+00:00")
@@ -704,7 +704,7 @@ def snapshot_from_member1_risk_inputs(risk_inputs_path: Path) -> GraphSnapshot:
     return GraphSnapshot(
         metadata=SnapshotMetadata(
             snapshot_id=snapshot_id,
-            scope="member1_demo_v1_npm_seed_graph",
+            scope=f"member1_{snapshot_id}_npm_seed_graph",
             as_of=as_of_dt,
             fetched_at=as_of_dt,
             snapshot_hash=snap_hash,
@@ -712,7 +712,7 @@ def snapshot_from_member1_risk_inputs(risk_inputs_path: Path) -> GraphSnapshot:
             seed_packages=seed_pkg_families,
             is_synthetic=is_synthetic,
             limitations=[
-                "Snapshot derived from Member 1 demo-v1 package observations and depends_on edges (bounded to 20 pinned seed packages and observed dependencies)."
+                f"Snapshot derived from Member 1 {snapshot_id} package observations and depends_on edges (bounded to {len(seed_pkg_families)} pinned seed packages and observed dependencies)."
             ],
         ),
         nodes=sorted_nodes,

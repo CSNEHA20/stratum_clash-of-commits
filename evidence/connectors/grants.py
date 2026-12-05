@@ -129,7 +129,11 @@ def ingest_retro_funding_devtooling_json(
     p_code = period_code.lower().strip()
     round_slug = f"s8-{p_code}"
     round_id = f"s8-devtooling-{p_code}"
-    default_award_dt = parse_optional_utc_datetime(S8_PERIOD_AWARD_DATES.get(p_code))
+    # v1 used period anchors as award dates. New exports leave unsourced dates null.
+    default_award_dt = (
+        parse_optional_utc_datetime(S8_PERIOD_AWARD_DATES.get(p_code))
+        if store.manifest.method_version == "evidence-v1.0.0" else None
+    )
 
     entry = http_client.fetch(
         endpoint_url,
