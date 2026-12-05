@@ -1,1 +1,0 @@
-{"nodes":[{"versionKey":{"system":"NPM","name":"@scure/bip39","version":"2.4.0"},"bundled":false,"relation":"SELF","errors":[]},{"versionKey":{"system":"NPM","name":"@noble/hashes","version":"2.4.0"},"bundled":false,"relation":"DIRECT","errors":[]}],"edges":[{"fromNode":0,"toNode":1,"requirement":"2.4.0"}],"error":""}
