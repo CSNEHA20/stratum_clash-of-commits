@@ -33,3 +33,7 @@ web/node_modules/
 web/.next/
 web/out/
 *.tsbuildinfo
+.vercel
+web/.vercel
+.vercel
+.env*

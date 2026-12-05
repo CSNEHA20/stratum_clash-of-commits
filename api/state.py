@@ -8,6 +8,8 @@
 from __future__ import annotations
 
 import json
+import os
+import tempfile
 import threading
 from pathlib import Path
 from typing import Any
@@ -32,7 +34,11 @@ from api.db import StratumDatabase
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 JOEL_TAR_PATH = REPO_ROOT / "risk" / "data" / "bundles" / "snapshot-20261204T151000Z.tar.gz"
-JOEL_SNAP_DIR = REPO_ROOT / "risk" / "data" / "snapshots" / "snapshot-20261204T151000Z"
+JOEL_SNAP_DIR = (
+    Path(tempfile.gettempdir()) / "stratum_snapshots" / "snapshot-20261204T151000Z"
+    if os.environ.get("VERCEL")
+    else REPO_ROOT / "risk" / "data" / "snapshots" / "snapshot-20261204T151000Z"
+)
 
 
 class StratumRuntimeState:

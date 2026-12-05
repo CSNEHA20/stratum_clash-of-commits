@@ -54,6 +54,11 @@ All four teammates' contributions have been integrated into a single cohesive, r
 - **Live RPC Verification of User Test Transaction:** `0x00245136a21b68267ffecb93cccf3138367b1c77b9eea8e92709b4ca88623d1d` independently confirmed on Ethereum Sepolia (`chain_id=11155111`, `tx_status=CONFIRMED`, `value_wei=10000000000000000`, `value_eth=0.01`, `block_number=12271646`, `block_timestamp=2026-12-04T20:26:12+00:00`, `from=0x5c25d8307633349cd24dbe0b3e460330a60ace65`, `to=0xda6bae2826d7ad412b8d73ffd44084f463701cea`).
 - **Persistence & Strict Isolation:** Persisted in `stratum_sepolia_testnet_transfers` with chain-aware ID `ethereum-sepolia:11155111:<tx_hash>`, integrated into Evidence Explorer (`sepolia_testnet_demo`) and HTML/PDF reports, and strictly excluded from Optimism historical funding, USD coverage, and observed funding rankings.
 
+### Live Production Cloud Deployment (Vercel + Neon PostgreSQL)
+- **Frontend (Next.js 15.5.29 on Vercel):** https://stratum-web.vercel.app
+- **Backend (FastAPI on Vercel Python 3.12):** https://stratum-api-delta.vercel.app
+- **Database (Neon Serverless PostgreSQL):** Project `stratum-prod` (`withered-mud-00853978`, AWS `us-east-1`), verified via `/api/v1/ready` (`database_ok: true`) and live Playwright Chrome check confirming `stratum-web.vercel.app` ↔ `stratum-api-delta.vercel.app` ↔ Neon PostgreSQL end-to-end.
+
 ---
 
 ## 4. Known Blockers & Honest Limitations

@@ -13,7 +13,6 @@ from __future__ import annotations
 import math
 
 import numpy as np
-from scipy.stats import spearmanr
 
 from simulation.models import (
     SensitivityDriver,
@@ -34,13 +33,34 @@ def _percentiles(arr: np.ndarray) -> tuple[float, float, float, float]:
     )
 
 
+def _average_ranks(arr: np.ndarray) -> np.ndarray:
+    """Tie-aware average ranks matching scipy.stats.rankdata(method='average')."""
+    order = np.argsort(arr, kind="mergesort")
+    sorted_arr = arr[order]
+    n = len(sorted_arr)
+    ranks = np.empty(n, dtype=float)
+    i = 0
+    while i < n:
+        j = i + 1
+        while j < n and sorted_arr[j] == sorted_arr[i]:
+            j += 1
+        avg_rank = 0.5 * (i + j - 1) + 1.0
+        ranks[order[i:j]] = avg_rank
+        i = j
+    return ranks
+
+
 def _safe_spearman(x: np.ndarray, y: np.ndarray) -> float:
     if np.std(x) == 0 or np.std(y) == 0:
         return 0.0
-    corr, _ = spearmanr(x, y)
-    if corr is None or not math.isfinite(float(corr)):
+    rx = _average_ranks(x)
+    ry = _average_ranks(y)
+    if np.std(rx) == 0 or np.std(ry) == 0:
         return 0.0
-    return round(float(corr), 4)
+    corr = float(np.corrcoef(rx, ry)[0, 1])
+    if not math.isfinite(corr):
+        return 0.0
+    return round(corr, 4)
 
 
 def run_maintainer_loss_simulation(req: SimulationRequest) -> SimulationResult:

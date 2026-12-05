@@ -1,5 +1,10 @@
 # STRATUM — Open-Source Economic Intelligence Platform
 
+**Live Production Deployment (Vercel + Neon PostgreSQL):**
+- **Web App:** https://stratum-web.vercel.app
+- **Backend API:** https://stratum-api-delta.vercel.app (OpenAPI docs: https://stratum-api-delta.vercel.app/docs)
+- **Database:** Neon Serverless PostgreSQL (`stratum-prod`, AWS `us-east-1`)
+
 STRATUM (PS-BLK-03: Transaction Archaeology) is an evidence-backed economic intelligence platform that traces open-source grant funding, verifies on-chain transfers and provenance, maps occurrence-aware package dependency graphs, detects maintainer funding gaps, simulates maintainer-loss scenarios, and optimizes constrained funding budgets.
 
 ## Architecture

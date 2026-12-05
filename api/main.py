@@ -129,11 +129,13 @@ def create_app(database_url: str | None = None) -> FastAPI:
         ),
     )
 
-    cors_origins = os.environ.get("STRATUM_CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
+    cors_raw = os.environ.get("STRATUM_CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000")
+    cors_origins = [o.strip() for o in cors_raw.split(",") if o.strip()]
+    allow_all = "*" in cors_origins
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=[o.strip() for o in cors_origins if o.strip()],
-        allow_credentials=True,
+        allow_origins=["*"] if allow_all else cors_origins,
+        allow_credentials=not allow_all,
         allow_methods=["*"],
         allow_headers=["*"],
     )
