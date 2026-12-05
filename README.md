@@ -185,16 +185,25 @@ flowchart LR
 
 > **Live Interactive Demo:** Visit **https://stratum-web.vercel.app** to explore all 9 screens live against the Neon PostgreSQL + FastAPI backend.
 
-No static screenshot images are currently committed to the repository. To embed screenshots in this README, save captures under `docs/screenshots/` and replace the placeholder slots below:
-
-| Screen | Capture Slot | Description |
+| Screen | Screenshot | Description |
 | :--- | :--- | :--- |
-| **Overview Dashboard (`/`)** | `![Overview Dashboard](docs/screenshots/overview.png)` *(placeholder)* | Executive KPIs (`45` grants, `8` verified transfers, `558` dep nodes, `20/20` excluded), snapshot selector, and MetaMask Connect Wallet header. |
-| **F1 · Money Tracker & Sepolia (`/money-tracker`)** | `![Money Tracker](docs/screenshots/money-tracker.png)` *(placeholder)* | Historical Optimism S8 grants/transfers, Grant-to-Project Trace panel, Live Sepolia Funding form, and independent JSON-RPC Verify Transaction view. |
-| **F2 · Evidence Explorer (`/evidence`)** | `![Evidence Explorer](docs/screenshots/evidence.png)` *(placeholder)* | 178 hashed evidence records, SHA-256 bundle verification banner, and `sepolia_testnet_demo` raw RPC receipt inspection. |
-| **F3 · Dependency Mapper (`/dependencies`)** | `![Dependency Mapper](docs/screenshots/dependencies.png)` *(placeholder)* | Interactive Cytoscape.js dependency graph, criticality rankings, and occurrence-aware reverse blast-radius inspector. |
-| **F4 · Funding Risk & F5 · Simulator** | `![Risk and Simulator](docs/screenshots/risk-simulator.png)` *(placeholder)* | Configurable maintenance requirement intervals, Monte Carlo P10/Median/P90 comparison across 4 remediation alternatives, and Spearman sensitivity drivers. |
-| **F6 · Funding Advisor & Reports** | `![Advisor and Reports](docs/screenshots/advisor-reports.png)` *(placeholder)* | `observed_only` vs `hypothetical_planning` capital allocation, Sepolia Demo execution panel, and downloadable HTML/PDF report SHA-256 verifier. |
+| **Overview Dashboard (`/`)** | ![Overview Dashboard](docs/screenshots/overview.png) | Executive KPIs (`45` grants, `8` verified transfers, `558` dep nodes, `20/20` excluded), snapshot selector (`real-v2`), and MetaMask Connect Wallet header. |
+| **F1 · Money Tracker & Sepolia (`/money-tracker`)** | ![Money Tracker](docs/screenshots/money-tracker.png) | Historical Optimism S8 grants/transfers, Grant-to-Project Trace panel, Live Sepolia Funding form, and independent JSON-RPC Verify Transaction view. |
+| **F2 · Evidence Explorer (`/evidence`)** | ![Evidence Explorer](docs/screenshots/evidence.png) | 178 hashed evidence records, SHA-256 bundle verification banner, and `sepolia_testnet_demo` raw RPC receipt inspection. |
+| **F3 · Dependency Mapper (`/dependencies`)** | ![Dependency Mapper](docs/screenshots/dependencies.png) | Interactive Cytoscape.js dependency graph, criticality rankings, and occurrence-aware reverse blast-radius inspector. |
+| **F4 · Funding Risk (`/funding-risk`)** | ![Risk and Simulator](docs/screenshots/risk-simulator.png) | Configurable maintenance requirement intervals, maintainer concentration proxy, and explicit exclusion reasons. |
+| **F6 · Funding Advisor (`/advisor`)** | ![Advisor and Reports](docs/screenshots/advisor-reports.png) | `observed_only` vs `hypothetical_planning` capital allocation, Sepolia Demo execution panel, and budget optimization comparison. |
+
+<details>
+<summary><strong>CLI &amp; Offline Test Verification Captures</strong></summary>
+
+| Capture | Screenshot | Description |
+| :--- | :--- | :--- |
+| **Member 2 Risk CLI (`risk.cli`)** | ![STRATUM Risk CLI](docs/screenshots/stratum_risk_cli_demo.png) | Running `risk.cli run` and `risk.cli blast-radius` on `demo-v1` (`package:npm:@noble/hashes`). |
+| **Member 1 Grant Trace (`evidence.cli`)** | ![STRATUM Evidence Trace](docs/screenshots/stratum_evidence_trace_demo.png) | Tracing `openzeppelin-contracts` (`25,000 OPx`, `ON_CHAIN_VERIFIED`, 7 SHA-256 evidence records). |
+| **Offline Test Suite (`pytest`)** | ![STRATUM Pytest](docs/screenshots/stratum_pytest_verification.png) | `38 passed in 0.56s` across Member 2 (`risk/tests`). |
+
+</details>
 
 ---
 
